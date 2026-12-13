@@ -18,7 +18,7 @@ function resolveHostWindow() {
 const P = resolveHostWindow();
 const D = P.document || document;
 
-const BUILD_REV = 2026121307;
+const BUILD_REV = 2026121308;
 const QR_COLLAPSE_KEY = 'kaguya_qr_collapse_v1';
 const PV_WATCHED_KEY = 'kaguya_pv_watched_v1';
 const PV_POSTER_URL = 'https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg';
@@ -48,6 +48,9 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   const pendingTimers = new Set();
   const hiddenHostNodes = new Set();
   const cleanupCallbacks = [];
+  let topBarOffsetPx = 0;
+  let topBarResizeObserver = null;
+  let topBarSyncRaf = null;
 
   // Promo PV Theater state (on-demand lazy video, 3-CDN fallback, strict card-exit audio teardown)
   let pvOverlay = null;
@@ -173,20 +176,23 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       }
       .kgy-fs-stage {
         position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
+        top: max(var(--kgy-host-topbar-offset, 0px), env(safe-area-inset-top, 0px));
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        height: auto;
         z-index: 1100;
         background: radial-gradient(circle at 50% 25%, #241019 0%, #0B0A0F 72%);
         display: none;
         flex-direction: column;
         overflow-y: auto;
         box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
+        padding-top: 0;
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       .kgy-fs-stage.active { display: flex; }
+      .kgy-fs-stage.kgy-fs-mode-story { overflow: hidden; }
       .kgy-fs-cover-wrap {
         margin: auto;
         width: 100%;
@@ -262,17 +268,41 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       .kgy-fs-story-wrap {
         position: relative;
         flex: 1;
+        min-height: 0;
         width: 100%;
-        height: 100%;
         display: none;
         flex-direction: column;
       }
       .kgy-fs-story-hostbar {
-        position: fixed;
-        top: calc(8px + env(safe-area-inset-top, 0px));
-        right: 12px;
-        z-index: 1250;
+        position: relative;
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 5px 12px;
+        background: linear-gradient(90deg, #120D16 0%, #240F18 50%, #120D16 100%);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.48);
         display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        box-sizing: border-box;
+        z-index: 10;
+      }
+      .kgy-fs-hostbar-title {
+        font-family: 'Noto Serif SC', 'Microsoft YaHei', serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #F6DC84;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .kgy-fs-back-btn--slim {
+        min-height: 32px;
+        padding: 4px 12px;
+        font-size: 12px;
+        flex-shrink: 0;
       }
       .kgy-fs-iframe {
         flex: 1;
@@ -286,6 +316,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         .kgy-fs-open-btn, .kgy-fs-sub-btn { padding: 6px 11px; font-size: 12px; min-height: 40px; }
         .kgy-fs-cover-scrim { padding: 14px 16px; }
         .kgy-fs-back-btn { padding: 6px 12px; font-size: 12.5px; }
+        .kgy-fs-story-hostbar { padding: 4px 10px; }
+        .kgy-fs-back-btn--slim { min-height: 30px; padding: 4px 10px; font-size: 11.5px; }
       }
 
       /* Collapsible Quick-Reply / Script-Button Bar (秀知院绯金风格折叠拉手) */
@@ -355,13 +387,15 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         .kgy-qr-collapse__toggle { transition: none; }
       }
 
-      /* Promo PV Cinema Theater Overlay (首进自动弹出 / 随时可重播 / 退卡即停音销毁) */
+      /* Promo PV Cinema Theater Overlay (首进自动弹出 / 随时可重播 / 退卡即停音销毁 / 动态避让酒馆顶栏) */
       .kgy-pv-overlay {
         position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
+        top: max(var(--kgy-host-topbar-offset, 0px), env(safe-area-inset-top, 0px));
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        height: auto;
         z-index: 1200;
         background: radial-gradient(circle at 50% 24%, rgba(42, 14, 24, 0.94) 0%, rgba(8, 6, 12, 0.97) 72%);
         backdrop-filter: blur(8px);
@@ -369,7 +403,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
         box-sizing: border-box;
         gap: 12px;
         color: #F7F5F2;
@@ -540,7 +574,131 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         font-size: 11.5px;
         color: rgba(234, 228, 244, 0.72);
       }
+
+      /* Hot-update clearance for host LIME phone modal so it never collides with ST top bar */
+      #kgyPhoneModalBackdrop.kgy-ph-modal-ov {
+        top: max(var(--kgy-host-topbar-offset, 0px), env(safe-area-inset-top, 0px)) !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        height: auto !important;
+      }
     `;
+  }
+
+  function isElementVisibleForTopBar(el) {
+    if (!el || el.hidden) return false;
+    if (el.style && el.style.display === 'none') return false;
+    try {
+      if (typeof P.getComputedStyle === 'function') {
+        const cs = P.getComputedStyle(el);
+        if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0)) {
+          return false;
+        }
+      }
+    } catch (_) {}
+    return true;
+  }
+
+  function measureHostTopBarOffset() {
+    try {
+      const vh = Number(P.innerHeight) || 800;
+      const maxAllowed = Math.max(80, Math.min(180, Math.floor(vh * 0.25)));
+      let bottomEdge = 0;
+
+      const considerRect = (el, maxSelfHeight) => {
+        if (!isElementVisibleForTopBar(el)) return;
+        if (typeof el.getBoundingClientRect !== 'function') return;
+        const r = el.getBoundingClientRect();
+        if (!r || !isFinite(r.bottom) || !isFinite(r.top)) return;
+        const h = isFinite(r.height) ? r.height : (r.bottom - r.top);
+        const w = isFinite(r.width) ? r.width : 1;
+        if (h <= 0 || w <= 0) return;
+        if (h > maxSelfHeight) return;
+        if (r.top < -8 || r.top > maxAllowed) return;
+        if (r.bottom > bottomEdge) bottomEdge = r.bottom;
+      };
+
+      const topBar = D.getElementById('top-bar');
+      const topHolder = D.getElementById('top-settings-holder');
+      considerRect(topBar, 160);
+      considerRect(topHolder, 140);
+
+      if (topHolder && isElementVisibleForTopBar(topHolder) && typeof topHolder.querySelectorAll === 'function') {
+        const toggles = topHolder.querySelectorAll('.drawer-toggle, .drawer-icon');
+        for (let i = 0; i < toggles.length; i++) {
+          considerRect(toggles[i], 110);
+        }
+      }
+
+      const px = Math.ceil(bottomEdge);
+      if (!isFinite(px) || px <= 0) return 0;
+      return Math.min(px, maxAllowed);
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function syncHostTopBarOffset() {
+    if (isDestroyed || !isTargetCardActive()) return 0;
+    topBarOffsetPx = measureHostTopBarOffset();
+    const val = topBarOffsetPx + 'px';
+    try {
+      if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.setProperty === 'function') {
+        D.documentElement.style.setProperty('--kgy-host-topbar-offset', val);
+      }
+    } catch (_) {}
+    if (stageRoot && stageRoot.style && typeof stageRoot.style.setProperty === 'function') {
+      stageRoot.style.setProperty('--kgy-host-topbar-offset', val);
+    }
+    if (pvOverlay && pvOverlay.style && typeof pvOverlay.style.setProperty === 'function') {
+      pvOverlay.style.setProperty('--kgy-host-topbar-offset', val);
+    }
+    return topBarOffsetPx;
+  }
+
+  function scheduleTopBarOffsetSync() {
+    if (isDestroyed || !isTargetCardActive()) return;
+    if (topBarSyncRaf !== null) return;
+    if (typeof P.requestAnimationFrame === 'function') {
+      topBarSyncRaf = P.requestAnimationFrame(() => {
+        topBarSyncRaf = null;
+        syncHostTopBarOffset();
+      });
+    } else {
+      syncHostTopBarOffset();
+    }
+  }
+
+  function ensureTopBarObserver() {
+    if (topBarResizeObserver || typeof P.ResizeObserver !== 'function') return;
+    const targets = [D.getElementById('top-bar'), D.getElementById('top-settings-holder')].filter(Boolean);
+    if (!targets.length) return;
+    try {
+      topBarResizeObserver = new P.ResizeObserver(() => scheduleTopBarOffsetSync());
+      targets.forEach((el) => {
+        try { topBarResizeObserver.observe(el); } catch (_) {}
+      });
+    } catch (_) {
+      topBarResizeObserver = null;
+    }
+  }
+
+  function clearHostTopBarOffset() {
+    if (topBarSyncRaf !== null) {
+      try { if (typeof P.cancelAnimationFrame === 'function') P.cancelAnimationFrame(topBarSyncRaf); } catch (_) {}
+      topBarSyncRaf = null;
+    }
+    if (topBarResizeObserver) {
+      try { topBarResizeObserver.disconnect(); } catch (_) {}
+      topBarResizeObserver = null;
+    }
+    topBarOffsetPx = 0;
+    try {
+      if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.removeProperty === 'function') {
+        D.documentElement.style.removeProperty('--kgy-host-topbar-offset');
+      }
+    } catch (_) {}
   }
 
   function hasWatchedPromoVideo() {
@@ -604,6 +762,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     pvOverlay = D.createElement('div');
     pvOverlay.id = 'kgy-pv-overlay';
     pvOverlay.className = 'kgy-pv-overlay';
+    syncHostTopBarOffset();
+    ensureTopBarObserver();
     pvOverlay.setAttribute('role', 'dialog');
     pvOverlay.setAttribute('aria-modal', 'true');
     pvOverlay.setAttribute('aria-label', '秀知院纯爱编年史日配新游发布会宣传片');
@@ -1054,7 +1214,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       </div>
 
       <div class="kgy-fs-story-hostbar" id="kgyFsStoryHostBar">
-        <button type="button" class="kgy-fs-back-btn" id="kgyFsBackFromStory" aria-label="返回聊天切换普通正文模式">📜 返回聊天（普通正文）</button>
+        <span class="kgy-fs-hostbar-title">⚜ 秀知院 · 2D 全景沙盘</span>
+        <button type="button" class="kgy-fs-back-btn kgy-fs-back-btn--slim" id="kgyFsBackFromStory" aria-label="返回聊天切换普通正文模式">📜 返回聊天（普通正文）</button>
       </div>
 
       <div class="kgy-fs-story-wrap" id="kgyFsStoryWrap">
@@ -1111,8 +1272,11 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     if (isDestroyed || !isTargetCardActive()) return;
     currentMode = 'cover';
     ensureStageDom();
+    syncHostTopBarOffset();
+    ensureTopBarObserver();
     hideHostChatAndInput();
     stageRoot.classList.add('active');
+    stageRoot.classList.remove('kgy-fs-mode-story');
     stageRoot.querySelector('#kgyFsCoverWrap').style.display = 'flex';
     stageRoot.querySelector('#kgyFsStoryWrap').style.display = 'none';
     stageRoot.querySelector('#kgyFsStoryHostBar').style.display = 'none';
@@ -1133,11 +1297,13 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
     currentMode = 'story';
     ensureStageDom();
+    syncHostTopBarOffset();
+    ensureTopBarObserver();
     hideHostChatAndInput();
-    stageRoot.classList.add('active');
+    stageRoot.classList.add('active', 'kgy-fs-mode-story');
     stageRoot.querySelector('#kgyFsCoverWrap').style.display = 'none';
     stageRoot.querySelector('#kgyFsStoryWrap').style.display = 'flex';
-    stageRoot.querySelector('#kgyFsStoryHostBar').style.display = 'block';
+    stageRoot.querySelector('#kgyFsStoryHostBar').style.display = 'flex';
 
     if (!storyLoaded && storyIframe) {
       try {
@@ -1166,7 +1332,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   function returnToChat() {
     currentMode = 'chat';
     if (stageRoot) {
-      stageRoot.classList.remove('active');
+      stageRoot.classList.remove('active', 'kgy-fs-mode-story');
       stageRoot.querySelector('#kgyFsStoryHostBar').style.display = 'none';
     }
     restoreHostChatAndInput();
@@ -1223,6 +1389,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     closePromoVideo(false);
     pvAutoScheduled = false;
     returnToChat();
+    clearHostTopBarOffset();
     teardownQrCollapse();
     if (topLaunchBar && topLaunchBar.parentNode) {
       topLaunchBar.parentNode.removeChild(topLaunchBar);
@@ -1247,6 +1414,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         hideOrRemoveInactiveHostUi();
       } else {
         injectHostStyles();
+        syncHostTopBarOffset();
+        ensureTopBarObserver();
         mountTopBarLauncher();
         if (topLaunchBar) topLaunchBar.style.display = 'flex';
         scheduleQrSync();
@@ -1301,6 +1470,12 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   P.addEventListener('message', onBridgeMessage);
   cleanupCallbacks.push(() => P.removeEventListener('message', onBridgeMessage));
+  P.addEventListener('resize', scheduleTopBarOffsetSync);
+  P.addEventListener('orientationchange', scheduleTopBarOffsetSync);
+  cleanupCallbacks.push(() => {
+    P.removeEventListener('resize', scheduleTopBarOffsetSync);
+    P.removeEventListener('orientationchange', scheduleTopBarOffsetSync);
+  });
 
   try {
     const onParentUnload = () => restoreHostChatAndInput();
@@ -1345,10 +1520,12 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   const api = {
     isRemote: IS_REMOTE_LOADER,
-    version: '1.0.5',
+    version: '1.0.6',
     buildRev: BUILD_REV,
     isTargetCardActive,
     syncVisibility: checkCardActiveOrRestore,
+    getTopBarOffset: () => topBarOffsetPx,
+    syncTopBarOffset: syncHostTopBarOffset,
     setQrCollapsed,
     openPromoVideo,
     closePromoVideo,

@@ -3993,7 +3993,7 @@
         padding: 8px 8px 24px !important;
       }
       .kgy-hero-topbar {
-        padding-right: 92px !important;
+        padding: 10px 12px !important;
         gap: 6px !important;
       }
       .kgy-hero-body,
@@ -13251,7 +13251,10 @@
       }
       .kgy-ph-modal-ov {
         position: fixed;
-        inset: 0;
+        top: max(var(--kgy-host-topbar-offset, 0px), env(safe-area-inset-top, 0px));
+        right: 0;
+        bottom: 0;
+        left: 0;
         z-index: 1350;
         background: rgba(6, 6, 10, 0.72);
         backdrop-filter: blur(5px);
