@@ -18,14 +18,16 @@ function resolveHostWindow() {
 const P = resolveHostWindow();
 const D = P.document || document;
 
-const BUILD_REV = 2026121305;
+const BUILD_REV = 2026121306;
 const QR_COLLAPSE_KEY = 'kaguya_qr_collapse_v1';
 const PV_WATCHED_KEY = 'kaguya_pv_watched_v1';
 const PV_POSTER_URL = 'https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg';
+const PV_LOAD_TIMEOUT_MS = 10000;
 const PV_VIDEO_URLS = [
-  'https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4',
-  'https://cdn.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4',
-  'https://pancho-p.github.io/tavern-cards-state/media/promo-pv-720p.mp4',
+  { label: '视频图床主线', url: 'https://tc.qdqqd.com/file/BAACAgUAAyEGAASI5yFpAAIbKmsd_zZ5nDsmbssv_SajtNtipbjFAAIWJAACP8_wVNLGj30zXDqDPQQ.mp4' },
+  { label: 'CDN 加速线 1', url: 'https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.4/media/promo-pv-720p.mp4' },
+  { label: 'CDN 加速线 2', url: 'https://cdn.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.4/media/promo-pv-720p.mp4' },
+  { label: 'Pages 备用源', url: 'https://pancho-p.github.io/tavern-cards-state/media/promo-pv-720p.mp4' },
 ];
 
 if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRemote && Number(P.__KAGUYA_FULLSCREEN__.buildRev || 0) >= BUILD_REV) {
@@ -54,6 +56,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   let pvAutoScheduled = false;
   let pvAutoTimer = null;
   let pvEndTimer = null;
+  let pvStallTimer = null;
+  let pvHasReadyFrame = false;
   let pvKeyHandler = null;
 
   // Collapsible Quick-Reply / Script-Button bar controller (inspired by 赛琉弥斯 折叠按钮, zero deps)
@@ -561,6 +565,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       try { clearTimeout(pvEndTimer); } catch (_) {}
       pvEndTimer = null;
     }
+    if (pvStallTimer !== null) {
+      try { clearTimeout(pvStallTimer); } catch (_) {}
+      pvStallTimer = null;
+    }
   }
 
   function closePromoVideo(markWatched) {
@@ -602,11 +610,14 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     pvOverlay.innerHTML = `
       <div class="kgy-pv-head">
         <div class="kgy-pv-brand">⚜ SHUCHIIN CHRONICLE · 日配新游发布会宣传片</div>
-        <button type="button" class="kgy-pv-skip-btn" id="kgyPvSkipBtn">跳过直接开玩 →</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="kgy-pv-skip-btn" id="kgyPvSwitchBtn" style="display:none;border-color:rgba(212,175,55,0.6);color:#EAE4F4;">↻ 换线</button>
+          <button type="button" class="kgy-pv-skip-btn" id="kgyPvSkipBtn">跳过直接开玩 →</button>
+        </div>
       </div>
       <div class="kgy-pv-frame">
         <div class="kgy-pv-cover" id="kgyPvCover">
-          <img class="kgy-pv-cover-img" id="kgyPvPosterImg" src="${PV_POSTER_URL}" alt="秀知院纯爱编年史宣传片封面" />
+          <img class="kgy-pv-cover-img" id="kgyPvPosterImg" src="${PV_POSTER_URL}" referrerpolicy="no-referrer" alt="秀知院纯爱编年史宣传片封面" />
           <div class="kgy-pv-cover-scrim"></div>
           <div class="kgy-pv-cover-inner">
             <div style="font-size:11.5px;color:#FF7882;font-weight:800;letter-spacing:0.14em;">✦ SPECIAL OPENING TRAILER · FULL JP VOICE ✦</div>
@@ -615,7 +626,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
             <button type="button" class="kgy-pv-play-btn" id="kgyPvPlayBtn">▶ 观看日配宣传片（01:18）</button>
           </div>
         </div>
-        <video class="kgy-pv-video" id="kgyPvVideo" controls playsinline webkit-playsinline preload="metadata" poster="${PV_POSTER_URL}"></video>
+        <video class="kgy-pv-video" id="kgyPvVideo" controls playsinline webkit-playsinline preload="metadata" referrerpolicy="no-referrer" poster="${PV_POSTER_URL}"></video>
         <div class="kgy-pv-status" id="kgyPvStatus"></div>
         <div class="kgy-pv-fallback" id="kgyPvFallback">
           <div id="kgyPvFallbackTitle" style="font-size:18px;font-weight:800;color:#F6DC84;"></div>
@@ -637,6 +648,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     const fbTitle = pvOverlay.querySelector('#kgyPvFallbackTitle');
     const fbDesc = pvOverlay.querySelector('#kgyPvFallbackDesc');
     const playBtn = pvOverlay.querySelector('#kgyPvPlayBtn');
+    const switchBtn = pvOverlay.querySelector('#kgyPvSwitchBtn');
     const skipBtn = pvOverlay.querySelector('#kgyPvSkipBtn');
     const retryBtn = pvOverlay.querySelector('#kgyPvRetryBtn');
     const enterBtn = pvOverlay.querySelector('#kgyPvEnterBtn');
@@ -655,59 +667,92 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
     const showFallback = (title, desc, retryLabel) => {
       showStatus('');
+      if (switchBtn) switchBtn.style.display = 'none';
       if (fbTitle) fbTitle.textContent = title;
       if (fbDesc) fbDesc.textContent = desc;
       if (retryBtn) retryBtn.textContent = retryLabel || '↺ 重新播放';
       if (fallbackEl) fallbackEl.style.display = 'flex';
     };
 
-    const loadCurrentSourceAndPlay = () => {
-      if (!pvVideo || !pvOverlay || isDestroyed || !isTargetCardActive()) return;
-      const url = PV_VIDEO_URLS[pvSourceIdx];
-      if (!url) {
+    const advanceOrFailover = (reasonMsg) => {
+      if (!pvOverlay || isDestroyed || !isTargetCardActive()) return;
+      if (pvStallTimer !== null) {
+        try { clearTimeout(pvStallTimer); } catch (_) {}
+        pvStallTimer = null;
+      }
+      if (pvSourceIdx + 1 < PV_VIDEO_URLS.length) {
+        pvSourceIdx += 1;
+        loadCurrentSourceAndPlay();
+      } else {
+        if (pvVideo) pvVideo.style.display = 'none';
         showFallback(
           '宣传片线路暂不可用',
-          '当前网络可能处于离线状态或云端加速节点暂时繁忙，你可直接跳过进入游戏，稍后再从顶栏「🎬 宣传片」重看。',
-          '↻ 切换线路重试'
+          reasonMsg || ('全部 ' + PV_VIDEO_URLS.length + ' 条线路均未能在当前网络下加载成功，不影响正常游玩。你可以点下方直接跳过，或稍后重试。'),
+          '↻ 重试加载'
         );
+      }
+    };
+
+    const loadCurrentSourceAndPlay = () => {
+      if (!pvVideo || !pvOverlay || isDestroyed || !isTargetCardActive()) return;
+      if (pvStallTimer !== null) {
+        try { clearTimeout(pvStallTimer); } catch (_) {}
+        pvStallTimer = null;
+      }
+      const entry = PV_VIDEO_URLS[pvSourceIdx];
+      if (!entry || !entry.url) {
+        advanceOrFailover();
         return;
       }
+      pvHasReadyFrame = false;
       if (coverEl) coverEl.style.display = 'none';
       if (fallbackEl) fallbackEl.style.display = 'none';
+      if (switchBtn) {
+        switchBtn.style.display = 'inline-flex';
+        switchBtn.textContent = '↻ 换线 (' + (pvSourceIdx + 1) + '/' + PV_VIDEO_URLS.length + ')';
+      }
       pvVideo.style.display = 'block';
-      showStatus('正在连接加速线路 ' + (pvSourceIdx + 1) + '/' + PV_VIDEO_URLS.length + '…');
+      showStatus('正在连接 ' + entry.label + ' (' + (pvSourceIdx + 1) + '/' + PV_VIDEO_URLS.length + ')…');
       pvVideo.muted = false;
-      pvVideo.setAttribute('src', url);
-      pvVideo.src = url;
+      pvVideo.setAttribute('src', entry.url);
+      pvVideo.src = entry.url;
       try { pvVideo.load(); } catch (_) {}
+      pvStallTimer = setTimeout(() => {
+        pvStallTimer = null;
+        if (!pvHasReadyFrame && pvOverlay && !isDestroyed && isTargetCardActive()) {
+          advanceOrFailover('视频首帧连接超时，你可直接跳过进入游戏，或稍后从顶栏「🎬 宣传片」重看。');
+        }
+      }, PV_LOAD_TIMEOUT_MS);
       try {
         const playPromise = pvVideo.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
-            showStatus('请点击画面播放键开始有声播放');
+            if (!pvHasReadyFrame) showStatus('请点击画面播放键开始有声播放');
           });
         }
       } catch (_) {}
     };
 
+    const markFrameReady = () => {
+      pvHasReadyFrame = true;
+      if (pvStallTimer !== null) {
+        try { clearTimeout(pvStallTimer); } catch (_) {}
+        pvStallTimer = null;
+      }
+      showStatus('');
+    };
+
     if (videoEl) {
-      videoEl.addEventListener('playing', () => showStatus(''));
-      videoEl.addEventListener('canplay', () => showStatus(''));
-      videoEl.addEventListener('waiting', () => showStatus('视频缓冲中…'));
+      videoEl.addEventListener('loadeddata', markFrameReady);
+      videoEl.addEventListener('playing', markFrameReady);
+      videoEl.addEventListener('canplay', markFrameReady);
+      videoEl.addEventListener('waiting', () => {
+        if (pvHasReadyFrame) showStatus('视频缓冲中…');
+      });
       videoEl.addEventListener('error', () => {
         if (!pvOverlay || isDestroyed || !isTargetCardActive()) return;
         if (!videoEl.src && !videoEl.getAttribute('src')) return;
-        if (pvSourceIdx + 1 < PV_VIDEO_URLS.length) {
-          pvSourceIdx += 1;
-          loadCurrentSourceAndPlay();
-        } else {
-          videoEl.style.display = 'none';
-          showFallback(
-            '宣传片线路暂不可用',
-            '全部 3 条云端线路均未能在当前网络下加载成功，不影响正常游玩。你可以点下方直接跳过，或稍后重试。',
-            '↻ 重试加载'
-          );
-        }
+        advanceOrFailover();
       });
       videoEl.addEventListener('ended', () => {
         if (!pvOverlay || isDestroyed) return;
@@ -728,6 +773,13 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       playBtn.addEventListener('click', () => {
         markPromoVideoWatched();
         pvSourceIdx = 0;
+        loadCurrentSourceAndPlay();
+      });
+    }
+    if (switchBtn) {
+      switchBtn.addEventListener('click', () => {
+        clearPvTimers();
+        pvSourceIdx = (pvSourceIdx + 1) % PV_VIDEO_URLS.length;
         loadCurrentSourceAndPlay();
       });
     }
@@ -1283,7 +1335,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   const api = {
     isRemote: IS_REMOTE_LOADER,
-    version: '1.0.3',
+    version: '1.0.4',
     buildRev: BUILD_REV,
     isTargetCardActive,
     syncVisibility: checkCardActiveOrRestore,

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "cardId": "xiuzhiyuan-chunai-chronicle",
-  "releaseTag": "v1.0.3",
-  "buildRev": 2026121305,
+  "releaseTag": "v1.0.4",
+  "buildRev": 2026121306,
   "assets": [
     {
       "id": "promo-pv-jp-720p",
@@ -16,8 +16,9 @@
         "path": "media/promo-pv-720p.mp4"
       },
       "remoteMirrors": [
-        "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4",
-        "https://cdn.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4",
+        "https://tc.qdqqd.com/file/BAACAgUAAyEGAASI5yFpAAIbKmsd_zZ5nDsmbssv_SajtNtipbjFAAIWJAACP8_wVNLGj30zXDqDPQQ.mp4",
+        "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.4/media/promo-pv-720p.mp4",
+        "https://cdn.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.4/media/promo-pv-720p.mp4",
         "https://pancho-p.github.io/tavern-cards-state/media/promo-pv-720p.mp4"
       ],
       "bytes": 7436624,
