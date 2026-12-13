@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "cardId": "xiuzhiyuan-chunai-chronicle",
+  "releaseTag": "v1.0.3",
+  "buildRev": 2026121305,
+  "assets": [
+    {
+      "id": "promo-pv-jp-720p",
+      "kind": "video",
+      "title": "秀知院纯爱编年史 · 日配新游发布会宣传片 (720p)",
+      "durationSec": 77.88,
+      "mime": "video/mp4",
+      "codecs": "avc1.640028, mp4a.40.2",
+      "source": {
+        "type": "local",
+        "path": "media/promo-pv-720p.mp4"
+      },
+      "remoteMirrors": [
+        "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4",
+        "https://cdn.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4",
+        "https://pancho-p.github.io/tavern-cards-state/media/promo-pv-720p.mp4"
+      ],
+      "bytes": 7436624,
+      "sha256": "ab4b0bb7c35e2c27cfacb2c7092a5ee8f77a83dca164384fa7b27a597b3ed458",
+      "preload": "on-demand",
+      "lifetime": "card",
+      "fallbackAssetId": "promo-pv-poster"
+    },
+    {
+      "id": "promo-pv-poster",
+      "kind": "image",
+      "source": {
+        "type": "remote",
+        "url": "https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg"
+      },
+      "preload": "lazy",
+      "lifetime": "card",
+      "fallbackAssetId": null
+    }
+  ],
+  "teardown": {
+    "events": ["CHAT_CHANGED", "CHARACTER_SELECTED", "GROUP_SELECTED", "PAGEHIDE", "UNLOAD"],
+    "actions": ["pause", "clear-src", "load-abort", "remove-dom"]
+  }
+}

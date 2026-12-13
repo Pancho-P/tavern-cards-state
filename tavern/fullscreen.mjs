@@ -18,8 +18,15 @@ function resolveHostWindow() {
 const P = resolveHostWindow();
 const D = P.document || document;
 
-const BUILD_REV = 2026121304;
+const BUILD_REV = 2026121305;
 const QR_COLLAPSE_KEY = 'kaguya_qr_collapse_v1';
+const PV_WATCHED_KEY = 'kaguya_pv_watched_v1';
+const PV_POSTER_URL = 'https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg';
+const PV_VIDEO_URLS = [
+  'https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4',
+  'https://cdn.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.3/media/promo-pv-720p.mp4',
+  'https://pancho-p.github.io/tavern-cards-state/media/promo-pv-720p.mp4',
+];
 
 if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRemote && Number(P.__KAGUYA_FULLSCREEN__.buildRev || 0) >= BUILD_REV) {
   // Remote hot-update loader with newer or equal BUILD_REV is active
@@ -39,6 +46,15 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   const pendingTimers = new Set();
   const hiddenHostNodes = new Set();
   const cleanupCallbacks = [];
+
+  // Promo PV Theater state (on-demand lazy video, 3-CDN fallback, strict card-exit audio teardown)
+  let pvOverlay = null;
+  let pvVideo = null;
+  let pvSourceIdx = 0;
+  let pvAutoScheduled = false;
+  let pvAutoTimer = null;
+  let pvEndTimer = null;
+  let pvKeyHandler = null;
 
   // Collapsible Quick-Reply / Script-Button bar controller (inspired by 赛琉弥斯 折叠按钮, zero deps)
   let qrCollapsed = false;
@@ -334,7 +350,418 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         #send_form.kgy-qr-collapse.kgy-qr-collapse--transitioning > .kgy-qr-collapse__bar,
         .kgy-qr-collapse__toggle { transition: none; }
       }
+
+      /* Promo PV Cinema Theater Overlay (首进自动弹出 / 随时可重播 / 退卡即停音销毁) */
+      .kgy-pv-overlay {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 1200;
+        background: radial-gradient(circle at 50% 24%, rgba(42, 14, 24, 0.94) 0%, rgba(8, 6, 12, 0.97) 72%);
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        box-sizing: border-box;
+        gap: 12px;
+        color: #F7F5F2;
+        font-family: 'Noto Serif SC', 'Microsoft YaHei', sans-serif;
+      }
+      .kgy-pv-head {
+        width: 100%;
+        max-width: 920px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .kgy-pv-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: #F6DC84;
+      }
+      .kgy-pv-skip-btn {
+        min-height: 40px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        border: 1.5px solid #F6DC84;
+        background: rgba(24, 14, 22, 0.92);
+        color: #F6DC84;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: filter 0.16s ease, transform 0.16s ease, background 0.16s ease;
+      }
+      .kgy-pv-skip-btn:hover {
+        background: #E11D2B;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+      }
+      .kgy-pv-frame {
+        position: relative;
+        width: 100%;
+        max-width: 920px;
+        aspect-ratio: 16 / 9;
+        max-height: 74vh;
+        max-height: 74dvh;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 2px solid rgba(212, 175, 55, 0.78);
+        background: #07060B;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 30px rgba(225, 29, 43, 0.25);
+      }
+      .kgy-pv-cover {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        gap: 14px;
+        background: linear-gradient(145deg, #1A0B12 0%, #0D0B14 60%, #270F19 100%);
+      }
+      .kgy-pv-cover-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.46;
+        pointer-events: none;
+      }
+      .kgy-pv-cover-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, rgba(12, 8, 16, 0.36) 0%, rgba(8, 6, 12, 0.88) 100%);
+        pointer-events: none;
+      }
+      .kgy-pv-cover-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        max-width: 640px;
+      }
+      .kgy-pv-title {
+        font-size: clamp(18px, 3vw, 27px);
+        font-weight: 800;
+        color: #FFFFFF;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+      }
+      .kgy-pv-sub {
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        font-size: clamp(12px, 1.8vw, 13.5px);
+        color: #EAE4F4;
+        opacity: 0.92;
+        line-height: 1.55;
+      }
+      .kgy-pv-play-btn {
+        min-height: 52px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        border: 2px solid #F6DC84;
+        background: linear-gradient(135deg, #A9101D 0%, #E11D2B 58%, #FF3344 100%);
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: clamp(14px, 2vw, 16px);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        box-shadow: 0 10px 28px rgba(225, 29, 43, 0.55);
+        transition: transform 0.16s ease, filter 0.16s ease;
+      }
+      .kgy-pv-play-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        filter: brightness(1.08);
+      }
+      .kgy-pv-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #000000;
+        display: none;
+      }
+      .kgy-pv-status {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: rgba(10, 8, 15, 0.84);
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        color: #F6DC84;
+        font-family: sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        display: none;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      .kgy-pv-fallback {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        background: rgba(10, 8, 15, 0.92);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        gap: 14px;
+      }
+      .kgy-pv-foot {
+        width: 100%;
+        max-width: 920px;
+        text-align: center;
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        font-size: 11.5px;
+        color: rgba(234, 228, 244, 0.72);
+      }
     `;
+  }
+
+  function hasWatchedPromoVideo() {
+    try { return P.localStorage.getItem(PV_WATCHED_KEY) === '1'; } catch (_) { return false; }
+  }
+
+  function markPromoVideoWatched() {
+    try { P.localStorage.setItem(PV_WATCHED_KEY, '1'); } catch (_) {}
+  }
+
+  function resetPromoVideoFlag() {
+    try { P.localStorage.removeItem(PV_WATCHED_KEY); } catch (_) {}
+    pvAutoScheduled = false;
+  }
+
+  function clearPvTimers() {
+    if (pvAutoTimer !== null) {
+      try { clearTimeout(pvAutoTimer); } catch (_) {}
+      pvAutoTimer = null;
+    }
+    if (pvEndTimer !== null) {
+      try { clearTimeout(pvEndTimer); } catch (_) {}
+      pvEndTimer = null;
+    }
+  }
+
+  function closePromoVideo(markWatched) {
+    if (markWatched) markPromoVideoWatched();
+    clearPvTimers();
+    if (pvKeyHandler) {
+      try { D.removeEventListener('keydown', pvKeyHandler); } catch (_) {}
+      pvKeyHandler = null;
+    }
+    if (pvVideo) {
+      try { pvVideo.pause(); } catch (_) {}
+      try { pvVideo.removeAttribute('src'); } catch (_) {}
+      try { pvVideo.src = ''; } catch (_) {}
+      try { pvVideo.load(); } catch (_) {}
+      pvVideo = null;
+    }
+    if (pvOverlay && pvOverlay.parentNode) {
+      pvOverlay.parentNode.removeChild(pvOverlay);
+    }
+    const strayPv = D.getElementById('kgy-pv-overlay');
+    if (strayPv && strayPv.parentNode) strayPv.parentNode.removeChild(strayPv);
+    pvOverlay = null;
+  }
+
+  function openPromoVideo(opts) {
+    if (isDestroyed || !isTargetCardActive()) return;
+    clearPvTimers();
+    if (pvOverlay && D.body.contains(pvOverlay)) return;
+
+    injectHostStyles();
+    pvSourceIdx = 0;
+
+    pvOverlay = D.createElement('div');
+    pvOverlay.id = 'kgy-pv-overlay';
+    pvOverlay.className = 'kgy-pv-overlay';
+    pvOverlay.setAttribute('role', 'dialog');
+    pvOverlay.setAttribute('aria-modal', 'true');
+    pvOverlay.setAttribute('aria-label', '秀知院纯爱编年史日配新游发布会宣传片');
+    pvOverlay.innerHTML = `
+      <div class="kgy-pv-head">
+        <div class="kgy-pv-brand">⚜ SHUCHIIN CHRONICLE · 日配新游发布会宣传片</div>
+        <button type="button" class="kgy-pv-skip-btn" id="kgyPvSkipBtn">跳过直接开玩 →</button>
+      </div>
+      <div class="kgy-pv-frame">
+        <div class="kgy-pv-cover" id="kgyPvCover">
+          <img class="kgy-pv-cover-img" id="kgyPvPosterImg" src="${PV_POSTER_URL}" alt="秀知院纯爱编年史宣传片封面" />
+          <div class="kgy-pv-cover-scrim"></div>
+          <div class="kgy-pv-cover-inner">
+            <div style="font-size:11.5px;color:#FF7882;font-weight:800;letter-spacing:0.14em;">✦ SPECIAL OPENING TRAILER · FULL JP VOICE ✦</div>
+            <div class="kgy-pv-title">秀知院纯爱编年史 · 新游发布会宣传片</div>
+            <div class="kgy-pv-sub">四月樱花与跨校恋爱头脑战正式揭幕！点击下方火漆按钮即可带完整日语配音播放（约 1 分 18 秒），播完将自动进入秀知院入学指引。</div>
+            <button type="button" class="kgy-pv-play-btn" id="kgyPvPlayBtn">▶ 观看日配宣传片（01:18）</button>
+          </div>
+        </div>
+        <video class="kgy-pv-video" id="kgyPvVideo" controls playsinline webkit-playsinline preload="metadata" poster="${PV_POSTER_URL}"></video>
+        <div class="kgy-pv-status" id="kgyPvStatus"></div>
+        <div class="kgy-pv-fallback" id="kgyPvFallback">
+          <div id="kgyPvFallbackTitle" style="font-size:18px;font-weight:800;color:#F6DC84;"></div>
+          <div id="kgyPvFallbackDesc" style="font-family:sans-serif;font-size:13px;color:#DDD7E8;max-width:480px;line-height:1.6;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="kgy-fs-open-btn" id="kgyPvRetryBtn">↺ 重新播放</button>
+            <button type="button" class="kgy-fs-back-btn" id="kgyPvEnterBtn">✨ 进入秀知院入学指引</button>
+          </div>
+        </div>
+      </div>
+      <div class="kgy-pv-foot">首次导入本卡自动弹出一次，跳过或看完后不再打扰；之后可随时在顶部「🎬 宣传片」或指引页重看。</div>
+    `;
+    D.body.appendChild(pvOverlay);
+
+    const coverEl = pvOverlay.querySelector('#kgyPvCover');
+    const videoEl = pvOverlay.querySelector('#kgyPvVideo');
+    const statusEl = pvOverlay.querySelector('#kgyPvStatus');
+    const fallbackEl = pvOverlay.querySelector('#kgyPvFallback');
+    const fbTitle = pvOverlay.querySelector('#kgyPvFallbackTitle');
+    const fbDesc = pvOverlay.querySelector('#kgyPvFallbackDesc');
+    const playBtn = pvOverlay.querySelector('#kgyPvPlayBtn');
+    const skipBtn = pvOverlay.querySelector('#kgyPvSkipBtn');
+    const retryBtn = pvOverlay.querySelector('#kgyPvRetryBtn');
+    const enterBtn = pvOverlay.querySelector('#kgyPvEnterBtn');
+    const posterImg = pvOverlay.querySelector('#kgyPvPosterImg');
+    pvVideo = videoEl;
+
+    if (posterImg) {
+      posterImg.addEventListener('error', () => { posterImg.style.display = 'none'; });
+    }
+
+    const showStatus = (msg) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg || '';
+      statusEl.style.display = msg ? 'block' : 'none';
+    };
+
+    const showFallback = (title, desc, retryLabel) => {
+      showStatus('');
+      if (fbTitle) fbTitle.textContent = title;
+      if (fbDesc) fbDesc.textContent = desc;
+      if (retryBtn) retryBtn.textContent = retryLabel || '↺ 重新播放';
+      if (fallbackEl) fallbackEl.style.display = 'flex';
+    };
+
+    const loadCurrentSourceAndPlay = () => {
+      if (!pvVideo || !pvOverlay || isDestroyed || !isTargetCardActive()) return;
+      const url = PV_VIDEO_URLS[pvSourceIdx];
+      if (!url) {
+        showFallback(
+          '宣传片线路暂不可用',
+          '当前网络可能处于离线状态或云端加速节点暂时繁忙，你可直接跳过进入游戏，稍后再从顶栏「🎬 宣传片」重看。',
+          '↻ 切换线路重试'
+        );
+        return;
+      }
+      if (coverEl) coverEl.style.display = 'none';
+      if (fallbackEl) fallbackEl.style.display = 'none';
+      pvVideo.style.display = 'block';
+      showStatus('正在连接加速线路 ' + (pvSourceIdx + 1) + '/' + PV_VIDEO_URLS.length + '…');
+      pvVideo.muted = false;
+      pvVideo.setAttribute('src', url);
+      pvVideo.src = url;
+      try { pvVideo.load(); } catch (_) {}
+      try {
+        const playPromise = pvVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            showStatus('请点击画面播放键开始有声播放');
+          });
+        }
+      } catch (_) {}
+    };
+
+    if (videoEl) {
+      videoEl.addEventListener('playing', () => showStatus(''));
+      videoEl.addEventListener('canplay', () => showStatus(''));
+      videoEl.addEventListener('waiting', () => showStatus('视频缓冲中…'));
+      videoEl.addEventListener('error', () => {
+        if (!pvOverlay || isDestroyed || !isTargetCardActive()) return;
+        if (!videoEl.src && !videoEl.getAttribute('src')) return;
+        if (pvSourceIdx + 1 < PV_VIDEO_URLS.length) {
+          pvSourceIdx += 1;
+          loadCurrentSourceAndPlay();
+        } else {
+          videoEl.style.display = 'none';
+          showFallback(
+            '宣传片线路暂不可用',
+            '全部 3 条云端线路均未能在当前网络下加载成功，不影响正常游玩。你可以点下方直接跳过，或稍后重试。',
+            '↻ 重试加载'
+          );
+        }
+      });
+      videoEl.addEventListener('ended', () => {
+        if (!pvOverlay || isDestroyed) return;
+        markPromoVideoWatched();
+        showFallback(
+          '✦ 日配发布会宣传片播映完毕',
+          '欢迎来到四月的秀知院学园！即将自动收起剧场并进入入学指引…',
+          '↺ 再看一遍'
+        );
+        pvEndTimer = setTimeout(() => {
+          pvEndTimer = null;
+          closePromoVideo(true);
+        }, 1800);
+      });
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        markPromoVideoWatched();
+        pvSourceIdx = 0;
+        loadCurrentSourceAndPlay();
+      });
+    }
+    if (skipBtn) {
+      skipBtn.addEventListener('click', () => closePromoVideo(true));
+    }
+    if (enterBtn) {
+      enterBtn.addEventListener('click', () => closePromoVideo(true));
+    }
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        clearPvTimers();
+        pvSourceIdx = 0;
+        loadCurrentSourceAndPlay();
+      });
+    }
+
+    pvKeyHandler = (e) => {
+      if (e.key === 'Escape' && pvOverlay) closePromoVideo(true);
+    };
+    D.addEventListener('keydown', pvKeyHandler);
+  }
+
+  function maybeAutoOpenPromoVideo() {
+    if (isDestroyed || !isTargetCardActive()) return;
+    if (pvAutoScheduled || pvOverlay || currentMode !== 'chat') return;
+    if (hasWatchedPromoVideo()) return;
+    pvAutoScheduled = true;
+    pvAutoTimer = setTimeout(() => {
+      pvAutoTimer = null;
+      if (!isDestroyed && isTargetCardActive() && !hasWatchedPromoVideo() && currentMode === 'chat') {
+        openPromoVideo({ manual: false });
+      }
+    }, 350);
   }
 
   function clearQrTransition() {
@@ -596,6 +1023,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     topLaunchBar.innerHTML = `
       <button type="button" class="kgy-fs-open-btn" id="kgyFsEnter2dBtn">♟️ 2D前端互动模式</button>
       <button type="button" class="kgy-fs-sub-btn" id="kgyFsOpenGuideBtn">📖 游玩指引</button>
+      <button type="button" class="kgy-fs-sub-btn" id="kgyFsWatchPvBtn">🎬 宣传片</button>
       <button type="button" class="kgy-fs-sub-btn" id="kgyFsCycleProseStyleBtn">🎨 切换书卷/无包裹</button>
     `;
 
@@ -606,9 +1034,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       D.body.insertBefore(topLaunchBar, D.body.firstChild);
     }
 
-    topLaunchBar.querySelector('#kgyFsEnter2dBtn').addEventListener('click', () => enterStoryFrontend('2d', 'floor'));
-    topLaunchBar.querySelector('#kgyFsOpenGuideBtn').addEventListener('click', () => enterStoryFrontend('guide', 'guide'));
-    topLaunchBar.querySelector('#kgyFsCycleProseStyleBtn').addEventListener('click', function () {
+    topLaunchBar.querySelector('#kgyFsEnter2dBtn')?.addEventListener('click', () => enterStoryFrontend('2d', 'floor'));
+    topLaunchBar.querySelector('#kgyFsOpenGuideBtn')?.addEventListener('click', () => enterStoryFrontend('guide', 'guide'));
+    topLaunchBar.querySelector('#kgyFsWatchPvBtn')?.addEventListener('click', () => openPromoVideo({ manual: true }));
+    topLaunchBar.querySelector('#kgyFsCycleProseStyleBtn')?.addEventListener('click', function () {
       if (P.__KAGUYA_PROSE_BEAUTIFIER__ && typeof P.__KAGUYA_PROSE_BEAUTIFIER__.cycleStyle === 'function') {
         const nextStyle = P.__KAGUYA_PROSE_BEAUTIFIER__.cycleStyle();
         this.textContent = '🎨 书卷：' + nextStyle;
@@ -717,6 +1146,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
           ta.focus();
         }
       }
+    } else if (d.cmd === 'OPEN_PV') {
+      openPromoVideo({ manual: true });
     } else if (d.cmd === 'OPEN_PHONE_DM' && d.name) {
       if (P.KaguyaPhone && typeof P.KaguyaPhone.openChatByName === 'function') {
         P.KaguyaPhone.openChatByName(d.name);
@@ -727,6 +1158,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   }
 
   function hideOrRemoveInactiveHostUi() {
+    closePromoVideo(false);
+    pvAutoScheduled = false;
     returnToChat();
     teardownQrCollapse();
     if (topLaunchBar && topLaunchBar.parentNode) {
@@ -755,6 +1188,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         mountTopBarLauncher();
         if (topLaunchBar) topLaunchBar.style.display = 'flex';
         scheduleQrSync();
+        maybeAutoOpenPromoVideo();
       }
     } catch (_) {}
   }
@@ -849,11 +1283,15 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   const api = {
     isRemote: IS_REMOTE_LOADER,
-    version: '1.0.0',
+    version: '1.0.3',
     buildRev: BUILD_REV,
     isTargetCardActive,
     syncVisibility: checkCardActiveOrRestore,
     setQrCollapsed,
+    openPromoVideo,
+    closePromoVideo,
+    hasWatchedPromoVideo,
+    resetPromoVideoFlag,
     openCover,
     enterStoryFrontend,
     returnToChat,
