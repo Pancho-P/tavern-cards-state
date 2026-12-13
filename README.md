@@ -25,16 +25,16 @@
 > 说明：重新打包后的《秀知院纯爱编年史.png》卡内**已经内置了即开即用的同名全宽脚本**（没推 GitHub 前拖入酒馆也能直接玩！），同时卡内已预置了一条名为 `KaguyaGithubLoader` 的热更新脚本模板。
 
 若需手动在酒馆助手安装或开启远程热更新：
-1. 打开角色卡后，点击 **酒馆助手 → 脚本库 → 当前角色卡 → 角色脚本**，新建一个脚本（或直接编辑卡内预置的 `KaguyaGithubLoader`），粘贴下面这行并启用（把 `OWNER` 换成你的 GitHub 用户名，`REPO` 换成仓库名）：
+1. 打开角色卡后，点击 **酒馆助手 → 脚本库 → 当前角色卡 → 角色脚本**（最新版角色卡内的 `KaguyaGithubLoader` 已默认为你填好并自动启用；如需手动粘贴安装可复制下面这行）：
 
 ```js
-import 'https://OWNER.github.io/REPO/loader.js';
+import 'https://pancho-p.github.io/tavern-cards-state/loader.js';
 ```
 
 （如果不使用 GitHub Pages，也可直接按版本号导入国内加速 jsDelivr 地址：）
 
 ```js
-import 'https://testingcf.jsdelivr.net/gh/OWNER/REPO@v1.0.0/tavern/fullscreen.mjs';
+import 'https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@v1.0.2/tavern/fullscreen.mjs';
 ```
 
 2. **草稿保留基础验收**：
