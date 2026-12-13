@@ -18,7 +18,7 @@ function resolveHostWindow() {
 const P = resolveHostWindow();
 const D = P.document || document;
 
-const BUILD_REV = 2026121306;
+const BUILD_REV = 2026121307;
 const QR_COLLAPSE_KEY = 'kaguya_qr_collapse_v1';
 const PV_WATCHED_KEY = 'kaguya_pv_watched_v1';
 const PV_POSTER_URL = 'https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg';
@@ -993,12 +993,19 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   function hideHostChatAndInput() {
     const chatEl = D.getElementById('chat');
     const inputContainer = resolveInputContainer();
-    [chatEl, inputContainer].filter(Boolean).forEach((el) => {
+    const hostPhoneOrb = D.getElementById('kgyStandalonePhoneOrb');
+    if (P.KaguyaPhone && typeof P.KaguyaPhone.close === 'function') {
+      try { P.KaguyaPhone.close(); } catch (_) {}
+    }
+    [chatEl, inputContainer, hostPhoneOrb].filter(Boolean).forEach((el) => {
       el.setAttribute(HIDDEN_ATTR, 'true');
       el.setAttribute('inert', '');
       try { el.inert = true; } catch (_) {}
       hiddenHostNodes.add(el);
     });
+    if (P.KaguyaPhone && typeof P.KaguyaPhone.syncVisibility === 'function') {
+      try { P.KaguyaPhone.syncVisibility(); } catch (_) {}
+    }
   }
 
   function restoreHostChatAndInput() {
@@ -1014,6 +1021,9 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       el.removeAttribute('inert');
       try { el.inert = false; } catch (_) {}
     });
+    if (P.KaguyaPhone && typeof P.KaguyaPhone.syncVisibility === 'function') {
+      try { P.KaguyaPhone.syncVisibility(); } catch (_) {}
+    }
   }
 
   function ensureStageDom() {
@@ -1099,9 +1109,9 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   function openCover() {
     if (isDestroyed || !isTargetCardActive()) return;
+    currentMode = 'cover';
     ensureStageDom();
     hideHostChatAndInput();
-    currentMode = 'cover';
     stageRoot.classList.add('active');
     stageRoot.querySelector('#kgyFsCoverWrap').style.display = 'flex';
     stageRoot.querySelector('#kgyFsStoryWrap').style.display = 'none';
@@ -1121,9 +1131,9 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       ocGender: ocGender || null,
     };
 
+    currentMode = 'story';
     ensureStageDom();
     hideHostChatAndInput();
-    currentMode = 'story';
     stageRoot.classList.add('active');
     stageRoot.querySelector('#kgyFsCoverWrap').style.display = 'none';
     stageRoot.querySelector('#kgyFsStoryWrap').style.display = 'flex';
@@ -1335,7 +1345,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   const api = {
     isRemote: IS_REMOTE_LOADER,
-    version: '1.0.4',
+    version: '1.0.5',
     buildRev: BUILD_REV,
     isTargetCardActive,
     syncVisibility: checkCardActiveOrRestore,

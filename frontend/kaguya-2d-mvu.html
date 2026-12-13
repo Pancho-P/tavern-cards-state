@@ -1715,29 +1715,29 @@
       --kgy-argyle-color: rgba(255, 36, 56, 0.075);
     }
 
-    /* Unified Non-Colliding Dual-Action Floating Dock */
+    /* Independent Dual Draggable Floating Orbs Layer */
     .kgy-float-dock {
       position: fixed;
-      right: 22px;
-      bottom: 24px;
-      z-index: 1120;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      user-select: none;
-      touch-action: none;
+      inset: 0;
+      z-index: 1400;
+      pointer-events: none;
     }
     .kgy-phone-orb-sat {
-      position: relative;
-      width: 46px;
-      height: 46px;
+      position: fixed;
+      right: 24px;
+      bottom: 102px;
+      z-index: 1410;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 1.8px solid var(--kgy-gold);
       background: linear-gradient(135deg, #170C12 0%, #3A0E19 55%, var(--kgy-crimson) 100%);
       color: #FFFFFF;
       font-size: 19px;
-      cursor: pointer;
+      cursor: grab;
+      pointer-events: auto;
+      user-select: none;
+      touch-action: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1745,9 +1745,10 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .kgy-phone-orb-sat:hover {
-      transform: scale(1.1);
+      transform: scale(1.08);
       box-shadow: 0 8px 24px rgba(255, 46, 61, 0.75), 0 0 0 2px rgba(212, 175, 55, 0.55);
     }
+    .kgy-phone-orb-sat:active { cursor: grabbing; }
     .kgy-phone-unread-dot {
       position: absolute;
       top: -4px;
@@ -1765,6 +1766,7 @@
       align-items: center;
       justify-content: center;
       font-family: var(--kgy-font-sans);
+      pointer-events: none;
     }
     .kgy-phone-studio-grid {
       display: grid;
@@ -1784,17 +1786,20 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
-    /* Draggable Floating Orb */
+    /* Draggable Floating Heart Orb */
     .kgy-float-orb {
-      position: relative;
-      z-index: 2;
-      width: 62px;
-      height: 62px;
+      position: fixed;
+      right: 17px;
+      bottom: 24px;
+      z-index: 1420;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       padding: 3px;
       background: conic-gradient(from 0deg, var(--kgy-crimson), var(--kgy-gold), var(--kgy-crimson-deep), var(--kgy-crimson));
       box-shadow: 0 8px 26px rgba(225, 29, 43, 0.55), 0 0 0 3px rgba(11, 11, 14, 0.75);
       cursor: grab;
+      pointer-events: auto;
       user-select: none;
       touch-action: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -2478,31 +2483,50 @@
       box-shadow: 0 0 14px rgba(225, 29, 43, 0.45);
     }
 
-    /* Standalone Beautified Floating Orb Bubble Panel (正文悬浮球独立弹出气泡) */
+    /* Standalone Beautified Floating Orb Bubble Panel (跟随悬浮球移动 · 最高显示优先级) */
     .kgy-orb-bubble {
       position: fixed;
       right: 22px;
       bottom: 96px;
-      z-index: 1250;
-      width: min(410px, calc(100vw - 28px));
-      max-height: min(76vh, 620px);
+      z-index: 1600 !important;
+      width: min(380px, calc(100vw - 24px));
+      max-height: min(66vh, 520px);
+      max-height: min(66dvh, 520px);
       overflow-y: auto;
-      background: rgba(15, 13, 20, 0.94);
+      background: rgba(15, 13, 20, 0.95);
       color: #F7F5F2;
       border: 1.5px solid var(--kgy-crimson);
       border-radius: 14px;
-      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.78), 0 0 32px rgba(225, 29, 43, 0.32);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.8), 0 0 32px rgba(225, 29, 43, 0.36);
       backdrop-filter: blur(14px);
       transform-origin: bottom right;
       opacity: 0;
-      transform: scale(0.84) translateY(16px);
+      transform: scale(0.88) translateY(10px);
       pointer-events: none;
-      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .kgy-orb-bubble.open {
       opacity: 1;
       transform: scale(1) translateY(0);
       pointer-events: auto;
+    }
+    @media (max-width: 600px) {
+      .kgy-orb-bubble {
+        width: min(326px, 84vw);
+        max-height: min(56vh, 410px);
+        max-height: min(56dvh, 410px);
+      }
+      .kgy-orb-bubble .kgy-bubble-head {
+        padding: 9px 11px;
+      }
+      .kgy-orb-bubble .kgy-bubble-body {
+        padding: 9px 10px 11px;
+        gap: 8px;
+      }
+      .kgy-orb-bubble .kgy-ornate-gauge {
+        width: 78px !important;
+        height: 78px !important;
+      }
     }
     .kgy-bubble-head {
       position: relative;
@@ -4021,11 +4045,21 @@
       .tbtn {
         min-height: 40px;
       }
-      .kgy-float-dock {
-        right: 10px !important;
-        bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-        transform: scale(0.92);
-        transform-origin: bottom right;
+      .kgy-phone-orb-sat {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+        right: 12px;
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+      .kgy-float-orb {
+        width: 54px;
+        height: 54px;
+        right: 10px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+      .kgy-orb-tip {
+        display: none !important;
       }
     }
     /* === V1.0 OFFICIAL: 2D PROSE THEMES, SLIDE MOTION, DOSSIER EDITOR & OC GENDER === */
@@ -5766,7 +5800,7 @@
     </button>
     <div id="kgyFloatOrb" class="kgy-float-orb" role="button" tabindex="0" aria-label="打开秀知院恋心命晷随行气泡">
       <img data-asset="orb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="恋心命晷悬浮球" />
-      <span class="kgy-orb-tip">拖拽移动 · 点击水晶球开「命晷气泡」· 点击上方📱开「LIME手机」</span>
+      <span class="kgy-orb-tip">拖拽移动 · 点击开「恋心命晷随行气泡」</span>
     </div>
   </div>
 
@@ -9459,40 +9493,153 @@
         }
       });
 
-      const floatDock = document.getElementById("kgyFloatDock");
       const orb = document.getElementById("kgyFloatOrb");
-      let orbDown = false, orbMoved = false, orbSX = 0, orbSY = 0, orbLeft = 0, orbTop = 0;
+      const phoneOrbBtn = document.getElementById("kgyPhoneOrbBtn");
 
-      orb.addEventListener("pointerdown", (e) => {
-        orbDown = true;
-        orbMoved = false;
-        const rect = floatDock.getBoundingClientRect();
-        orbSX = e.clientX;
-        orbSY = e.clientY;
-        orbLeft = rect.left;
-        orbTop = rect.top;
-        orb.setPointerCapture(e.pointerId);
-      });
-      orb.addEventListener("pointermove", (e) => {
-        if (!orbDown) return;
-        const dx = e.clientX - orbSX;
-        const dy = e.clientY - orbSY;
-        if (Math.hypot(dx, dy) > 6) orbMoved = true;
-        if (orbMoved) {
-          const nx = Math.max(8, Math.min(window.innerWidth - 76, orbLeft + dx));
-          const ny = Math.max(8, Math.min(window.innerHeight - 130, orbTop + dy));
-          floatDock.style.left = nx + "px";
-          floatDock.style.top = ny + "px";
-          floatDock.style.right = "auto";
-          floatDock.style.bottom = "auto";
+      function clampFixedOrb(el, leftPx, topPx) {
+        if (!el) return null;
+        const vw = window.innerWidth || 1024;
+        const vh = window.innerHeight || 768;
+        const w = el.offsetWidth || 54;
+        const h = el.offsetHeight || 54;
+        const margin = 8;
+        const nx = Math.max(margin, Math.min(vw - w - margin, leftPx));
+        const ny = Math.max(margin, Math.min(vh - h - margin, topPx));
+        el.style.left = Math.round(nx) + "px";
+        el.style.top = Math.round(ny) + "px";
+        el.style.right = "auto";
+        el.style.bottom = "auto";
+        return { left: Math.round(nx), top: Math.round(ny) };
+      }
+
+      function positionOrbBubbleNearOrb() {
+        const bubble = document.getElementById("kgyOrbBubble");
+        if (!bubble || !orb) return;
+        const vw = window.innerWidth || 1024;
+        const vh = window.innerHeight || 768;
+        const margin = 12;
+        const gap = 10;
+        const orbRect = orb.getBoundingClientRect();
+        const bRect = bubble.getBoundingClientRect();
+        const bw = bRect.width > 60 ? bRect.width : Math.min(vw <= 600 ? 326 : 380, vw - margin * 2);
+        const bh = bRect.height > 60 ? bRect.height : Math.min(vw <= 600 ? Math.min(vh * 0.56, 410) : Math.min(vh * 0.66, 520), vh - margin * 2);
+
+        const orbCx = orbRect.left + orbRect.width / 2;
+        let left = orbCx > vw / 2 ? (orbRect.right - bw) : orbRect.left;
+        left = Math.max(margin, Math.min(vw - bw - margin, left));
+
+        const spaceAbove = orbRect.top - margin;
+        const spaceBelow = vh - orbRect.bottom - margin;
+        let top;
+        let placedAbove = true;
+        if (spaceAbove >= bh + gap || spaceAbove >= spaceBelow) {
+          top = orbRect.top - bh - gap;
+          placedAbove = true;
+        } else {
+          top = orbRect.bottom + gap;
+          placedAbove = false;
         }
-      });
-      orb.addEventListener("pointerup", () => {
-        if (!orbDown) return;
-        orbDown = false;
-        if (!orbMoved) {
-          toggleOrbBubble();
+        top = Math.max(margin, Math.min(vh - bh - margin, top));
+
+        bubble.style.left = Math.round(left) + "px";
+        bubble.style.top = Math.round(top) + "px";
+        bubble.style.right = "auto";
+        bubble.style.bottom = "auto";
+        const originX = Math.max(0, Math.min(100, ((orbCx - left) / Math.max(1, bw)) * 100));
+        bubble.style.transformOrigin = `${originX.toFixed(0)}% ${placedAbove ? "100%" : "0%"}`;
+      }
+
+      function makeIndependentDraggableOrb(el, storageKey, onTap, onMoved) {
+        if (!el) return;
+        try {
+          const saved = localStorage.getItem(storageKey);
+          if (saved) {
+            const p = JSON.parse(saved);
+            if (p && typeof p.left === "number" && typeof p.top === "number") {
+              clampFixedOrb(el, p.left, p.top);
+            }
+          }
+        } catch (_) {}
+
+        let down = false, moved = false, sx = 0, sy = 0, startL = 0, startT = 0;
+
+        el.addEventListener("pointerdown", (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          down = true;
+          moved = false;
+          const rect = el.getBoundingClientRect();
+          sx = e.clientX;
+          sy = e.clientY;
+          startL = rect.left;
+          startT = rect.top;
+          try { if (typeof el.setPointerCapture === "function") el.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (!down) return;
+          const dx = e.clientX - sx;
+          const dy = e.clientY - sy;
+          if (Math.hypot(dx, dy) > 6) moved = true;
+          if (moved) {
+            const pos = clampFixedOrb(el, startL + dx, startT + dy);
+            if (onMoved && pos) onMoved(pos);
+          }
+        });
+
+        const finish = (cancelled) => {
+          if (!down) return;
+          down = false;
+          if (moved) {
+            try {
+              const rect = el.getBoundingClientRect();
+              localStorage.setItem(storageKey, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+            } catch (_) {}
+            el.__kgySuppressClickUntil = Date.now() + 260;
+            if (onMoved) onMoved();
+          } else if (!cancelled) {
+            el.__kgySuppressClickUntil = Date.now() + 260;
+            if (onTap) onTap();
+          }
+        };
+
+        el.addEventListener("pointerup", () => finish(false));
+        el.addEventListener("pointercancel", () => finish(true));
+        el.addEventListener("click", (e) => {
+          if (el.__kgySuppressClickUntil && Date.now() < el.__kgySuppressClickUntil) {
+            e.preventDefault();
+            return;
+          }
+          if (onTap) onTap();
+        });
+      }
+
+      makeIndependentDraggableOrb(
+        orb,
+        "kaguya_2d_heart_orb_pos_v1",
+        () => toggleOrbBubble(),
+        () => {
+          const b = document.getElementById("kgyOrbBubble");
+          if (b && b.classList.contains("open")) positionOrbBubbleNearOrb();
         }
+      );
+
+      makeIndependentDraggableOrb(
+        phoneOrbBtn,
+        "kaguya_2d_phone_orb_pos_v1",
+        () => {
+          if (window.KaguyaPhone) window.KaguyaPhone.toggle();
+        }
+      );
+
+      window.addEventListener("resize", () => {
+        [orb, phoneOrbBtn].forEach((el) => {
+          if (!el || !el.style.left || el.style.left === "auto") return;
+          const l = parseFloat(el.style.left);
+          const t = parseFloat(el.style.top);
+          if (!isNaN(l) && !isNaN(t)) clampFixedOrb(el, l, t);
+        });
+        const b = document.getElementById("kgyOrbBubble");
+        if (b && b.classList.contains("open")) positionOrbBubbleNearOrb();
       });
 
             // =====================================================================
@@ -9596,10 +9743,13 @@
         const willOpen = typeof forceOpen === "boolean" ? forceOpen : !el.classList.contains("open");
         if (willOpen) {
           closeCharQuickModal();
-          if (window.KaguyaPhone) window.KaguyaPhone.close();
+          renderOrbBubble();
+          positionOrbBubbleNearOrb();
         }
         el.classList.toggle("open", willOpen);
-        if (willOpen) renderOrbBubble();
+        if (willOpen) {
+          requestAnimationFrame(() => positionOrbBubbleNearOrb());
+        }
       }
 
       document.getElementById("btnCloseOrbBubble").addEventListener("click", () => toggleOrbBubble(false));
@@ -9867,10 +10017,7 @@
         if (window.KaguyaPhone) window.KaguyaPhone.open({ inviteChar: cid });
       });
 
-      // Wire Floating Satellite Phone Button, Toolbar Phone Button & Studio Buttons
-      document.getElementById("kgyPhoneOrbBtn").addEventListener("click", () => {
-        if (window.KaguyaPhone) window.KaguyaPhone.toggle();
-      });
+      // Wire Toolbar Phone Button & Studio Buttons (Floating phone orb is wired by makeIndependentDraggableOrb above)
       document.getElementById("btnOpenPhoneTop").addEventListener("click", () => {
         if (window.KaguyaPhone) window.KaguyaPhone.toggle();
       });
@@ -11242,9 +11389,10 @@
 (function () {
   'use strict';
 
-  const KGY_PHONE_VER = '2.1.0';
+  const KGY_PHONE_VER = '2.2.0';
   const KGY_PHONE_ID = 'kgy_phone_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
   const STORAGE_KEY = 'kaguya_chronicle_lime_phone_v1';
+  const HOST_ORB_POS_KEY = 'kaguya_host_phone_orb_pos_v1';
   const SUBAPI_PROXY_URL = '/api/backends/chat-completions/generate';
   const SUBAPI_TIMEOUT_MS = 15000;
 
@@ -13105,32 +13253,39 @@
         position: fixed;
         inset: 0;
         z-index: 1350;
-        background: rgba(6, 6, 10, 0.76);
+        background: rgba(6, 6, 10, 0.72);
         backdrop-filter: blur(5px);
         display: none;
         align-items: center;
         justify-content: center;
         padding: 14px;
+        box-sizing: border-box;
       }
       .kgy-ph-modal-ov.open { display: flex; }
       @media (max-width: 600px) {
         .kgy-ph-modal-ov {
-          padding: 0 !important;
-          align-items: stretch !important;
+          padding: 12px !important;
+          align-items: center !important;
+          justify-content: center !important;
         }
-        .kgy-ph-modal-ov > div {
-          width: 100vw !important;
-          max-width: 100vw !important;
-          height: 100vh !important;
-          height: 100dvh !important;
-          max-height: 100dvh !important;
-          border-radius: 0 !important;
-          padding-top: env(safe-area-inset-top, 0px) !important;
-          padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+        .kgy-ph-modal-ov > .kgy-ph-frame {
+          width: min(360px, 88vw) !important;
+          max-width: 88vw !important;
+          height: min(610px, 78vh) !important;
+          height: min(610px, 78dvh) !important;
+          max-height: 78vh !important;
+          max-height: 78dvh !important;
+          border-radius: 26px !important;
+          padding: 8px !important;
         }
-        #kgyStandalonePhoneOrb {
-          right: 10px !important;
-          bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+        .kgy-ph-modal-ov .kgy-ph-screen {
+          border-radius: 19px;
+        }
+        .kgy-ph-modal-ov .kgy-ph-lock-clock .hm {
+          font-size: 40px;
+        }
+        .kgy-ph-modal-ov .kgy-ph-thread {
+          max-height: 200px;
         }
       }
     `;
@@ -14365,6 +14520,130 @@
     uninjectPhonePrompt();
   }
 
+  function isFullscreenStageActive() {
+    try {
+      if (P && P.__KAGUYA_FULLSCREEN__ && typeof P.__KAGUYA_FULLSCREEN__.getMode === 'function') {
+        const m = P.__KAGUYA_FULLSCREEN__.getMode();
+        if (m && m !== 'chat') return true;
+      }
+      const stg = D.getElementById('kgy-beta38-stage');
+      if (stg && stg.classList && stg.classList.contains('active')) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function clampHostOrbPosition(orb, leftPx, topPx) {
+    if (!orb) return;
+    const vw = P.innerWidth || 1024;
+    const vh = P.innerHeight || 768;
+    const w = orb.offsetWidth || 52;
+    const h = orb.offsetHeight || 52;
+    const margin = 8;
+    const nx = Math.max(margin, Math.min(vw - w - margin, leftPx));
+    const ny = Math.max(margin, Math.min(vh - h - margin, topPx));
+    orb.style.left = Math.round(nx) + 'px';
+    orb.style.top = Math.round(ny) + 'px';
+    orb.style.right = 'auto';
+    orb.style.bottom = 'auto';
+    return { left: Math.round(nx), top: Math.round(ny) };
+  }
+
+  function restoreHostOrbPosition(orb) {
+    try {
+      const store = getStorage();
+      const raw = store ? store.getItem(HOST_ORB_POS_KEY) : null;
+      if (raw) {
+        const pos = JSON.parse(raw);
+        if (pos && typeof pos.left === 'number' && typeof pos.top === 'number') {
+          clampHostOrbPosition(orb, pos.left, pos.top);
+          return;
+        }
+      }
+    } catch (_) {}
+  }
+
+  function attachHostOrbDrag(orb) {
+    if (!orb || orb.__kgyDragBound) return;
+    orb.__kgyDragBound = true;
+    let dragging = false;
+    let moved = false;
+    let sx = 0, sy = 0, origL = 0, origT = 0;
+
+    orb.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      const rect = orb.getBoundingClientRect ? orb.getBoundingClientRect() : { left: 0, top: 0 };
+      sx = e.clientX || 0;
+      sy = e.clientY || 0;
+      origL = rect.left || 0;
+      origT = rect.top || 0;
+      orb.style.cursor = 'grabbing';
+      try { if (typeof orb.setPointerCapture === 'function' && e.pointerId !== undefined) orb.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    orb.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      const dx = (e.clientX || 0) - sx;
+      const dy = (e.clientY || 0) - sy;
+      if (Math.hypot(dx, dy) > 6) moved = true;
+      if (moved) {
+        clampHostOrbPosition(orb, origL + dx, origT + dy);
+      }
+    });
+
+    const endDrag = function (isCancel) {
+      if (!dragging) return;
+      dragging = false;
+      orb.style.cursor = 'grab';
+      if (moved) {
+        try {
+          const rect = orb.getBoundingClientRect ? orb.getBoundingClientRect() : null;
+          const store = getStorage();
+          if (rect && store) {
+            store.setItem(HOST_ORB_POS_KEY, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+          }
+        } catch (_) {}
+        orb.__kgySuppressClickUntil = Date.now() + 260;
+      } else if (!isCancel) {
+        orb.__kgySuppressClickUntil = Date.now() + 260;
+        toggleModal();
+      }
+    };
+
+    orb.addEventListener('pointerup', function () { endDrag(false); });
+    orb.addEventListener('pointercancel', function () { endDrag(true); });
+    orb.addEventListener('click', function () {
+      if (orb.__kgySuppressClickUntil && Date.now() < orb.__kgySuppressClickUntil) return;
+      toggleModal();
+    });
+  }
+
+  function syncHostOrbFullscreenMask() {
+    if (IS_PANEL_EMBEDDED || isDestroyed) return;
+    const orb = D.getElementById('kgyStandalonePhoneOrb');
+    if (!orb) return;
+    if (isFullscreenStageActive()) {
+      orb.style.display = 'none';
+      orb.setAttribute('data-kgy-fs-hidden', 'true');
+    } else {
+      orb.removeAttribute('data-kgy-fs-hidden');
+      orb.style.display = 'flex';
+    }
+  }
+
+  const hostResizeHandler = function () {
+    if (IS_PANEL_EMBEDDED || isDestroyed) return;
+    const orb = D.getElementById('kgyStandalonePhoneOrb');
+    if (!orb || !orb.style.left || orb.style.left === 'auto') return;
+    const curL = parseFloat(orb.style.left);
+    const curT = parseFloat(orb.style.top);
+    if (!isNaN(curL) && !isNaN(curT)) clampHostOrbPosition(orb, curL, curT);
+  };
+  if (!IS_PANEL_EMBEDDED) {
+    try { P.addEventListener('resize', hostResizeHandler); } catch (_) {}
+  }
+
   function ensureHostEntries() {
     if (IS_PANEL_EMBEDDED || isDestroyed) return;
     if (!isTargetCardActive()) {
@@ -14388,15 +14667,19 @@
       const orb = D.createElement('button');
       orb.id = 'kgyStandalonePhoneOrb';
       orb.type = 'button';
-      orb.setAttribute('aria-label', '打开秀知院LIME恋心终端');
+      orb.setAttribute('aria-label', '拖拽移动或点击打开秀知院LIME恋心终端');
+      orb.title = '拖拽移动 · 点击打开秀知院LIME恋心终端';
       orb.style.cssText =
-        'position:fixed;right:18px;bottom:86px;z-index:1150;width:52px;height:52px;border-radius:50%;' +
+        'position:fixed;right:18px;bottom:86px;z-index:1080;width:52px;height:52px;border-radius:50%;' +
         'border:2px solid #D4AF37;background:linear-gradient(135deg,#180B10,#E11D2B);color:#FFF;' +
-        'box-shadow:0 8px 24px rgba(225,29,43,0.55);cursor:pointer;font-size:21px;display:flex;align-items:center;justify-content:center;';
-      orb.innerHTML = '📱<span data-kgy-phone-unread style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#FF2E3D;border:1.5px solid #FFF;color:#FFF;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;"></span>';
-      orb.addEventListener('click', function () { toggleModal(); });
+        'box-shadow:0 8px 24px rgba(225,29,43,0.55);cursor:grab;font-size:21px;display:flex;align-items:center;justify-content:center;' +
+        'user-select:none;touch-action:none;';
+      orb.innerHTML = '📱<span data-kgy-phone-unread style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#FF2E3D;border:1.5px solid #FFF;color:#FFF;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;pointer-events:none;"></span>';
       D.body.appendChild(orb);
+      restoreHostOrbPosition(orb);
+      attachHostOrbDrag(orb);
     }
+    syncHostOrbFullscreenMask();
     updateUnreadBadges();
   }
 
@@ -14496,6 +14779,7 @@
     });
     pendingTimers.clear();
     try { D.removeEventListener('keydown', keyHandler); } catch (_) {}
+    try { P.removeEventListener('resize', hostResizeHandler); } catch (_) {}
     try { window.removeEventListener('pagehide', destroy); } catch (_) {}
     try { window.removeEventListener('unload', destroy); } catch (_) {}
     disposers.forEach(function (d) {

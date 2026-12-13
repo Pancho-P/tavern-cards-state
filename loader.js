@@ -4,8 +4,8 @@
  */
 const OWNER = 'Pancho-P';
 const REPO = 'tavern-cards-state';
-const RELEASE_TAG = 'v1.0.4';
-const BUILD_REV = 2026121306;
+const RELEASE_TAG = 'v1.0.5';
+const BUILD_REV = 2026121307;
 
 const PRIMARY_CDN = `https://testingcf.jsdelivr.net/gh/${OWNER}/${REPO}@${RELEASE_TAG}/tavern/fullscreen.mjs`;
 const FALLBACK_CDN = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${RELEASE_TAG}/tavern/fullscreen.mjs`;
