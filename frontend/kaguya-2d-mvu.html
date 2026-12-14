@@ -1564,19 +1564,26 @@
     .kgy-modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 1200;
-      background: rgba(6, 6, 10, 0.72);
+      z-index: 1550;
+      background: rgba(6, 6, 10, 0.76);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .kgy-modal-backdrop.open { display: flex; }
     .kgy-char-modal {
       position: relative;
-      width: 100%;
-      max-width: 520px;
+      width: min(520px, 92vw);
+      max-width: 92vw;
+      max-height: 82vh;
+      max-height: 82dvh;
+      display: flex;
+      flex-direction: column;
       background: #121217;
       color: #F7F5F2;
       border: 1.5px solid var(--kgy-crimson);
@@ -1584,6 +1591,13 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 28px rgba(225, 29, 43, 0.25);
       overflow: hidden;
       animation: kgyModalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kgy-modal-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     .kgy-modal-top {
       display: grid;
@@ -1593,8 +1607,35 @@
       background: linear-gradient(135deg, #1A0E12 0%, #101016 70%);
       border-bottom: 1px solid rgba(225, 29, 43, 0.4);
     }
-    @media (max-width: 480px) {
-      .kgy-modal-top { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .kgy-modal-backdrop { padding: 8px; }
+      .kgy-char-modal { width: 92vw; max-width: 92vw; max-height: 80vh; max-height: 80dvh; }
+      .kgy-modal-top {
+        grid-template-columns: 96px 1fr;
+        gap: 10px;
+        padding: 11px 12px;
+        align-items: start;
+      }
+      .kgy-modal-standee {
+        width: 96px;
+        max-height: 144px;
+        align-self: start;
+      }
+      .kgy-modal-avatar-ring {
+        width: 38px;
+        height: 38px;
+      }
+      .kgy-modal-body { padding: 10px 12px 14px; }
+      .kgy-modal-actions { gap: 6px; margin-top: 10px; }
+      .kgy-modal-actions .tbtn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+        min-height: 36px;
+      }
+    }
+    @media (max-width: 340px) {
+      .kgy-modal-top { grid-template-columns: 80px 1fr; gap: 8px; }
+      .kgy-modal-standee { width: 80px; max-height: 120px; }
     }
     .kgy-modal-standee {
       position: relative;
@@ -1615,11 +1656,12 @@
       flex-shrink: 0;
     }
     .kgy-modal-close {
-      position: absolute; right: 10px; top: 10px;
-      width: 28px; height: 28px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(12, 12, 16, 0.85); color: #FFFFFF;
-      font-size: 15px; cursor: pointer;
+      position: absolute; right: 8px; top: 8px; z-index: 25;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(12, 12, 16, 0.92); color: #FFFFFF;
+      font-size: 16px; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .kgy-modal-close:hover { background: var(--kgy-crimson); border-color: var(--kgy-crimson); }
     .kgy-modal-body { padding: 14px 16px 16px; }
@@ -2063,23 +2105,30 @@
 
     /* 6-Action Global Portrait Lightbox (仿 #nyp-global-lightbox) */
     .kgy-lightbox-bg {
-      position: fixed; inset: 0; z-index: 1400;
+      position: fixed; inset: 0; z-index: 1650;
       background: rgba(5, 5, 8, 0.88);
       backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      display: none; align-items: center; justify-content: center; padding: 12px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .kgy-lightbox-bg.open { display: flex; }
     .kgy-lightbox-card {
-      width: 100%; max-width: 720px;
+      width: min(720px, 94vw); max-width: 94vw;
+      max-height: 86vh; max-height: 86dvh;
+      display: flex; flex-direction: column;
       background: #111016; color: #FFFFFF;
       border: 1.5px solid var(--kgy-crimson);
       border-radius: var(--kgy-radius);
-      overflow: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
     }
     .kgy-lightbox-stage {
       position: relative;
-      height: 390px;
+      height: min(390px, 52dvh);
+      flex: 0 0 auto;
       background: radial-gradient(circle at 50% 45%, #240E14 0%, #08080B 78%);
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
@@ -2813,11 +2862,12 @@
       transform: scale(1.44);
     }
     .qm-switch-strip {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      background: rgba(10, 9, 15, 0.92);
+      padding: 8px 46px 8px 12px;
+      background: rgba(10, 9, 15, 0.96);
       border-bottom: 1px solid rgba(212, 175, 55, 0.28);
     }
     .qm-mini-rail {
@@ -4071,6 +4121,20 @@
       }
       .kgy-orb-tip {
         display: none !important;
+      }
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 4px 4px calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .wrap {
+        padding: 4px 4px 20px !important;
+      }
+      .section-card {
+        padding: 10px 8px !important;
+      }
+      html[data-kgy-prose-style] .kgy-prose-flow {
+        padding: 14px 12px 14px !important;
       }
     }
     /* === V1.0 OFFICIAL: 2D PROSE THEMES, SLIDE MOTION, DOSSIER EDITOR & OC GENDER === */
@@ -5898,15 +5962,16 @@
         <div id="qmMiniAvatarRail" class="qm-mini-rail" aria-label="小窗内快捷头像切换"></div>
         <button id="btnQmNextChar" class="map-zbtn" type="button" title="切换下一位角色">▶</button>
       </div>
+      <div class="kgy-modal-scroll">
       <div class="kgy-modal-top">
         <div id="qmStandeeBox" class="kgy-modal-standee" title="点击查看完整全身原画灯箱">
           <img id="qmStandee" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="人物立绘" />
         </div>
-        <div style="display:flex;flex-direction:column;justify-content:center;gap:8px;">
-          <div style="display:flex;align-items:center;gap:10px;">
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
             <img id="qmAvatar" class="kgy-modal-avatar-ring" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="头像" />
-            <div>
-              <div id="qmName" style="font-family:var(--kgy-font-serif);font-size:19px;font-weight:700;">四宫辉夜</div>
+            <div style="min-width:0;">
+              <div id="qmName" style="font-family:var(--kgy-font-serif);font-size:18px;font-weight:700;">四宫辉夜</div>
               <div id="qmRole" style="font-size:12px;color:#ABA5B4;">秀知院学园 · 学生会副会长</div>
             </div>
           </div>
@@ -5934,6 +5999,7 @@
           <button id="btnQmLocate" class="tbtn" type="button">🗺️ 沙盘定位</button>
           <button id="btnQmWorkshop" class="tbtn" type="button">🎴 工坊立绘</button>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -9642,6 +9708,19 @@
         }
       );
 
+      function preventDualOrbOverlap() {
+        if (!orb || !phoneOrbBtn) return;
+        const r1 = orb.getBoundingClientRect();
+        const r2 = phoneOrbBtn.getBoundingClientRect();
+        if (!r1.width || !r2.width) return;
+        const dist = Math.hypot((r1.left + r1.width / 2) - (r2.left + r2.width / 2), (r1.top + r1.height / 2) - (r2.top + r2.height / 2));
+        if (dist < 42) {
+          const targetTop = r1.top >= 76 ? r1.top - 66 : r1.bottom + 14;
+          clampFixedOrb(phoneOrbBtn, r1.left + Math.round((r1.width - r2.width) / 2), targetTop);
+        }
+      }
+      preventDualOrbOverlap();
+
       window.addEventListener("resize", () => {
         [orb, phoneOrbBtn].forEach((el) => {
           if (!el || !el.style.left || el.style.left === "auto") return;
@@ -9649,6 +9728,7 @@
           const t = parseFloat(el.style.top);
           if (!isNaN(l) && !isNaN(t)) clampFixedOrb(el, l, t);
         });
+        preventDualOrbOverlap();
         const b = document.getElementById("kgyOrbBubble");
         if (b && b.classList.contains("open")) positionOrbBubbleNearOrb();
       });

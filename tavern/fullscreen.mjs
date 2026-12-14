@@ -21,7 +21,7 @@ function resolveHostWindow() {
 const P = resolveHostWindow();
 const D = P.document || document;
 
-const BUILD_REV = 2026121402;
+const BUILD_REV = 2026121403;
 const QR_COLLAPSE_KEY = 'kaguya_qr_collapse_v1';
 const PV_WATCHED_KEY = 'kaguya_pv_watched_v1';
 const PV_POSTER_URL = 'https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg';
@@ -133,6 +133,8 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
        */
       [${HIDDEN_ATTR}="true"] { display: none !important; }
       .kgy-fs-topbar {
+        position: relative;
+        flex: 0 0 auto;
         width: 100%;
         padding: 6px 12px;
         background: linear-gradient(90deg, #120D16 0%, #240F18 50%, #120D16 100%);
@@ -142,7 +144,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         justify-content: center;
         flex-wrap: wrap;
         gap: 8px;
-        z-index: 95;
+        z-index: 20;
         box-sizing: border-box;
       }
       .kgy-fs-open-btn, .kgy-fs-sub-btn, .kgy-fs-back-btn, .kgy-fs-fallback-enter {
@@ -182,25 +184,31 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         outline: 3px solid #F6DC84 !important;
         outline-offset: 3px !important;
       }
-      .kgy-fs-stage {
-        position: fixed;
-        top: max(var(--kgy-host-topbar-offset, 0px), env(safe-area-inset-top, 0px));
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: auto;
-        height: auto;
-        z-index: 1100;
+      #kgy-beta38-stage.kgy-fs-stage {
+        position: fixed !important;
+        top: var(--kgy-host-topbar-offset, 0px) !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: calc(100vh - var(--kgy-host-topbar-offset, 0px)) !important;
+        height: calc(100dvh - var(--kgy-host-topbar-offset, 0px)) !important;
+        min-height: 220px !important;
+        z-index: 2500 !important;
         background: radial-gradient(circle at 50% 25%, #241019 0%, #0B0A0F 72%);
-        display: none;
-        flex-direction: column;
+        display: none !important;
+        flex-direction: column !important;
         overflow-y: auto;
-        box-sizing: border-box;
-        padding-top: 0;
+        box-sizing: border-box !important;
+        padding-top: 0 !important;
         padding-bottom: env(safe-area-inset-bottom, 0px);
+        transform: none !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
       }
-      .kgy-fs-stage.active { display: flex; }
-      .kgy-fs-stage.kgy-fs-mode-story { overflow: hidden; }
+      #kgy-beta38-stage.kgy-fs-stage.active { display: flex !important; }
+      #kgy-beta38-stage.kgy-fs-stage.kgy-fs-mode-story { overflow: hidden !important; }
       .kgy-fs-cover-wrap {
         margin: auto;
         width: 100%;
@@ -275,9 +283,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       .kgy-fs-cover-card.img-failed .kgy-fs-cover-fallback { display: flex; }
       .kgy-fs-story-wrap {
         position: relative;
-        flex: 1;
-        min-height: 0;
-        width: 100%;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
         display: none;
         flex-direction: column;
       }
@@ -313,15 +322,34 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         flex-shrink: 0;
       }
       .kgy-fs-iframe {
-        flex: 1;
-        width: 100%;
-        height: 100%;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 220px !important;
+        display: block !important;
         border: none;
         background: #0B0B0E;
       }
-      @media (max-width: 600px) {
-        .kgy-fs-topbar { padding: 5px 8px; gap: 6px; }
-        .kgy-fs-open-btn, .kgy-fs-sub-btn { padding: 6px 11px; font-size: 12px; min-height: 40px; }
+      @media (max-width: 640px) {
+        .kgy-fs-topbar {
+          padding: 4px 8px;
+          gap: 6px;
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .kgy-fs-topbar::-webkit-scrollbar { display: none; }
+        .kgy-fs-topbar .kgy-fs-open-btn,
+        .kgy-fs-topbar .kgy-fs-sub-btn {
+          padding: 4px 10px;
+          font-size: 11.5px;
+          min-height: 32px;
+          min-width: auto;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
         .kgy-fs-cover-scrim { padding: 14px 16px; }
         .kgy-fs-back-btn { padding: 6px 12px; font-size: 12.5px; }
         .kgy-fs-story-hostbar { padding: 4px 10px; }
@@ -397,14 +425,15 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
       /* Promo PV Cinema Theater Overlay (首进自动弹出 / 随时可重播 / 退卡即停音销毁 / 动态避让酒馆顶栏) */
       .kgy-pv-overlay {
-        position: fixed;
-        top: max(var(--kgy-host-topbar-offset, 0px), env(safe-area-inset-top, 0px));
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: auto;
-        height: auto;
-        z-index: 1200;
+        position: fixed !important;
+        top: var(--kgy-host-topbar-offset, 0px) !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: calc(100vh - var(--kgy-host-topbar-offset, 0px)) !important;
+        height: calc(100dvh - var(--kgy-host-topbar-offset, 0px)) !important;
+        z-index: 2600 !important;
         background: radial-gradient(circle at 50% 24%, rgba(42, 14, 24, 0.94) 0%, rgba(8, 6, 12, 0.97) 72%);
         backdrop-filter: blur(8px);
         display: flex;
@@ -611,7 +640,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   function measureHostTopBarOffset() {
     try {
       const vh = Number(P.innerHeight) || 800;
-      const maxAllowed = Math.max(80, Math.min(180, Math.floor(vh * 0.25)));
+      const maxAllowed = Math.max(56, Math.min(110, Math.floor(vh * 0.18)));
       let bottomEdge = 0;
 
       const considerRect = (el, maxSelfHeight) => {
@@ -623,19 +652,19 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         const w = isFinite(r.width) ? r.width : 1;
         if (h <= 0 || w <= 0) return;
         if (h > maxSelfHeight) return;
-        if (r.top < -8 || r.top > maxAllowed) return;
+        if (r.top < -8 || r.top > 72) return;
         if (r.bottom > bottomEdge) bottomEdge = r.bottom;
       };
 
       const topBar = D.getElementById('top-bar');
       const topHolder = D.getElementById('top-settings-holder');
-      considerRect(topBar, 160);
-      considerRect(topHolder, 140);
+      considerRect(topBar, 110);
+      considerRect(topHolder, 110);
 
       if (topHolder && isElementVisibleForTopBar(topHolder) && typeof topHolder.querySelectorAll === 'function') {
         const toggles = topHolder.querySelectorAll('.drawer-toggle, .drawer-icon');
         for (let i = 0; i < toggles.length; i++) {
-          considerRect(toggles[i], 110);
+          considerRect(toggles[i], 96);
         }
       }
 
@@ -656,11 +685,17 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         D.documentElement.style.setProperty('--kgy-host-topbar-offset', val);
       }
     } catch (_) {}
-    if (stageRoot && stageRoot.style && typeof stageRoot.style.setProperty === 'function') {
-      stageRoot.style.setProperty('--kgy-host-topbar-offset', val);
+    if (stageRoot && stageRoot.style) {
+      if (typeof stageRoot.style.setProperty === 'function') {
+        stageRoot.style.setProperty('--kgy-host-topbar-offset', val);
+      }
+      stageRoot.style.top = val;
     }
-    if (pvOverlay && pvOverlay.style && typeof pvOverlay.style.setProperty === 'function') {
-      pvOverlay.style.setProperty('--kgy-host-topbar-offset', val);
+    if (pvOverlay && pvOverlay.style) {
+      if (typeof pvOverlay.style.setProperty === 'function') {
+        pvOverlay.style.setProperty('--kgy-host-topbar-offset', val);
+      }
+      pvOverlay.style.top = val;
     }
     return topBarOffsetPx;
   }
@@ -1158,6 +1193,23 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     return D.getElementById('form_sheld') || D.getElementById('send_form') || null;
   }
 
+  function resolveStageMountRoot() {
+    try {
+      if (D.body && typeof P.getComputedStyle === 'function') {
+        const cs = P.getComputedStyle(D.body);
+        if (cs && (
+          (cs.transform && cs.transform !== 'none') ||
+          (cs.filter && cs.filter !== 'none') ||
+          (cs.perspective && cs.perspective !== 'none') ||
+          (cs.backdropFilter && cs.backdropFilter !== 'none')
+        )) {
+          return D.documentElement || D.body;
+        }
+      }
+    } catch (_) {}
+    return D.body || D.documentElement;
+  }
+
   function hideHostChatAndInput() {
     const chatEl = D.getElementById('chat');
     const inputContainer = resolveInputContainer();
@@ -1165,7 +1217,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     if (P.KaguyaPhone && typeof P.KaguyaPhone.close === 'function') {
       try { P.KaguyaPhone.close(); } catch (_) {}
     }
-    [chatEl, inputContainer, hostPhoneOrb].filter(Boolean).forEach((el) => {
+    if (topLaunchBar && topLaunchBar.style) {
+      topLaunchBar.style.display = 'none';
+    }
+    [chatEl, inputContainer, hostPhoneOrb, topLaunchBar].filter(Boolean).forEach((el) => {
       el.setAttribute(HIDDEN_ATTR, 'true');
       el.setAttribute('inert', '');
       try { el.inert = true; } catch (_) {}
@@ -1189,13 +1244,22 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       el.removeAttribute('inert');
       try { el.inert = false; } catch (_) {}
     });
+    if (topLaunchBar && topLaunchBar.style) {
+      topLaunchBar.style.display = currentMode === 'chat' ? 'flex' : 'none';
+    }
     if (P.KaguyaPhone && typeof P.KaguyaPhone.syncVisibility === 'function') {
       try { P.KaguyaPhone.syncVisibility(); } catch (_) {}
     }
   }
 
   function ensureStageDom() {
-    if (stageRoot && D.body.contains(stageRoot)) return;
+    const mountRoot = resolveStageMountRoot();
+    if (stageRoot && D.documentElement.contains(stageRoot)) {
+      if (stageRoot.parentNode !== mountRoot && mountRoot) {
+        mountRoot.appendChild(stageRoot);
+      }
+      return;
+    }
 
     stageRoot = D.createElement('div');
     stageRoot.id = 'kgy-beta38-stage';
@@ -1230,7 +1294,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         <iframe class="kgy-fs-iframe" id="kgyFsStoryIframe" title="${WORK_TITLE} 剧情界面"></iframe>
       </div>
     `;
-    D.body.appendChild(stageRoot);
+    (resolveStageMountRoot() || D.body).appendChild(stageRoot);
 
     const coverCard = stageRoot.querySelector('#kgyFsCoverCard');
     const coverImg = stageRoot.querySelector('#kgyFsCoverImg');
@@ -1247,7 +1311,19 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   }
 
   function mountTopBarLauncher() {
-    if (topLaunchBar && D.body.contains(topLaunchBar)) return;
+    const chatEl = D.getElementById('chat');
+    const sheldEl = D.getElementById('sheld');
+    const targetParent = (chatEl && chatEl.parentNode) || sheldEl || D.body;
+    if (topLaunchBar && D.documentElement.contains(topLaunchBar)) {
+      // Ensure launcher stays strictly inside chat container (#sheld) before #chat, NEVER pushing #top-settings-holder down!
+      if (chatEl && chatEl.parentNode && topLaunchBar.parentNode !== chatEl.parentNode) {
+        chatEl.parentNode.insertBefore(topLaunchBar, chatEl);
+      }
+      return;
+    }
+    const stray = D.getElementById('kgy-beta38-topbar');
+    if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
+
     topLaunchBar = D.createElement('div');
     topLaunchBar.id = 'kgy-beta38-topbar';
     topLaunchBar.className = 'kgy-fs-topbar';
@@ -1258,11 +1334,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       <button type="button" class="kgy-fs-sub-btn" id="kgyFsCycleProseStyleBtn">🎨 切换书卷/无包裹</button>
     `;
 
-    const anchor = D.getElementById('top-bar') || D.getElementById('top-settings-holder');
-    if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(topLaunchBar, anchor.nextSibling);
-    } else {
-      D.body.insertBefore(topLaunchBar, D.body.firstChild);
+    if (chatEl && chatEl.parentNode) {
+      chatEl.parentNode.insertBefore(topLaunchBar, chatEl);
+    } else if (targetParent) {
+      targetParent.insertBefore(topLaunchBar, targetParent.firstChild);
     }
 
     topLaunchBar.querySelector('#kgyFsEnter2dBtn')?.addEventListener('click', () => enterStoryFrontend('2d', 'floor'));
@@ -1305,22 +1380,23 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
     currentMode = 'story';
     ensureStageDom();
+    hideHostChatAndInput();
     syncHostTopBarOffset();
     ensureTopBarObserver();
-    hideHostChatAndInput();
     stageRoot.classList.add('active', 'kgy-fs-mode-story');
     stageRoot.querySelector('#kgyFsCoverWrap').style.display = 'none';
     stageRoot.querySelector('#kgyFsStoryWrap').style.display = 'flex';
     stageRoot.querySelector('#kgyFsStoryHostBar').style.display = 'flex';
 
     if (!storyLoaded && storyIframe) {
+      storyIframe.srcdoc = '<!doctype html><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0A0F;color:#F6DC84;font-family:sans-serif;text-align:center;padding:24px;"><div><div style="font-size:15px;font-weight:700;letter-spacing:0.08em;">⚜ 正在加载《秀知院纯爱编年史》2D 全景沙盘…</div><div style="margin-top:8px;font-size:12px;color:#C8C2D2;">若网络较慢请稍候，或点击上方「📜 返回聊天」切换普通正文</div></div></body>';
       try {
         const htmlContent = await (fetchStoryFrontendHtml());
         storyIframe.srcdoc = htmlContent;
         storyLoaded = true;
       } catch (err) {
         console.error('[KaguyaFullscreen] Failed to load story frontend:', err);
-        storyIframe.srcdoc = '<body style="background:#120D16;color:#F6DC84;font-family:sans-serif;padding:40px;text-align:center;"><h2>界面加载未能完成，请点击右上角「📜 返回聊天（普通正文）」稍后重试</h2></body>';
+        storyIframe.srcdoc = '<body style="background:#120D16;color:#F6DC84;font-family:sans-serif;padding:40px;text-align:center;"><h2>界面加载未能完成，请点击上方「📜 返回聊天（普通正文）」稍后重试</h2></body>';
       }
     } else if (storyIframe && storyIframe.contentWindow) {
       try {
@@ -1425,7 +1501,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         syncHostTopBarOffset();
         ensureTopBarObserver();
         mountTopBarLauncher();
-        if (topLaunchBar) topLaunchBar.style.display = 'flex';
+        if (topLaunchBar) topLaunchBar.style.display = currentMode === 'chat' ? 'flex' : 'none';
         scheduleQrSync();
         maybeAutoOpenPromoVideo();
       }
@@ -1528,7 +1604,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   const api = {
     isRemote: IS_REMOTE_LOADER,
-    version: '1.0.8',
+    version: '1.0.9',
     buildRev: BUILD_REV,
     isTargetCardActive,
     syncVisibility: checkCardActiveOrRestore,
