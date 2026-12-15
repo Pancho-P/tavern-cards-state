@@ -1,0 +1,482 @@
+﻿{
+    "cover_main":  {
+                       "sourceName":  "01_cover_main_主视觉封面海报.jpg",
+                       "oldUrl":  "https://pic.imoe.pw/2026/12/13/f9609de031588.jpg",
+                       "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/cover_main.jpg",
+                       "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/cover_main.jpg",
+                       "bytes":  142566,
+                       "file":  "cover_main.jpg"
+                   },
+    "phone_wallpaper":  {
+                            "sourceName":  "02_phone_wallpaper_秀知院手机壁纸.jpg",
+                            "oldUrl":  "https://pic.imoe.pw/2026/12/13/5bbf990d26e2c.jpg",
+                            "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/phone_wallpaper.jpg",
+                            "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/phone_wallpaper.jpg",
+                            "bytes":  124481,
+                            "file":  "phone_wallpaper.jpg"
+                        },
+    "banner_01":  {
+                      "sourceName":  "01_banner_01_樱花校园.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/4b1d06dfa1616.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_01.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_01.jpg",
+                      "bytes":  119573,
+                      "file":  "banner_01.jpg"
+                  },
+    "banner_02":  {
+                      "sourceName":  "02_banner_02_夕阳学生会.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/320ea3ec4ffce.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_02.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_02.jpg",
+                      "bytes":  86738,
+                      "file":  "banner_02.jpg"
+                  },
+    "banner_03":  {
+                      "sourceName":  "03_banner_03_侍奉部红茶.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/fec9374588f2e.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_03.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_03.jpg",
+                      "bytes":  88102,
+                      "file":  "banner_03.jpg"
+                  },
+    "banner_04":  {
+                      "sourceName":  "04_banner_04_图书馆黄昏.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/2c26d65284465.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_04.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_04.jpg",
+                      "bytes":  91098,
+                      "file":  "banner_04.jpg"
+                  },
+    "banner_05":  {
+                      "sourceName":  "05_banner_05_雨夜秋千.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/40a5ac8b7011d.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_05.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_05.jpg",
+                      "bytes":  96573,
+                      "file":  "banner_05.jpg"
+                  },
+    "banner_06":  {
+                      "sourceName":  "06_banner_06_墨谷音乐厅.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/b8c6aca45ca6e.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_06.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_06.jpg",
+                      "bytes":  78512,
+                      "file":  "banner_06.jpg"
+                  },
+    "banner_07":  {
+                      "sourceName":  "07_banner_07_夏日烟花.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/fb12234c9d4fd.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_07.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_07.jpg",
+                      "bytes":  113551,
+                      "file":  "banner_07.jpg"
+                  },
+    "banner_08":  {
+                      "sourceName":  "08_banner_08_奉心祭气球.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/f1858dcf80e37.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_08.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_08.jpg",
+                      "bytes":  118422,
+                      "file":  "banner_08.jpg"
+                  },
+    "banner_09":  {
+                      "sourceName":  "09_banner_09_圣诞雪夜.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/41d270766cb1b.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/banner_09.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/banner_09.jpg",
+                      "bytes":  138821,
+                      "file":  "banner_09.jpg"
+                  },
+    "kaguya":  {
+                   "sourceName":  "01_kaguya_四宫辉夜.jpg",
+                   "oldUrl":  "https://pic.imoe.pw/2026/12/13/be3a576657eea.jpg",
+                   "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/kaguya.jpg",
+                   "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/kaguya.jpg",
+                   "bytes":  30471,
+                   "file":  "kaguya.jpg"
+               },
+    "shirogane":  {
+                      "sourceName":  "02_shirogane_白银御行.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/14cfeb18e3903.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/shirogane.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/shirogane.jpg",
+                      "bytes":  42726,
+                      "file":  "shirogane.jpg"
+                  },
+    "standee_ishigami":  {
+                             "sourceName":  "03_standee_ishigami_石上优.jpg",
+                             "oldUrl":  "https://pic.imoe.pw/2026/12/13/3c1fdaca42c86.jpg",
+                             "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_ishigami.jpg",
+                             "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_ishigami.jpg",
+                             "bytes":  54535,
+                             "file":  "standee_ishigami.jpg"
+                         },
+    "standee_iino":  {
+                         "sourceName":  "04_standee_iino_伊井野弥子.jpg",
+                         "oldUrl":  "https://pic.imoe.pw/2026/12/13/56b0105328f4d.jpg",
+                         "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_iino.jpg",
+                         "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_iino.jpg",
+                         "bytes":  59889,
+                         "file":  "standee_iino.jpg"
+                     },
+    "standee_chika":  {
+                          "sourceName":  "05_standee_chika_藤原千花.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/acedcc34b84c3.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_chika.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_chika.jpg",
+                          "bytes":  66925,
+                          "file":  "standee_chika.jpg"
+                      },
+    "standee_hayasaka":  {
+                             "sourceName":  "06_standee_hayasaka_早坂爱.jpg",
+                             "oldUrl":  "https://pic.imoe.pw/2026/12/13/2394c29473590.jpg",
+                             "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_hayasaka.jpg",
+                             "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_hayasaka.jpg",
+                             "bytes":  66055,
+                             "file":  "standee_hayasaka.jpg"
+                         },
+    "standee_tsubame":  {
+                            "sourceName":  "07_standee_tsubame_子安燕.jpg",
+                            "oldUrl":  "https://pic.imoe.pw/2026/12/13/935091716b339.jpg",
+                            "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_tsubame.jpg",
+                            "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_tsubame.jpg",
+                            "bytes":  59752,
+                            "file":  "standee_tsubame.jpg"
+                        },
+    "standee_kei":  {
+                        "sourceName":  "08_standee_kei_白银圭.jpg",
+                        "oldUrl":  "https://pic.imoe.pw/2026/12/13/cdb608251af91.jpg",
+                        "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_kei.jpg",
+                        "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_kei.jpg",
+                        "bytes":  63026,
+                        "file":  "standee_kei.jpg"
+                    },
+    "standee_maki":  {
+                         "sourceName":  "09_standee_maki_四条真妃.jpg",
+                         "oldUrl":  "https://pic.imoe.pw/2026/12/13/dc846c4368907.jpg",
+                         "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_maki.jpg",
+                         "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_maki.jpg",
+                         "bytes":  59374,
+                         "file":  "standee_maki.jpg"
+                     },
+    "standee_nagisa":  {
+                           "sourceName":  "10_standee_nagisa_柏木渚.jpg",
+                           "oldUrl":  "https://pic.imoe.pw/2026/12/13/e64fd99d6b27f.jpg",
+                           "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_nagisa.jpg",
+                           "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_nagisa.jpg",
+                           "bytes":  52492,
+                           "file":  "standee_nagisa.jpg"
+                       },
+    "standee_tsubasa":  {
+                            "sourceName":  "11_standee_tsubasa_田沼翼.jpg",
+                            "oldUrl":  "https://pic.imoe.pw/2026/12/13/10fe9cd4259fd.jpg",
+                            "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_tsubasa.jpg",
+                            "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_tsubasa.jpg",
+                            "bytes":  58323,
+                            "file":  "standee_tsubasa.jpg"
+                        },
+    "standee_kobachi":  {
+                            "sourceName":  "12_standee_kobachi_大佛小钵.jpg",
+                            "oldUrl":  "https://pic.imoe.pw/2026/12/13/55b0fa10d10bb.jpg",
+                            "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_kobachi.jpg",
+                            "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_kobachi.jpg",
+                            "bytes":  56738,
+                            "file":  "standee_kobachi.jpg"
+                        },
+    "standee_moeha":  {
+                          "sourceName":  "13_standee_moeha_藤原萌叶.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/ab108d2255c06.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_moeha.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_moeha.jpg",
+                          "bytes":  62019,
+                          "file":  "standee_moeha.jpg"
+                      },
+    "standee_tanuma":  {
+                           "sourceName":  "14_standee_tanuma_田沼正造.jpg",
+                           "oldUrl":  "https://pic.imoe.pw/2026/12/13/737aed56c9089.jpg",
+                           "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_tanuma.jpg",
+                           "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_tanuma.jpg",
+                           "bytes":  53897,
+                           "file":  "standee_tanuma.jpg"
+                       },
+    "standee_player":  {
+                           "sourceName":  "15_standee_player_自建主角.jpg",
+                           "oldUrl":  "https://pic.imoe.pw/2026/12/13/bb62ba261f57c.jpg",
+                           "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_player.jpg",
+                           "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_player.jpg",
+                           "bytes":  61405,
+                           "file":  "standee_player.jpg"
+                       },
+    "yukino":  {
+                   "sourceName":  "01_yukino_雪之下雪乃.jpg",
+                   "oldUrl":  "https://pic.imoe.pw/2026/12/13/a5a2f72ee5f57.jpg",
+                   "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/yukino.jpg",
+                   "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/yukino.jpg",
+                   "bytes":  25936,
+                   "file":  "yukino.jpg"
+               },
+    "yui":  {
+                "sourceName":  "02_yui_由比滨结衣.jpg",
+                "oldUrl":  "https://pic.imoe.pw/2026/12/13/505f266c76c84.jpg",
+                "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/yui.jpg",
+                "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/yui.jpg",
+                "bytes":  38929,
+                "file":  "yui.jpg"
+            },
+    "hachiman":  {
+                     "sourceName":  "03_hachiman_比企谷八幡.jpg",
+                     "oldUrl":  "https://pic.imoe.pw/2026/12/13/553f546d7adfe.jpg",
+                     "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/hachiman.jpg",
+                     "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/hachiman.jpg",
+                     "bytes":  35358,
+                     "file":  "hachiman.jpg"
+                 },
+    "standee_iroha":  {
+                          "sourceName":  "04_standee_iroha_一色彩羽.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/3ae1bf4412b8b.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_iroha.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_iroha.jpg",
+                          "bytes":  63313,
+                          "file":  "standee_iroha.jpg"
+                      },
+    "standee_haruno":  {
+                           "sourceName":  "05_standee_haruno_雪之下阳乃.jpg",
+                           "oldUrl":  "https://pic.imoe.pw/2026/12/13/80391036129ce.jpg",
+                           "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_haruno.jpg",
+                           "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_haruno.jpg",
+                           "bytes":  57605,
+                           "file":  "standee_haruno.jpg"
+                       },
+    "standee_mai":  {
+                        "sourceName":  "01_standee_mai_樱岛麻衣.jpg",
+                        "oldUrl":  "https://pic.imoe.pw/2026/12/13/13b1d0b6eee14.jpg",
+                        "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_mai.jpg",
+                        "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_mai.jpg",
+                        "bytes":  45162,
+                        "file":  "standee_mai.jpg"
+                    },
+    "standee_sakuta":  {
+                           "sourceName":  "02_standee_sakuta_梓川咲太.jpg",
+                           "oldUrl":  "https://pic.imoe.pw/2026/12/13/5357dffa3932b.jpg",
+                           "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_sakuta.jpg",
+                           "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_sakuta.jpg",
+                           "bytes":  59549,
+                           "file":  "standee_sakuta.jpg"
+                       },
+    "standee_mahiru":  {
+                           "sourceName":  "03_standee_mahiru_椎名真昼.jpg",
+                           "oldUrl":  "https://pic.imoe.pw/2026/12/13/3d2463bf6b5f7.jpg",
+                           "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_mahiru.jpg",
+                           "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_mahiru.jpg",
+                           "bytes":  57571,
+                           "file":  "standee_mahiru.jpg"
+                       },
+    "standee_amane":  {
+                          "sourceName":  "04_standee_amane_藤宫周.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/bc8d436579958.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_amane.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_amane.jpg",
+                          "bytes":  56715,
+                          "file":  "standee_amane.jpg"
+                      },
+    "standee_komi":  {
+                         "sourceName":  "05_standee_komi_古见硝子.jpg",
+                         "oldUrl":  "https://pic.imoe.pw/2026/12/13/868752137c946.jpg",
+                         "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_komi.jpg",
+                         "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_komi.jpg",
+                         "bytes":  44866,
+                         "file":  "standee_komi.jpg"
+                     },
+    "standee_tadano":  {
+                           "sourceName":  "06_standee_tadano_只野仁人.jpg",
+                           "oldUrl":  "https://pic.imoe.pw/2026/12/13/a49eccc9bf53a.jpg",
+                           "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_tadano.jpg",
+                           "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_tadano.jpg",
+                           "bytes":  65563,
+                           "file":  "standee_tadano.jpg"
+                       },
+    "standee_katou":  {
+                          "sourceName":  "07_standee_katou_加藤惠.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/55c99d5d934d9.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_katou.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_katou.jpg",
+                          "bytes":  58469,
+                          "file":  "standee_katou.jpg"
+                      },
+    "standee_utaha":  {
+                          "sourceName":  "08_standee_utaha_霞之丘诗羽.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/6429db7041e7f.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_utaha.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_utaha.jpg",
+                          "bytes":  59995,
+                          "file":  "standee_utaha.jpg"
+                      },
+    "standee_chitanda":  {
+                             "sourceName":  "09_standee_chitanda_千反田爱瑠.jpg",
+                             "oldUrl":  "https://pic.imoe.pw/2026/12/13/bafc7404b8132.jpg",
+                             "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_chitanda.jpg",
+                             "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_chitanda.jpg",
+                             "bytes":  53445,
+                             "file":  "standee_chitanda.jpg"
+                         },
+    "standee_oreki":  {
+                          "sourceName":  "10_standee_oreki_折木奉太郎.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/6ed870f6abeaf.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_oreki.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_oreki.jpg",
+                          "bytes":  53171,
+                          "file":  "standee_oreki.jpg"
+                      },
+    "standee_hori":  {
+                         "sourceName":  "11_standee_hori_堀京子.jpg",
+                         "oldUrl":  "https://pic.imoe.pw/2026/12/13/c9fa8ddc83688.jpg",
+                         "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_hori.jpg",
+                         "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_hori.jpg",
+                         "bytes":  61616,
+                         "file":  "standee_hori.jpg"
+                     },
+    "standee_miyamura":  {
+                             "sourceName":  "12_standee_miyamura_宫村伊澄.jpg",
+                             "oldUrl":  "https://pic.imoe.pw/2026/12/13/c0f21cdd46311.jpg",
+                             "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_miyamura.jpg",
+                             "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_miyamura.jpg",
+                             "bytes":  64100,
+                             "file":  "standee_miyamura.jpg"
+                         },
+    "kaori":  {
+                  "sourceName":  "13_kaori_宫园薰.jpg",
+                  "oldUrl":  "https://pic.imoe.pw/2026/12/13/96b2ce792956e.jpg",
+                  "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/kaori.jpg",
+                  "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/kaori.jpg",
+                  "bytes":  39561,
+                  "file":  "kaori.jpg"
+              },
+    "kousei":  {
+                   "sourceName":  "14_kousei_有马公生.jpg",
+                   "oldUrl":  "https://pic.imoe.pw/2026/12/13/074001d7bcf05.jpg",
+                   "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/kousei.jpg",
+                   "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/kousei.jpg",
+                   "bytes":  23913,
+                   "file":  "kousei.jpg"
+               },
+    "map_tokyo":  {
+                      "sourceName":  "01_map_tokyo_东京首都圈一级大地图.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/0cad00d183be6.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/map_tokyo.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/map_tokyo.jpg",
+                      "bytes":  168899,
+                      "file":  "map_tokyo.jpg"
+                  },
+    "mapbase":  {
+                    "sourceName":  "02_mapbase_秀知院港区二级沙盘.jpg",
+                    "oldUrl":  "https://pic.imoe.pw/2026/12/13/1b094ece38caa.jpg",
+                    "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/mapbase.jpg",
+                    "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/mapbase.jpg",
+                    "bytes":  135536,
+                    "file":  "mapbase.jpg"
+                },
+    "map_chiba":  {
+                      "sourceName":  "03_map_chiba_总武高与墨谷二级沙盘.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/5276521d9b2bf.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/map_chiba.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/map_chiba.jpg",
+                      "bytes":  132084,
+                      "file":  "map_chiba.jpg"
+                  },
+    "crest":  {
+                  "sourceName":  "04_crest_秀知院红心火漆纹章.jpg",
+                  "oldUrl":  "https://pic.imoe.pw/2026/12/13/023265f235871.jpg",
+                  "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/crest.jpg",
+                  "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/crest.jpg",
+                  "bytes":  39535,
+                  "file":  "crest.jpg"
+              },
+    "astrolabe":  {
+                      "sourceName":  "05_astrolabe_绯红心轨罗盘星盘.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/e2f7557313338.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/astrolabe.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/astrolabe.jpg",
+                      "bytes":  50215,
+                      "file":  "astrolabe.jpg"
+                  },
+    "ornategauge":  {
+                        "sourceName":  "06_ornategauge_绯金双环恋心仪.jpg",
+                        "oldUrl":  "https://pic.imoe.pw/2026/12/13/361432401850e.jpg",
+                        "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/ornategauge.jpg",
+                        "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/ornategauge.jpg",
+                        "bytes":  47159,
+                        "file":  "ornategauge.jpg"
+                    },
+    "orb":  {
+                "sourceName":  "07_orb_恋心命晷悬浮球.jpg",
+                "oldUrl":  "https://pic.imoe.pw/2026/12/13/494bf7cc4c5e8.jpg",
+                "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/orb.jpg",
+                "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/orb.jpg",
+                "bytes":  26705,
+                "file":  "orb.jpg"
+            },
+    "drawerbg":  {
+                     "sourceName":  "08_drawerbg_绯金雕花纹饰底图.jpg",
+                     "oldUrl":  "https://pic.imoe.pw/2026/12/13/419a4328a1e77.jpg",
+                     "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/drawerbg.jpg",
+                     "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/drawerbg.jpg",
+                     "bytes":  68934,
+                     "file":  "drawerbg.jpg"
+                 },
+    "council":  {
+                    "sourceName":  "09_council_学生会室手账底图.jpg",
+                    "oldUrl":  "https://pic.imoe.pw/2026/12/13/ac91c8ae85f71.jpg",
+                    "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/council.jpg",
+                    "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/council.jpg",
+                    "bytes":  68624,
+                    "file":  "council.jpg"
+                },
+    "courtyard":  {
+                      "sourceName":  "10_courtyard_秀知院中庭场景底图.jpg",
+                      "oldUrl":  "https://pic.imoe.pw/2026/12/13/1d6da18a289fd.jpg",
+                      "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/courtyard.jpg",
+                      "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/courtyard.jpg",
+                      "bytes":  110785,
+                      "file":  "courtyard.jpg"
+                  },
+    "chess":  {
+                  "sourceName":  "11_chess_头脑战棋盘场景底图.jpg",
+                  "oldUrl":  "https://pic.imoe.pw/2026/12/13/610e012f592ed.jpg",
+                  "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/chess.jpg",
+                  "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/chess.jpg",
+                  "bytes":  76694,
+                  "file":  "chess.jpg"
+              },
+    "guide_banner":  {
+                         "sourceName":  "01_guide_banner_入学邀请函横幅.jpg",
+                         "oldUrl":  "https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg",
+                         "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/guide_banner.jpg",
+                         "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/guide_banner.jpg",
+                         "bytes":  112593,
+                         "file":  "guide_banner.jpg"
+                     },
+    "mode_pure_art":  {
+                          "sourceName":  "02_mode_pure_art_轻小说阅读模式插画.jpg",
+                          "oldUrl":  "https://pic.imoe.pw/2026/12/13/c5f82dda24044.jpg",
+                          "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/mode_pure_art.jpg",
+                          "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/mode_pure_art.jpg",
+                          "bytes":  68454,
+                          "file":  "mode_pure_art.jpg"
+                      },
+    "mode_2d_art":  {
+                        "sourceName":  "03_mode_2d_art_2D全景战术沙盘插画.jpg",
+                        "oldUrl":  "https://pic.imoe.pw/2026/12/13/f58842c45a6d6.jpg",
+                        "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/mode_2d_art.jpg",
+                        "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/mode_2d_art.jpg",
+                        "bytes":  94223,
+                        "file":  "mode_2d_art.jpg"
+                    },
+    "standee_player_f":  {
+                             "sourceName":  "15_standee_player_自建女主角.jpeg",
+                             "oldUrl":  "https://pic.imoe.pw/2026/12/13/a4a81949aae1e.jpeg",
+                             "backupUrl":  "https://pancho-p.github.io/tavern-cards-state/media/images/standee_player_f.jpg",
+                             "newUrl":  "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_player_f.jpg",
+                             "bytes":  110710,
+                             "file":  "standee_player_f.jpg"
+                         }
+}
