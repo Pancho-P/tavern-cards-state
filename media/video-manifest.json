@@ -32,7 +32,7 @@
       "kind": "image",
       "source": {
         "type": "remote",
-        "url": "https://pic.imoe.pw/2026/12/13/12f8ad1822032.jpg"
+        "url": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/guide_banner.jpg"
       },
       "preload": "lazy",
       "lifetime": "card",
