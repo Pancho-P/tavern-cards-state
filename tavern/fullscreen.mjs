@@ -22,7 +22,7 @@ function resolveHostWindow() {
 const P = resolveHostWindow();
 const D = P.document || document;
 
-const BUILD_REV = 2026122301;
+const BUILD_REV = 2026122302;
 const QR_COLLAPSE_KEY = 'kaguya_qr_collapse_v1';
 const TOPBAR_COLLAPSE_KEY = 'kaguya_topbar_collapsed_v1';
 const PV_WATCHED_KEY = 'kaguya_pv_watched_v1';
@@ -61,6 +61,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   const hiddenHostNodes = new Set();
   const cleanupCallbacks = [];
   let topBarOffsetPx = 0;
+  let lastAppliedTopOffset = '';
+  let lastLauncherPlacementKey = '';
+  let lastHealthWarningState = null;
+  let lastActiveCardState = null;
   let topBarResizeObserver = null;
   let topBarSyncRaf = null;
 
@@ -129,11 +133,15 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   function injectHostStyles() {
     styleEl = D.getElementById('kgy-beta38-host-style');
+    if (styleEl && styleEl.dataset && styleEl.dataset.rev === String(BUILD_REV)) {
+      return;
+    }
     if (!styleEl) {
       styleEl = D.createElement('style');
       styleEl.id = 'kgy-beta38-host-style';
       D.head.appendChild(styleEl);
     }
+    if (styleEl.dataset) styleEl.dataset.rev = String(BUILD_REV);
     styleEl.textContent = `
       /*!
        * 《秀知院纯爱编年史》宿主界面样式表 · © 2026 原作者：柒柒柒 保留所有权利。
@@ -465,6 +473,9 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
           padding: 4px 8px;
           gap: 5px;
           max-width: 95vw;
+          background: rgba(16, 11, 20, 0.94);
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
         }
         #kgy-chat-top-spacer {
           height: 42px;
@@ -482,6 +493,13 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
           min-height: 30px;
           padding: 4px 10px;
           font-size: 11.2px;
+          background: rgba(16, 11, 20, 0.92);
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+        .kgy-fs-health-ov {
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
         }
         .kgy-fs-cover-scrim { padding: 14px 16px; }
         .kgy-fs-back-btn { padding: 6px 12px; font-size: 12.5px; }
@@ -867,7 +885,9 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       // Mobile TT/custom theme safety floor so native floating hamburger / persona icons never collide
       if (isMobile && safeTop < 48) safeTop = 48;
       const launcherTopPx = Math.min(Math.max(6, safeTop + 4), Math.floor(vh * 0.24));
-      if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.setProperty === 'function') {
+      const pKey = launcherTopPx + '|' + vw + '|' + vh;
+      if (pKey !== lastLauncherPlacementKey && D.documentElement && D.documentElement.style && typeof D.documentElement.style.setProperty === 'function') {
+        lastLauncherPlacementKey = pKey;
         D.documentElement.style.setProperty('--kgy-launcher-top', launcherTopPx + 'px');
       }
       return launcherTopPx;
@@ -880,24 +900,27 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     if (isDestroyed || !isTargetCardActive()) return 0;
     topBarOffsetPx = measureHostTopBarOffset();
     const val = topBarOffsetPx + 'px';
-    try {
-      if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.setProperty === 'function') {
-        D.documentElement.style.setProperty('--kgy-host-topbar-offset', val);
+    if (val !== lastAppliedTopOffset) {
+      lastAppliedTopOffset = val;
+      try {
+        if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.setProperty === 'function') {
+          D.documentElement.style.setProperty('--kgy-host-topbar-offset', val);
+        }
+      } catch (_) {}
+      if (stageRoot && stageRoot.style) {
+        if (typeof stageRoot.style.setProperty === 'function') {
+          stageRoot.style.setProperty('--kgy-host-topbar-offset', val);
+        }
+        stageRoot.style.top = val;
       }
-    } catch (_) {}
+      if (pvOverlay && pvOverlay.style) {
+        if (typeof pvOverlay.style.setProperty === 'function') {
+          pvOverlay.style.setProperty('--kgy-host-topbar-offset', val);
+        }
+        pvOverlay.style.top = val;
+      }
+    }
     syncLauncherPlacement();
-    if (stageRoot && stageRoot.style) {
-      if (typeof stageRoot.style.setProperty === 'function') {
-        stageRoot.style.setProperty('--kgy-host-topbar-offset', val);
-      }
-      stageRoot.style.top = val;
-    }
-    if (pvOverlay && pvOverlay.style) {
-      if (typeof pvOverlay.style.setProperty === 'function') {
-        pvOverlay.style.setProperty('--kgy-host-topbar-offset', val);
-      }
-      pvOverlay.style.top = val;
-    }
     return topBarOffsetPx;
   }
 
@@ -938,6 +961,9 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       topBarResizeObserver = null;
     }
     topBarOffsetPx = 0;
+    lastAppliedTopOffset = '';
+    lastLauncherPlacementKey = '';
+    lastHealthWarningState = null;
     try {
       if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.removeProperty === 'function') {
         D.documentElement.style.removeProperty('--kgy-host-topbar-offset');
@@ -1667,7 +1693,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         this.textContent = '🎨 书卷：' + nextStyle;
       }
     });
-    updateHealthRedDot();
+    updateHealthRedDot(true);
     syncTopBarVisibility();
   }
 
@@ -1783,8 +1809,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     };
   }
 
-  function updateHealthRedDot() {
+  function updateHealthRedDot(force) {
     const info = runStaticHealthAudit();
+    if (!force && lastHealthWarningState === info.hasWarning) return;
+    lastHealthWarningState = info.hasWarning;
     if (topLaunchBar) {
       const btn = topLaunchBar.querySelector('#kgyFsHealthBtn');
       if (btn) {
@@ -1987,30 +2015,40 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     styleEl = null;
   }
 
-  function checkCardActiveOrRestore() {
+  function checkCardActiveOrRestore(force) {
     if (isDestroyed) return;
     try {
-      if (!isTargetCardActive()) {
-        hideOrRemoveInactiveHostUi();
-      } else {
-        injectHostStyles();
-        syncHostTopBarOffset();
-        ensureTopBarObserver();
-        mountTopBarLauncher();
-        syncTopBarVisibility();
-        scheduleQrSync();
-        maybeAutoOpenPromoVideo();
+      const active = isTargetCardActive();
+      if (!active) {
+        if (lastActiveCardState !== false || force) {
+          lastActiveCardState = false;
+          hideOrRemoveInactiveHostUi();
+        }
+        return;
       }
+      // Fast no-op path on 1.2s heartbeat when card is already active and DOM is intact (prevents forced reflows!)
+      if (!force && lastActiveCardState === true && styleEl && D.documentElement.contains(styleEl) && topLaunchBar && D.documentElement.contains(topLaunchBar)) {
+        const chatEl = D.getElementById('chat');
+        if (!chatEl || watchedChatEl === chatEl) return;
+      }
+      lastActiveCardState = true;
+      injectHostStyles();
+      syncHostTopBarOffset();
+      ensureTopBarObserver();
+      mountTopBarLauncher();
+      syncTopBarVisibility();
+      scheduleQrSync();
+      maybeAutoOpenPromoVideo();
     } catch (_) {}
   }
 
   function scheduleActiveSync() {
     if (isDestroyed) return;
-    checkCardActiveOrRestore();
+    checkCardActiveOrRestore(true);
     [120, 450].forEach((delay) => {
       const tid = setTimeout(() => {
         pendingTimers.delete(tid);
-        checkCardActiveOrRestore();
+        checkCardActiveOrRestore(true);
       }, delay);
       pendingTimers.add(tid);
     });
@@ -2100,10 +2138,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   const api = {
     isRemote: IS_REMOTE_LOADER,
-    version: '1.1.1',
+    version: '1.1.2',
     buildRev: BUILD_REV,
     isTargetCardActive,
-    syncVisibility: checkCardActiveOrRestore,
+    syncVisibility: () => checkCardActiveOrRestore(true),
     getTopBarOffset: () => topBarOffsetPx,
     syncTopBarOffset: syncHostTopBarOffset,
     setTopBarCollapsed,
