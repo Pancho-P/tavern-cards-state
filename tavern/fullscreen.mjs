@@ -22,8 +22,9 @@ function resolveHostWindow() {
 const P = resolveHostWindow();
 const D = P.document || document;
 
-const BUILD_REV = 2026121601;
+const BUILD_REV = 2026122301;
 const QR_COLLAPSE_KEY = 'kaguya_qr_collapse_v1';
+const TOPBAR_COLLAPSE_KEY = 'kaguya_topbar_collapsed_v1';
 const PV_WATCHED_KEY = 'kaguya_pv_watched_v1';
 const PV_POSTER_URL = 'https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/guide_banner.jpg';
 const PV_LOAD_TIMEOUT_MS = 10000;
@@ -43,6 +44,13 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   let currentMode = 'chat';
   let topLaunchBar = null;
+  let topMiniPill = null;
+  let chatTopSpacer = null;
+  let topBarCollapsed = false;
+  try { topBarCollapsed = P.localStorage.getItem(TOPBAR_COLLAPSE_KEY) === '1'; } catch (_) {}
+  let topBarScrollHidden = false;
+  let watchedChatEl = null;
+  let lastChatScrollTop = 0;
   let stageRoot = null;
   let storyIframe = null;
   let storyLoaded = false;
@@ -134,19 +142,94 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
        */
       [${HIDDEN_ATTR}="true"] { display: none !important; }
       .kgy-fs-topbar {
-        position: relative;
-        flex: 0 0 auto;
-        width: 100%;
-        padding: 6px 12px;
-        background: linear-gradient(90deg, #120D16 0%, #240F18 50%, #120D16 100%);
-        border-bottom: 1.5px solid rgba(212, 175, 55, 0.55);
+        position: fixed;
+        top: max(var(--kgy-launcher-top, 50px), calc(env(safe-area-inset-top, 0px) + 46px));
+        left: var(--kgy-launcher-center-x, 50%);
+        transform: translate3d(-50%, 0, 0);
+        width: max-content;
+        max-width: min(95vw, var(--kgy-launcher-max-w, 860px));
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(18, 13, 22, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1.5px solid rgba(212, 175, 55, 0.62);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
         display: flex;
         align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px;
-        z-index: 20;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 7px;
+        z-index: 2100;
         box-sizing: border-box;
+        opacity: 1;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+      .kgy-fs-topbar::-webkit-scrollbar { display: none; }
+      .kgy-fs-topbar.kgy-topbar--scroll-hidden,
+      .kgy-fs-topbar.kgy-topbar--collapsed,
+      html[data-kgy-phone-modal-open="1"] .kgy-fs-topbar {
+        opacity: 0 !important;
+        transform: translate3d(-50%, -14px, 0) scale(0.97) !important;
+        pointer-events: none !important;
+      }
+      .kgy-fs-collapse-btn {
+        border-style: dashed !important;
+        border-color: rgba(212, 175, 55, 0.55) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        color: #E8DFC8 !important;
+      }
+      .kgy-fs-mini-pill {
+        position: fixed;
+        top: max(var(--kgy-launcher-top, 50px), calc(env(safe-area-inset-top, 0px) + 46px));
+        right: var(--kgy-launcher-right-gap, 10px);
+        z-index: 2100;
+        min-height: 32px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1.2px solid rgba(212, 175, 55, 0.62);
+        background: rgba(18, 13, 22, 0.82);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #F6DC84;
+        font-family: 'Noto Serif SC', 'Microsoft YaHei', sans-serif;
+        font-size: 11.8px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+        opacity: 0.88;
+        transition: opacity 0.22s ease, transform 0.16s ease, filter 0.16s ease;
+      }
+      .kgy-fs-mini-pill.is-visible { display: inline-flex; }
+      .kgy-fs-mini-pill.is-scrolling-down { opacity: 0.38; }
+      .kgy-fs-mini-pill:hover,
+      .kgy-fs-mini-pill:focus-visible {
+        opacity: 1 !important;
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+      html[data-kgy-phone-modal-open="1"] .kgy-fs-mini-pill {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      #kgy-chat-top-spacer {
+        display: block;
+        width: 100%;
+        height: 52px;
+        flex: 0 0 auto;
+        pointer-events: none;
+        transition: height 0.18s ease;
+      }
+      #kgy-chat-top-spacer.is-collapsed {
+        height: 0px !important;
       }
       .kgy-fs-open-btn, .kgy-fs-sub-btn, .kgy-fs-back-btn, .kgy-fs-fallback-enter {
         min-width: 44px;
@@ -180,6 +263,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       .kgy-fs-open-btn:focus-visible,
       .kgy-fs-sub-btn:focus-visible,
       .kgy-fs-back-btn:focus-visible,
+      .kgy-fs-mini-pill:focus-visible,
       .kgy-fs-cover-card:focus-visible,
       .kgy-fs-fallback-enter:focus-visible {
         outline: 3px solid #F6DC84 !important;
@@ -379,14 +463,12 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       @media (max-width: 640px) {
         .kgy-fs-topbar {
           padding: 4px 8px;
-          gap: 6px;
-          flex-wrap: nowrap;
-          justify-content: flex-start;
-          overflow-x: auto;
-          -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
+          gap: 5px;
+          max-width: 95vw;
         }
-        .kgy-fs-topbar::-webkit-scrollbar { display: none; }
+        #kgy-chat-top-spacer {
+          height: 42px;
+        }
         .kgy-fs-topbar .kgy-fs-open-btn,
         .kgy-fs-topbar .kgy-fs-sub-btn {
           padding: 4px 10px;
@@ -395,6 +477,11 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
           min-width: auto;
           white-space: nowrap;
           flex-shrink: 0;
+        }
+        .kgy-fs-mini-pill {
+          min-height: 30px;
+          padding: 4px 10px;
+          font-size: 11.2px;
         }
         .kgy-fs-cover-scrim { padding: 14px 16px; }
         .kgy-fs-back-btn { padding: 6px 12px; font-size: 12.5px; }
@@ -686,11 +773,13 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   function measureHostTopBarOffset() {
     try {
       const vh = Number(P.innerHeight) || 800;
-      const maxAllowed = Math.max(56, Math.min(110, Math.floor(vh * 0.18)));
+      const maxAllowed = Math.max(64, Math.min(136, Math.floor(vh * 0.22)));
       let bottomEdge = 0;
 
       const considerRect = (el, maxSelfHeight) => {
-        if (!isElementVisibleForTopBar(el)) return;
+        if (!el || !isElementVisibleForTopBar(el)) return;
+        const eid = String(el.id || '');
+        if (eid.indexOf('kgy') === 0 || eid === 'sheld' || eid === 'chat' || eid === 'form_sheld') return;
         if (typeof el.getBoundingClientRect !== 'function') return;
         const r = el.getBoundingClientRect();
         if (!r || !isFinite(r.bottom) || !isFinite(r.top)) return;
@@ -698,19 +787,40 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         const w = isFinite(r.width) ? r.width : 1;
         if (h <= 0 || w <= 0) return;
         if (h > maxSelfHeight) return;
-        if (r.top < -8 || r.top > 72) return;
+        if (r.top < -12 || r.top > 96) return;
         if (r.bottom > bottomEdge) bottomEdge = r.bottom;
       };
 
       const topBar = D.getElementById('top-bar');
       const topHolder = D.getElementById('top-settings-holder');
-      considerRect(topBar, 110);
-      considerRect(topHolder, 110);
+      considerRect(topBar, 120);
+      considerRect(topHolder, 120);
 
       if (topHolder && isElementVisibleForTopBar(topHolder) && typeof topHolder.querySelectorAll === 'function') {
         const toggles = topHolder.querySelectorAll('.drawer-toggle, .drawer-icon');
         for (let i = 0; i < toggles.length; i++) {
-          considerRect(toggles[i], 96);
+          considerRect(toggles[i], 104);
+        }
+      }
+
+      // Also detect custom mobile theme / TauriTavern floating top headers or icon bars
+      if (typeof D.querySelectorAll === 'function' && typeof P.getComputedStyle === 'function') {
+        const extraHeaders = D.querySelectorAll('header, [id*="top-bar"], [id*="topbar"], [class*="top-bar"], [class*="topbar"], [class*="mobile-header"]');
+        for (let i = 0; i < extraHeaders.length; i++) {
+          const el = extraHeaders[i];
+          const cs = P.getComputedStyle(el);
+          if (cs && (cs.position === 'fixed' || cs.position === 'sticky' || cs.position === 'absolute')) {
+            considerRect(el, 116);
+          }
+        }
+        if (D.body && D.body.children) {
+          for (let i = 0; i < D.body.children.length; i++) {
+            const ch = D.body.children[i];
+            const cs = P.getComputedStyle(ch);
+            if (cs && (cs.position === 'fixed' || cs.position === 'sticky')) {
+              considerRect(ch, 108);
+            }
+          }
         }
       }
 
@@ -719,6 +829,50 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       return Math.min(px, maxAllowed);
     } catch (_) {
       return 0;
+    }
+  }
+
+  function syncLauncherPlacement() {
+    try {
+      const vw = Number(P.innerWidth) || 800;
+      const vh = Number(P.innerHeight) || 800;
+      const isMobile = vw <= 640;
+      let safeTop = topBarOffsetPx;
+
+      const chatEl = D.getElementById('chat');
+      const sheldEl = D.getElementById('sheld');
+      const anchorEl = (chatEl && isElementVisibleForTopBar(chatEl)) ? chatEl : ((sheldEl && isElementVisibleForTopBar(sheldEl)) ? sheldEl : null);
+      if (anchorEl && typeof anchorEl.getBoundingClientRect === 'function') {
+        const r = anchorEl.getBoundingClientRect();
+        if (r && isFinite(r.top) && r.top >= 0 && r.top < vh * 0.25) {
+          let naturalTop = r.top;
+          if (anchorEl === chatEl && typeof P.getComputedStyle === 'function') {
+            const padT = parseFloat(P.getComputedStyle(chatEl).paddingTop) || 0;
+            if (padT > 0 && padT <= 88) naturalTop += padT;
+          }
+          if (naturalTop > safeTop) safeTop = Math.ceil(naturalTop);
+        }
+        if (r && isFinite(r.left) && isFinite(r.width) && r.width >= 200) {
+          const centerX = Math.round(r.left + r.width / 2);
+          const maxW = Math.max(240, Math.round(Math.min(860, r.width - 16)));
+          const rightGap = Math.max(8, Math.round(vw - (r.left + r.width) + 10));
+          if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.setProperty === 'function') {
+            D.documentElement.style.setProperty('--kgy-launcher-center-x', centerX + 'px');
+            D.documentElement.style.setProperty('--kgy-launcher-max-w', maxW + 'px');
+            D.documentElement.style.setProperty('--kgy-launcher-right-gap', rightGap + 'px');
+          }
+        }
+      }
+
+      // Mobile TT/custom theme safety floor so native floating hamburger / persona icons never collide
+      if (isMobile && safeTop < 48) safeTop = 48;
+      const launcherTopPx = Math.min(Math.max(6, safeTop + 4), Math.floor(vh * 0.24));
+      if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.setProperty === 'function') {
+        D.documentElement.style.setProperty('--kgy-launcher-top', launcherTopPx + 'px');
+      }
+      return launcherTopPx;
+    } catch (_) {
+      return topBarOffsetPx + 6;
     }
   }
 
@@ -731,6 +885,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         D.documentElement.style.setProperty('--kgy-host-topbar-offset', val);
       }
     } catch (_) {}
+    syncLauncherPlacement();
     if (stageRoot && stageRoot.style) {
       if (typeof stageRoot.style.setProperty === 'function') {
         stageRoot.style.setProperty('--kgy-host-topbar-offset', val);
@@ -786,6 +941,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     try {
       if (D.documentElement && D.documentElement.style && typeof D.documentElement.style.removeProperty === 'function') {
         D.documentElement.style.removeProperty('--kgy-host-topbar-offset');
+        D.documentElement.style.removeProperty('--kgy-launcher-top');
+        D.documentElement.style.removeProperty('--kgy-launcher-center-x');
+        D.documentElement.style.removeProperty('--kgy-launcher-max-w');
+        D.documentElement.style.removeProperty('--kgy-launcher-right-gap');
       }
     } catch (_) {}
   }
@@ -1266,7 +1425,10 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     if (topLaunchBar && topLaunchBar.style) {
       topLaunchBar.style.display = 'none';
     }
-    [chatEl, inputContainer, hostPhoneOrb, topLaunchBar].filter(Boolean).forEach((el) => {
+    if (topMiniPill && topMiniPill.style) {
+      topMiniPill.style.display = 'none';
+    }
+    [chatEl, inputContainer, hostPhoneOrb, topLaunchBar, topMiniPill].filter(Boolean).forEach((el) => {
       el.setAttribute(HIDDEN_ATTR, 'true');
       el.setAttribute('inert', '');
       try { el.inert = true; } catch (_) {}
@@ -1290,9 +1452,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       el.removeAttribute('inert');
       try { el.inert = false; } catch (_) {}
     });
-    if (topLaunchBar && topLaunchBar.style) {
-      topLaunchBar.style.display = currentMode === 'chat' ? 'flex' : 'none';
-    }
+    syncTopBarVisibility();
     if (P.KaguyaPhone && typeof P.KaguyaPhone.syncVisibility === 'function') {
       try { P.KaguyaPhone.syncVisibility(); } catch (_) {}
     }
@@ -1356,15 +1516,125 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     storyIframe = stageRoot.querySelector('#kgyFsStoryIframe');
   }
 
-  function mountTopBarLauncher() {
-    const chatEl = D.getElementById('chat');
-    const sheldEl = D.getElementById('sheld');
-    const targetParent = (chatEl && chatEl.parentNode) || sheldEl || D.body;
-    if (topLaunchBar && D.documentElement.contains(topLaunchBar)) {
-      // Ensure launcher stays strictly inside chat container (#sheld) before #chat, NEVER pushing #top-settings-holder down!
-      if (chatEl && chatEl.parentNode && topLaunchBar.parentNode !== chatEl.parentNode) {
-        chatEl.parentNode.insertBefore(topLaunchBar, chatEl);
+  function syncTopBarVisibility() {
+    const inChat = currentMode === 'chat';
+    if (topLaunchBar) {
+      topLaunchBar.style.display = inChat ? 'flex' : 'none';
+      topLaunchBar.classList.toggle('kgy-topbar--collapsed', !!topBarCollapsed);
+      topLaunchBar.classList.toggle('kgy-topbar--scroll-hidden', !topBarCollapsed && !!topBarScrollHidden);
+    }
+    if (topMiniPill) {
+      const showMini = inChat && !!topBarCollapsed;
+      topMiniPill.style.display = showMini ? 'inline-flex' : 'none';
+      topMiniPill.classList.toggle('is-visible', showMini);
+      topMiniPill.classList.toggle('is-scrolling-down', !!topBarScrollHidden);
+    }
+    if (chatTopSpacer) {
+      chatTopSpacer.classList.toggle('is-collapsed', !!topBarCollapsed || !inChat);
+    }
+  }
+
+  function setTopBarCollapsed(flag) {
+    topBarCollapsed = !!flag;
+    if (!topBarCollapsed) {
+      topBarScrollHidden = false;
+    }
+    try { P.localStorage.setItem(TOPBAR_COLLAPSE_KEY, topBarCollapsed ? '1' : '0'); } catch (_) {}
+    syncTopBarVisibility();
+  }
+
+  function onChatScroll() {
+    if (!watchedChatEl || currentMode !== 'chat') return;
+    const st = Math.max(0, Number(watchedChatEl.scrollTop) || 0);
+    const delta = st - lastChatScrollTop;
+    if (st <= 24) {
+      if (topBarScrollHidden) {
+        topBarScrollHidden = false;
+        syncTopBarVisibility();
       }
+    } else if (delta > 12 && st > 36) {
+      if (!topBarScrollHidden) {
+        topBarScrollHidden = true;
+        syncTopBarVisibility();
+      }
+    } else if (delta < -16) {
+      if (topBarScrollHidden) {
+        topBarScrollHidden = false;
+        syncTopBarVisibility();
+      }
+    }
+    lastChatScrollTop = st;
+  }
+
+  function ensureChatScrollWatcher() {
+    const chatEl = D.getElementById('chat');
+    if (!chatEl) return;
+    if (watchedChatEl !== chatEl) {
+      if (watchedChatEl && typeof watchedChatEl.removeEventListener === 'function') {
+        try { watchedChatEl.removeEventListener('scroll', onChatScroll); } catch (_) {}
+      }
+      watchedChatEl = chatEl;
+      lastChatScrollTop = Math.max(0, Number(chatEl.scrollTop) || 0);
+      topBarScrollHidden = false;
+      try {
+        chatEl.addEventListener('scroll', onChatScroll, { passive: true });
+      } catch (_) {
+        try { chatEl.addEventListener('scroll', onChatScroll); } catch (_) {}
+      }
+    }
+    // Keep passive top spacer as first child of #chat so Floor 0 header isn't covered at scrollTop=0
+    if (!chatTopSpacer || !D.documentElement.contains(chatTopSpacer)) {
+      const straySpacer = D.getElementById('kgy-chat-top-spacer');
+      if (straySpacer && straySpacer.parentNode) straySpacer.parentNode.removeChild(straySpacer);
+      chatTopSpacer = D.createElement('div');
+      chatTopSpacer.id = 'kgy-chat-top-spacer';
+      chatTopSpacer.setAttribute('aria-hidden', 'true');
+    }
+    if (chatEl.firstChild !== chatTopSpacer) {
+      chatEl.insertBefore(chatTopSpacer, chatEl.firstChild || null);
+    }
+    chatTopSpacer.classList.toggle('is-collapsed', !!topBarCollapsed || currentMode !== 'chat');
+  }
+
+  function teardownChatScrollWatcher() {
+    if (watchedChatEl && typeof watchedChatEl.removeEventListener === 'function') {
+      try { watchedChatEl.removeEventListener('scroll', onChatScroll); } catch (_) {}
+    }
+    watchedChatEl = null;
+    topBarScrollHidden = false;
+    lastChatScrollTop = 0;
+    if (chatTopSpacer && chatTopSpacer.parentNode) {
+      chatTopSpacer.parentNode.removeChild(chatTopSpacer);
+    }
+    chatTopSpacer = null;
+  }
+
+  function mountTopBarLauncher() {
+    const mountRoot = resolveStageMountRoot() || D.body;
+    ensureChatScrollWatcher();
+    syncLauncherPlacement();
+
+    if (!topMiniPill || !D.documentElement.contains(topMiniPill)) {
+      const strayMini = D.getElementById('kgy-beta38-mini-pill');
+      if (strayMini && strayMini.parentNode) strayMini.parentNode.removeChild(strayMini);
+      topMiniPill = D.createElement('button');
+      topMiniPill.type = 'button';
+      topMiniPill.id = 'kgy-beta38-mini-pill';
+      topMiniPill.className = 'kgy-fs-mini-pill';
+      topMiniPill.setAttribute('aria-label', '展开秀知院顶部快捷栏');
+      topMiniPill.title = '点击展开秀知院快捷工具栏（2D全景 / 指引 / 宣传片 / 书卷 / 体检）';
+      topMiniPill.innerHTML = '⚜ 工具 ▾';
+      topMiniPill.addEventListener('click', () => setTopBarCollapsed(false));
+      if (mountRoot) mountRoot.appendChild(topMiniPill);
+    } else if (mountRoot && topMiniPill.parentNode !== mountRoot) {
+      mountRoot.appendChild(topMiniPill);
+    }
+
+    if (topLaunchBar && D.documentElement.contains(topLaunchBar)) {
+      if (mountRoot && topLaunchBar.parentNode !== mountRoot) {
+        mountRoot.appendChild(topLaunchBar);
+      }
+      syncTopBarVisibility();
       return;
     }
     const stray = D.getElementById('kgy-beta38-topbar');
@@ -1379,18 +1649,18 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       <button type="button" class="kgy-fs-sub-btn" id="kgyFsWatchPvBtn">🎬 宣传片</button>
       <button type="button" class="kgy-fs-sub-btn" id="kgyFsCycleProseStyleBtn">🎨 切换书卷/无包裹</button>
       <button type="button" class="kgy-fs-sub-btn" id="kgyFsHealthBtn" title="检查酒馆插件、图床延迟与长对话变量瘦身">🩺 体检</button>
+      <button type="button" class="kgy-fs-sub-btn kgy-fs-collapse-btn" id="kgyFsCollapseTopBtn" title="收起快捷栏，缩为右上角半透明小胶囊" aria-label="收起顶部快捷栏">▴ 收起</button>
     `;
 
-    if (chatEl && chatEl.parentNode) {
-      chatEl.parentNode.insertBefore(topLaunchBar, chatEl);
-    } else if (targetParent) {
-      targetParent.insertBefore(topLaunchBar, targetParent.firstChild);
+    if (mountRoot) {
+      mountRoot.appendChild(topLaunchBar);
     }
 
     topLaunchBar.querySelector('#kgyFsEnter2dBtn')?.addEventListener('click', () => enterStoryFrontend('2d', 'floor'));
     topLaunchBar.querySelector('#kgyFsOpenGuideBtn')?.addEventListener('click', () => enterStoryFrontend('guide', 'guide'));
     topLaunchBar.querySelector('#kgyFsWatchPvBtn')?.addEventListener('click', () => openPromoVideo({ manual: true }));
     topLaunchBar.querySelector('#kgyFsHealthBtn')?.addEventListener('click', () => openHealthPanel());
+    topLaunchBar.querySelector('#kgyFsCollapseTopBtn')?.addEventListener('click', () => setTopBarCollapsed(true));
     topLaunchBar.querySelector('#kgyFsCycleProseStyleBtn')?.addEventListener('click', function () {
       if (P.__KAGUYA_PROSE_BEAUTIFIER__ && typeof P.__KAGUYA_PROSE_BEAUTIFIER__.cycleStyle === 'function') {
         const nextStyle = P.__KAGUYA_PROSE_BEAUTIFIER__.cycleStyle();
@@ -1398,6 +1668,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
       }
     });
     updateHealthRedDot();
+    syncTopBarVisibility();
   }
 
   function openCover() {
@@ -1513,11 +1784,16 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
   }
 
   function updateHealthRedDot() {
-    if (!topLaunchBar) return;
-    const btn = topLaunchBar.querySelector('#kgyFsHealthBtn');
-    if (!btn) return;
     const info = runStaticHealthAudit();
-    btn.innerHTML = info.hasWarning ? '🩺 体检<span class="kgy-fs-health-dot" title="检测到环境缺项，点击查看"></span>' : '🩺 体检';
+    if (topLaunchBar) {
+      const btn = topLaunchBar.querySelector('#kgyFsHealthBtn');
+      if (btn) {
+        btn.innerHTML = info.hasWarning ? '🩺 体检<span class="kgy-fs-health-dot" title="检测到环境缺项，点击查看"></span>' : '🩺 体检';
+      }
+    }
+    if (topMiniPill) {
+      topMiniPill.innerHTML = info.hasWarning ? '⚜ 工具 ▾<span class="kgy-fs-health-dot" title="检测到环境缺项，点击展开查看"></span>' : '⚜ 工具 ▾';
+    }
   }
 
   async function pruneOldMvuSnapshots(keepLatestCount) {
@@ -1690,10 +1966,15 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
     returnToChat();
     clearHostTopBarOffset();
     teardownQrCollapse();
+    teardownChatScrollWatcher();
     if (topLaunchBar && topLaunchBar.parentNode) {
       topLaunchBar.parentNode.removeChild(topLaunchBar);
     }
     topLaunchBar = null;
+    if (topMiniPill && topMiniPill.parentNode) {
+      topMiniPill.parentNode.removeChild(topMiniPill);
+    }
+    topMiniPill = null;
     if (stageRoot && stageRoot.parentNode) {
       stageRoot.parentNode.removeChild(stageRoot);
     }
@@ -1716,7 +1997,7 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
         syncHostTopBarOffset();
         ensureTopBarObserver();
         mountTopBarLauncher();
-        if (topLaunchBar) topLaunchBar.style.display = currentMode === 'chat' ? 'flex' : 'none';
+        syncTopBarVisibility();
         scheduleQrSync();
         maybeAutoOpenPromoVideo();
       }
@@ -1819,12 +2100,14 @@ if (!IS_REMOTE_LOADER && P.__KAGUYA_FULLSCREEN__ && P.__KAGUYA_FULLSCREEN__.isRe
 
   const api = {
     isRemote: IS_REMOTE_LOADER,
-    version: '1.1.0',
+    version: '1.1.1',
     buildRev: BUILD_REV,
     isTargetCardActive,
     syncVisibility: checkCardActiveOrRestore,
     getTopBarOffset: () => topBarOffsetPx,
     syncTopBarOffset: syncHostTopBarOffset,
+    setTopBarCollapsed,
+    getTopBarState: () => ({ collapsed: topBarCollapsed, scrollHidden: topBarScrollHidden, topBarOffsetPx }),
     setQrCollapsed,
     openPromoVideo,
     closePromoVideo,
