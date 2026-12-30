@@ -1321,25 +1321,30 @@
       font-weight: 600;
     }
 
-    /* 2D Interactive Map Viewport */
+    /* 2D Interactive Map Viewport (V1.2 Enlarged 2.5D Tabletop Diorama Stage) */
     .map-viewport {
       position: relative;
       width: 100%;
-      height: 460px;
+      height: 620px;
       background: #08090D;
       overflow: hidden;
       cursor: grab;
       user-select: none;
       touch-action: none;
+      transition: height 0.26s ease;
     }
+    .map-viewport.expanded { height: 780px; }
     .map-viewport:active { cursor: grabbing; }
-    @media (max-width: 640px) { .map-viewport { height: 360px; } }
+    @media (max-width: 640px) {
+      .map-viewport { height: 430px; }
+      .map-viewport.expanded { height: 560px; }
+    }
 
     .map-stage {
       position: absolute;
       left: 0; top: 0;
-      width: 1000px;
-      height: 562px;
+      width: 1600px;
+      height: 900px;
       transform-origin: 0 0;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -5340,10 +5345,10 @@
         <!-- Unified Filter, Search & Avatar Click-Behavior Toolbar -->
         <div class="ws-lib-toolbar">
           <div class="ws-lib-pills" id="wsLibFilterBar">
-            <button type="button" class="kgy-pill active" data-ws-filter="all">全部 (34)</button>
-            <button type="button" class="kgy-pill" data-ws-filter="kaguya_canon">🏛️ 辉夜·秀知院 (14)</button>
+            <button type="button" class="kgy-pill active" data-ws-filter="all">全部 (49)</button>
+            <button type="button" class="kgy-pill" data-ws-filter="kaguya_canon">🏛️ 辉夜·秀知院 (15)</button>
             <button type="button" class="kgy-pill" data-ws-filter="oregairu">📘 春物·总武高 (5)</button>
-            <button type="button" class="kgy-pill" data-ws-filter="crossover">🌸 跨作接轨 (15)</button>
+            <button type="button" class="kgy-pill" data-ws-filter="crossover">🌸 跨作接轨 (29)</button>
             <button type="button" class="kgy-pill" data-ws-filter="female">♀ 女角色</button>
             <button type="button" class="kgy-pill" data-ws-filter="male">♂ 男角色</button>
           </div>
@@ -5758,7 +5763,7 @@
           <div class="map-title-block">
             <div class="map-emblem-sq">秀</div>
             <div>
-              <div style="font-family:var(--kgy-font-serif);font-size:15.5px;font-weight:700;">秀知院舆图 v2 · 贵族学园与临海学区 2D 战术沙盘</div>
+              <div style="font-family:var(--kgy-font-serif);font-size:15.5px;font-weight:700;">秀知院大舆图 V1.2 · 东京首都圈与六大二级 2.5D 微立体跑团沙盘</div>
               <div style="font-size:11.5px;color:#ABA5B4;">拖拽平移 · 滚轮/按钮缩放 · 点击头像或地标联动正文小窗</div>
             </div>
           </div>
@@ -5773,10 +5778,14 @@
         <div class="map-tier-bar">
           <div class="map-tier-pills">
             <span style="font-size:12px;color:var(--kgy-gold);font-weight:700;">🗺️ 层级舆图：</span>
-            <button class="map-tier-btn active" type="button" data-map-tier="tokyo">🗾 东京首都圈大地图 (一级)</button>
-            <button class="map-tier-btn" type="button" data-map-tier="shuchiin">🏛️ 秀知院学园 (二级)</button>
-            <button class="map-tier-btn" type="button" data-map-tier="chiba_music">🌊 总武高·千叶临海与墨谷 (二级)</button>
-            <button class="map-tier-btn" type="button" id="btnV11ToggleInterior">🏢 四大场馆室内拆层 (正俯视)</button>
+            <button class="map-tier-btn active" type="button" data-map-tier="tokyo">🗾 东京全域 (一级)</button>
+            <button class="map-tier-btn" type="button" data-map-tier="shuchiin">🏛️ 秀知院与征岭 (二级)</button>
+            <button class="map-tier-btn" type="button" data-map-tier="chiba_music">🌊 千叶总武高 (二级)</button>
+            <button class="map-tier-btn" type="button" data-map-tier="shimokitazawa_music">🎸 下北泽与墨谷 (二级)</button>
+            <button class="map-tier-btn" type="button" data-map-tier="shibuya_craft">✂️ 涩谷原宿商圈 (二级)</button>
+            <button class="map-tier-btn" type="button" data-map-tier="minato_culture">📚 图书馆与丰之崎石蕗 (二级)</button>
+            <button class="map-tier-btn" type="button" data-map-tier="houshin_fantasy" style="border-color:rgba(244,114,182,0.55);color:#FBCFE8;">🏰 奉心祭奇幻沙盘 (彩蛋)</button>
+            <button class="map-tier-btn" type="button" id="btnV11ToggleInterior">🏢 十大场馆室内拆层</button>
             <button class="map-chip" type="button" id="btnV11ToggleFog" title="开启后未去过的跨校地点呈探索迷雾，已走过地点自动绘制足迹">🌫️ 迷雾探索: 开</button>
             <span id="kgyV11SeasonTag" class="map-phase-badge" style="font-size:11px;">🌸 春樱差分</span>
           </div>
@@ -5808,11 +5817,11 @@
               秀知院全域沙盘 ｜ 核心地标 <strong>9</strong> · 亮灯 <strong id="hudLitCount">9</strong> · 在场角色 <strong id="hudCharCount">6</strong>
             </div>
             <div class="map-hud-filters" id="mapCatFilters">
-              <button class="map-chip red-on" type="button" data-cat="all">全部地点 (9)</button>
-              <button class="map-chip" type="button" data-cat="shuchiin">🏛️ 秀知院本馆</button>
-              <button class="map-chip" type="button" data-cat="alliance">☕ 跨校联谊区</button>
-              <button class="map-chip" type="button" data-cat="music">🎻 社团与琴房</button>
-              <button class="map-chip" type="button" data-cat="secret">🌹 秘密约会点</button>
+              <button class="map-chip red-on" type="button" data-cat="all">全部地点</button>
+              <button class="map-chip" type="button" data-cat="shuchiin">🏛️ 秀知院/征岭</button>
+              <button class="map-chip" type="button" data-cat="alliance">☕ 跨校/商圈</button>
+              <button class="map-chip" type="button" data-cat="music">🎸 摇滚/音乐</button>
+              <button class="map-chip" type="button" data-cat="secret">🏰 约会/奇幻</button>
             </div>
           </div>
 
@@ -5821,13 +5830,14 @@
             <button id="btnMapZoomOut" class="map-zbtn" type="button" title="缩小">－</button>
             <button id="btnMapReset" class="map-zbtn" type="button" title="全图">全图</button>
             <button id="btnMapCenterPlayer" class="map-zbtn" type="button" title="定位主角">🎯</button>
+            <button id="btnMapExpand" class="map-zbtn" type="button" title="放大/恢复地图视野">⛶</button>
           </div>
 
           <div id="mapStage" class="map-stage">
             <img class="map-base-img" data-asset="mapbase" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="秀知院2D战术地图底图" />
             <div id="mapLightOverlay" class="map-light-overlay"></div>
             <div id="kgyV11SeasonFx" class="kgy-v11-season-fx"></div>
-            <svg id="mapLinesSvg" class="map-svg-layer" viewBox="0 0 1000 562"></svg>
+            <svg id="mapLinesSvg" class="map-svg-layer" viewBox="0 0 1600 900"></svg>
             <div id="mapLandmarksLayer"></div>
             <div id="mapCharsLayer"></div>
           </div>
@@ -5850,6 +5860,9 @@
             <button type="button" class="kgy-v11-tab" data-int-id="sobu_club">☕ 总武高·侍奉部</button>
             <button type="button" class="kgy-v11-tab" data-int-id="minato_lib">📚 港区合作图书馆</button>
             <button type="button" class="kgy-v11-tab" data-int-id="sumiya_hall">🎻 墨谷音乐厅</button>
+            <button type="button" class="kgy-v11-tab" data-int-id="starry_livehouse">🎸 下北泽 STARRY</button>
+            <button type="button" class="kgy-v11-tab" data-int-id="gojo_workshop">🪡 原宿·五条工坊</button>
+            <button type="button" class="kgy-v11-tab" data-int-id="seirei_council">❄️ 征岭·姐妹校交流室</button>
           </div>
           <div id="kgyV11InteriorCanvas" class="kgy-v11-interior-canvas"></div>
           <div id="kgyV11InteriorPreviewBar" style="margin-top:9px;padding:9px 11px;border-radius:8px;background:rgba(255,255,255,0.045);border:1px solid rgba(212,175,55,0.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
@@ -6180,7 +6193,51 @@
         guide_banner: "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/guide_banner.jpg",
         mode_pure_art: "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/mode_pure_art.jpg",
         mode_2d_art: "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/mode_2d_art.jpg",
-        standee_player_f: "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_player_f.jpg"
+        standee_player_f: "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_player_f.jpg",
+        banner_10_starry: "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/banner_10_starry.jpg",
+        banner_11_fantasy_fest: "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/banner_11_fantasy_fest.jpg"
+      };
+
+      // V1.2 云端资产注册表（28项 @media-v3 挂载，提前于脚本 #1 初始化以保证首帧即渲染原画）
+      window.CLOUD_ASSETS_V12 = {
+        "regions_25d": {
+          "region_shuchiin_seirei": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_shuchiin_seirei.webp",
+          "region_chiba_sobu": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_chiba_sobu.webp",
+          "region_shimokitazawa_music": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_shimokitazawa_music.webp",
+          "region_shibuya_craft": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_shibuya_craft.webp",
+          "region_minato_culture": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_minato_culture.webp",
+          "region_houshin_fantasy": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_houshin_fantasy.webp"
+        },
+        "interiors_v12": {
+          "starry_livehouse": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/interiors_v12/starry_livehouse.webp",
+          "gojo_workshop": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/interiors_v12/gojo_workshop.webp",
+          "seirei_council": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/interiors_v12/seirei_council.webp"
+        },
+        "standees_v12": {
+          "standee_alya": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_alya.jpg",
+          "standee_kuze": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_kuze.jpg",
+          "standee_yuki_suou": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_yuki_suou.jpg",
+          "standee_masha": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_masha.jpg",
+          "standee_marin": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_marin.jpg",
+          "standee_gojo": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_gojo.jpg",
+          "standee_yanami": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_yanami.jpg",
+          "standee_nukumizu": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_nukumizu.jpg",
+          "standee_lemon": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_lemon.jpg",
+          "standee_komari": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_komari.jpg",
+          "standee_bocchi": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_bocchi.jpg",
+          "standee_kita": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_kita.jpg",
+          "standee_nijika": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_nijika.jpg",
+          "standee_ryo": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_ryo.jpg",
+          "standee_eriri": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_eriri.jpg"
+        },
+        "banners_v12": {
+          "banner_10_starry": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/banner_10_starry.jpg",
+          "banner_11_fantasy_fest": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/banner_11_fantasy_fest.jpg"
+        },
+        "audio_v12": {
+          "starry_rock": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/audio_v12/starry_rock.mp3",
+          "houshin_fantasy": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/audio_v12/houshin_fantasy.mp3"
+        }
       };
 
       const ASSETS_AVATAR = {
@@ -6249,54 +6306,190 @@
         "夏日烟花":   { order: 7, short: "07 · 夏日烟花", title: "八月盛夏 · 隅田川花火（东京夜空绽放的绯金焰火）", sub: "听不见心跳声的夏夜出租车与天台仰望", scene: "8月中旬 · 夜晚 ｜ 车站月台与花火看台 ｜ 绯红与流金烟花照亮整片东京夏夜", asset: "banner_07" },
         "奉心祭气球": { order: 8, short: "08 · 奉心祭气球", title: "十月 · 秀知院奉心祭（哥特钟楼与漫天心形气球）", sub: "跨校学园祭最高潮的奉心传说之夜", scene: "10月下旬 · 放学后 ｜ 秀知院·屋顶 ｜ 成千上万枚绯红心形气球升向暮色星空", asset: "banner_08" },
         "圣诞雪夜":   { order: 9, short: "09 · 圣诞雪夜", title: "十二月 · 东京平安夜初雪（榉树坂彩灯与静谧长椅）", sub: "冬夜初雪中的围巾、热饮与真挚告白", scene: "12月下旬 · 夜晚 ｜ 商店街与便利店 ｜ 细雪落在暖光树影与长椅上，呵气成霜", asset: "banner_09" },
+        "下北泽摇滚夜": { order: 10, short: "10 · 下北泽摇滚夜", title: "十月 · 下北泽 STARRY 摇滚夜（红砖地下室与霓虹灯牌）", sub: "结束乐队地下室排练与热汗安可的青春摇滚圣地", scene: "10月上旬 · 夜晚 ｜ 下北泽·Livehouse STARRY ｜ 红砖台阶尽头溢出电吉他音色与炽热欢呼", asset: "banner_10_starry" },
+        "奉心奇幻舞台": { order: 11, short: "11 · 奉心奇幻舞台", title: "十月奉心祭 · 奇幻桌游与翡翠森林舞台（全员梦幻跨校盛典）", sub: "藤原巨型棋盘、海梦×英梨梨翡翠森林剧场与结束乐队篝火安可", scene: "10月下旬 · 夜晚 ｜ 奉心祭·奇幻桌游与戏剧舞台 ｜ 鎏金棋盘与翡翠森林灯海在漫天心形气球下交织辉映", asset: "banner_11_fantasy_fest" },
         courtyard:    { order: 0, short: "暮色钟楼", title: "秀知院暮色钟楼与樱庭（典藏副景）", sub: "秀知院学园中庭", scene: "5月中旬 · 放学后 ｜ 秀知院·学园中庭 ｜ 暮色钟声回荡", asset: "courtyard" },
         council:      { order: 0, short: "议事绒帘", title: "秀知院学生会室（典藏副景）", sub: "学生会红绒议事厅", scene: "5月中旬 · 放学后 ｜ 秀知院·学生会室 ｜ 红绒帷幕低垂", asset: "council" },
         chess:        { order: 0, short: "红茶棋局", title: "红茶与恋爱头脑战棋局（典藏副景）", sub: "跨校博弈意象", scene: "5月中旬 · 放学后 ｜ 跨校联谊咖啡馆 ｜ 红茶热气袅袅", asset: "chess" }
       };
 
       // Landmarks aligned precisely to the architectural layout of ASSETS.mapbase (1000 x 562)
-      // Multi-Tier Map System: Level 1 Tokyo Overworld + Level 2 Shuchiin + Level 2 Chiba/Sumiya
+      
+      // V1.2 Full-Color 2.5D Isometric Tabletop Diorama SVG Fallback Generator (until @media-v3 WebP art is uploaded)
+      function buildIsometricDioramaSvg(tierKey) {
+        const themes = {
+          shuchiin: { bg1: '#191322', bg2: '#2B1520', grid: 'rgba(246,220,132,0.14)', title: '港区 · 秀知院学园与姐妹校征岭 2.5D 沙盘', blocks: [
+            { x: 380, y: 240, w: 220, h: 120, c: '#8B2635', r: '#C0394D', lbl: '秀知院·教室主栋' },
+            { x: 740, y: 200, w: 230, h: 130, c: '#9E1F2E', r: '#E11D2B', lbl: '秀知院·学生会室' },
+            { x: 1120, y: 195, w: 170, h: 140, c: '#5B2A4A', r: '#D4AF37', lbl: '奉心钟楼屋顶' },
+            { x: 780, y: 455, w: 260, h: 150, c: '#3B2C38', r: '#F472B6', lbl: '染井樱喷泉中庭' },
+            { x: 1245, y: 485, w: 210, h: 125, c: '#2A4A3A', r: '#34D399', lbl: '竹林和式弓道场' },
+            { x: 390, y: 635, w: 260, h: 140, c: '#28456E', r: '#93C5FD', lbl: '姐妹校·征岭交流馆' }
+          ], river: 'M 100 520 Q 520 560 950 510 T 1520 560' },
+          chiba_music: { bg1: '#0D1C30', bg2: '#142E4C', grid: 'rgba(125,211,252,0.14)', title: '千叶湾岸 · 总武高侍奉部与临海栈道 2.5D 沙盘', blocks: [
+            { x: 390, y: 280, w: 290, h: 160, c: '#334E73', r: '#60A5FA', lbl: '总武高·特别栋侍奉部' },
+            { x: 780, y: 615, w: 280, h: 125, c: '#1E4E5F', r: '#2DD4BF', lbl: '千叶湾岸单轨换乘站' },
+            { x: 1185, y: 430, w: 270, h: 150, c: '#7C3238', r: '#FBBF24', lbl: '临海红砖跨校联谊咖啡馆' }
+          ], river: 'M 1040 0 C 980 280 1050 620 960 900 L 1600 900 L 1600 0 Z' },
+          shimokitazawa_music: { bg1: '#151026', bg2: '#23163B', grid: 'rgba(244,114,182,0.15)', title: '下北泽 Livehouse STARRY 与墨谷音乐医疗区 2.5D 沙盘', blocks: [
+            { x: 325, y: 270, w: 260, h: 145, c: '#6B1D4C', r: '#F472B6', lbl: '下北泽 · Livehouse STARRY' },
+            { x: 350, y: 610, w: 270, h: 135, c: '#3B2866', r: '#A78BFA', lbl: '下北泽 · 复古唱片乐器街' },
+            { x: 840, y: 265, w: 270, h: 150, c: '#7A4B22', r: '#F6DC84', lbl: '练马 · 墨谷木质穹顶音乐厅' },
+            { x: 825, y: 600, w: 250, h: 140, c: '#1E4B45', r: '#5EEAD4', lbl: '白石喷泉与攀爬架广场' },
+            { x: 1300, y: 425, w: 250, h: 170, c: '#1E3A5F', r: '#7DD3FC', lbl: '四宫直属 · 田沼综合医院' }
+          ], river: 'M 610 120 Q 650 450 600 780' },
+          shibuya_craft: { bg1: '#21141E', bg2: '#321B28', grid: 'rgba(251,191,36,0.14)', title: '涩谷原宿手作布料街与港区商店街 2.5D 沙盘', blocks: [
+            { x: 335, y: 265, w: 270, h: 145, c: '#7C3E24', r: '#FDBA74', lbl: '原宿布料街 · 五条人偶工坊' },
+            { x: 365, y: 615, w: 280, h: 140, c: '#831843', r: '#F472B6', lbl: '涩谷潮玩影棚与甜品街' },
+            { x: 810, y: 445, w: 280, h: 155, c: '#78350F', r: '#FCD34D', lbl: '拱廊商店街 · 伊织西点铺' },
+            { x: 1270, y: 280, w: 250, h: 145, c: '#334155', r: '#CBD5E1', lbl: '港区高级公寓外廊' },
+            { x: 1255, y: 625, w: 245, h: 140, c: '#1E3A34', r: '#6EE7B7', lbl: '樱树暖灯 · 邻近公园秋千' }
+          ], river: 'M 140 445 L 1460 445' },
+          minato_culture: { bg1: '#101B29', bg2: '#1C2E3E', grid: 'rgba(147,197,253,0.14)', title: '港区合作图书馆与丰之崎/石蕗文创带 2.5D 沙盘', blocks: [
+            { x: 385, y: 280, w: 290, h: 155, c: '#1E40AF', r: '#93C5FD', lbl: '港区市立合作图书馆' },
+            { x: 405, y: 625, w: 280, h: 145, c: '#7C2D12', r: '#FBBF24', lbl: '丰之崎樱坡 · 美术文创部室' },
+            { x: 1210, y: 285, w: 270, h: 145, c: '#312E81', r: '#C4B5FD', lbl: '私立伊旦高校走廊' },
+            { x: 1190, y: 620, w: 280, h: 145, c: '#0F4C5C', r: '#38BDF8', lbl: '柳岸水道 · 石蕗文艺部' }
+          ], river: 'M 950 90 Q 1080 460 980 860' },
+          houshin_fantasy: { bg1: '#120A22', bg2: '#271033', grid: 'rgba(246,220,132,0.18)', title: '十月奉心祭 · 奇幻桌游与戏剧微立体跑团沙盘（彩蛋特设）', blocks: [
+            { x: 800, y: 205, w: 270, h: 145, c: '#991B1B', r: '#FDE047', lbl: '绯红心形气球 · 星辰钟楼祭坛' },
+            { x: 800, y: 475, w: 320, h: 165, c: '#312E81', r: '#F6DC84', lbl: '藤原桌游部 · 巨型鎏金棋盘广场' },
+            { x: 335, y: 285, w: 255, h: 140, c: '#0C4A6E', r: '#7DD3FC', lbl: '艾莉莎 · 俄式银雪冰晶茶亭' },
+            { x: 355, y: 645, w: 280, h: 145, c: '#065F46', r: '#34D399', lbl: '海梦×英梨梨 · 翡翠精灵魔导舞台' },
+            { x: 1265, y: 620, w: 280, h: 145, c: '#831843', r: '#FB7185', lbl: '结束乐队 · 星光露天摇滚篝火台' }
+          ], river: 'M 335 285 L 800 475 L 355 645 M 800 205 L 800 475 L 1265 620', isFantasy: true }
+        };
+        const t = themes[tierKey] || themes.shimokitazawa_music;
+        const isoPolys = t.blocks.map((b) => {
+          const hw = b.w / 2, hh = b.h / 2, lift = 24;
+          const topPts = `${b.x},${b.y - hh - lift} ${b.x + hw},${b.y - lift} ${b.x},${b.y + hh - lift} ${b.x - hw},${b.y - lift}`;
+          const leftPts = `${b.x - hw},${b.y - lift} ${b.x},${b.y + hh - lift} ${b.x},${b.y + hh} ${b.x - hw},${b.y}`;
+          const rightPts = `${b.x + hw},${b.y - lift} ${b.x},${b.y + hh - lift} ${b.x},${b.y + hh} ${b.x + hw},${b.y}`;
+          return `<g>
+            <ellipse cx="${b.x}" cy="${b.y + 10}" rx="${hw * 0.96}" ry="${hh * 0.92}" fill="rgba(0,0,0,0.42)"/>
+            <polygon points="${leftPts}" fill="${b.c}" opacity="0.88" stroke="${b.r}" stroke-width="1.4"/>
+            <polygon points="${rightPts}" fill="${b.c}" opacity="0.64" stroke="${b.r}" stroke-width="1.4"/>
+            <polygon points="${topPts}" fill="${b.c}" stroke="${b.r}" stroke-width="2.2"/>
+            <polygon points="${b.x},${b.y - hh - lift + 12} ${b.x + hw - 18},${b.y - lift} ${b.x},${b.y + hh - lift - 12} ${b.x - hw + 18},${b.y - lift}" fill="${b.r}" opacity="0.16"/>
+            <text x="${b.x}" y="${b.y - lift + 5}" text-anchor="middle" fill="#FFF8E1" font-size="16" font-weight="700" font-family="serif">${b.lbl}</text>
+          </g>`;
+        }).join('');
+        const fantasyExtra = t.isFantasy
+          ? `<circle cx="800" cy="475" r="245" fill="none" stroke="#F6DC84" stroke-width="1.8" stroke-dasharray="10 8" opacity="0.45"/>
+             <circle cx="800" cy="475" r="345" fill="none" stroke="#F472B6" stroke-width="1.3" stroke-dasharray="6 10" opacity="0.35"/>`
+          : '';
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${t.bg1}"/><stop offset="100%" stop-color="${t.bg2}"/></linearGradient>
+            <pattern id="iso" width="80" height="46" patternUnits="userSpaceOnUse">
+              <path d="M40 0 L80 23 L40 46 L0 23 Z" fill="none" stroke="${t.grid}" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg)"/>
+          <rect width="1600" height="900" fill="url(#iso)"/>
+          <path d="${t.river}" fill="none" stroke="${t.isFantasy ? '#F6DC84' : '#7DD3FC'}" stroke-width="${t.isFantasy ? 5 : 18}" stroke-linecap="round" stroke-dasharray="${t.isFantasy ? '12 10' : 'none'}" opacity="0.28"/>
+          ${fantasyExtra}
+          ${isoPolys}
+          <rect x="26" y="838" width="660" height="38" rx="8" fill="rgba(8,8,14,0.72)" stroke="rgba(212,175,55,0.45)" stroke-width="1.2"/>
+          <text x="44" y="863" fill="#F6DC84" font-size="16" font-family="serif">${t.title} · 2.5D 等距矢量沙盘（离线/弱网备用视图）</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+      window.__KAGUYA_BUILD_ISO_SVG__ = buildIsometricDioramaSvg;
+
+      // Multi-Tier Map System V1.2: Level 1 Tokyo Overworld + 6 Level 2 Isometric Tabletop Diorama Regions (1600 x 900)
       const MAP_TIERS = {
         tokyo: {
           name: "东京首都圈全域大地图 (一级总览)",
           asset: "map_tokyo",
-          breadcrumb: "当前层级：东京首都圈全域总览（点击区域节点可下钻二级地图）"
+          breadcrumb: "当前层级：东京首都圈全域总览（点击六大区域节点即可下钻二级 2.5D 跑团沙盘）"
         },
         shuchiin: {
-          name: "港区 · 秀知院贵族学园 (二级地图)",
+          name: "港区 · 秀知院学园与姐妹校征岭 (二级 2.5D 沙盘)",
           asset: "mapbase",
-          breadcrumb: "东京首都圈大地图 ▸ 港区 · 秀知院贵族学园（二级精细沙盘）"
+          v12Slot: "region_shuchiin_seirei",
+          breadcrumb: "东京全域 ▸ 港区 · 秀知院贵族学园与姐妹校征岭交流区（2.5D 微立体沙盘）"
         },
         chiba_music: {
-          name: "千叶总武高临海 & 墨谷音乐街区 (二级地图)",
+          name: "千叶湾岸 · 总武高侍奉部与临海栈道 (二级 2.5D 沙盘)",
           asset: "map_chiba",
-          breadcrumb: "东京首都圈大地图 ▸ 千叶总武高与墨谷音乐街区（二级精细沙盘）"
+          v12Slot: "region_chiba_sobu",
+          breadcrumb: "东京全域 ▸ 千叶湾岸 · 总武高侍奉部与临海咖啡栈道（2.5D 微立体沙盘）"
+        },
+        shimokitazawa_music: {
+          name: "下北泽 STARRY 与练马墨谷音乐医疗区 (二级 2.5D 沙盘)",
+          asset: null,
+          v12Slot: "region_shimokitazawa_music",
+          breadcrumb: "东京全域 ▸ 下北泽 Livehouse STARRY 与墨谷音乐医疗区（2.5D 微立体沙盘）"
+        },
+        shibuya_craft: {
+          name: "涩谷原宿手作布料街与港区商店街 (二级 2.5D 沙盘)",
+          asset: null,
+          v12Slot: "region_shibuya_craft",
+          breadcrumb: "东京全域 ▸ 涩谷原宿手作布料街、五条工坊与商店街西点区（2.5D 微立体沙盘）"
+        },
+        minato_culture: {
+          name: "港区合作图书馆与丰之崎/石蕗文创带 (二级 2.5D 沙盘)",
+          asset: null,
+          v12Slot: "region_minato_culture",
+          breadcrumb: "东京全域 ▸ 港区合作图书馆、丰之崎美术室与石蕗文艺部（2.5D 微立体沙盘）"
+        },
+        houshin_fantasy: {
+          name: "十月奉心祭 · 奇幻桌游与戏剧微立体沙盘 (选项 A 彩蛋图)",
+          asset: null,
+          v12Slot: "region_houshin_fantasy",
+          breadcrumb: "东京全域 ▸ 十月奉心祭 · 奇幻桌游与戏剧微立体跑团沙盘（特设彩蛋会场）"
         }
       };
 
       const LANDMARKS = [
-        { id: "tk_minato", tier: "tokyo", drillTo: "shuchiin", schemaLoc: "秀知院·学园中庭", name: "港区 · 秀知院贵族学区", cat: "shuchiin", x: 365, y: 345, lit: true, level: "一级核心区 · 可下钻", access: "🏛️ 秀知院本馆、合作图书馆与港区公寓", desc: "东京港区核心贵族学区，涵盖秀知院学园、港区合作图书馆与邻家公寓街区。", banner: "樱花校园" },
-        { id: "tk_chiba", tier: "tokyo", drillTo: "chiba_music", schemaLoc: "总武高·侍奉部活动室", name: "千叶湾岸 · 总武高临海学区", cat: "alliance", x: 840, y: 315, lit: true, level: "一级联谊区 · 可下钻", access: "🌊 跨东京湾单轨直连总武高侍奉部", desc: "总武高侍奉部与临海咖啡栈道所在的千叶湾岸，海风与青春日常交织。", banner: "侍奉部红茶" },
-        { id: "tk_nerima", tier: "tokyo", drillTo: "chiba_music", schemaLoc: "墨谷音乐厅", name: "练马 · 墨谷音乐厅与田沼医疗区", cat: "music", x: 245, y: 185, lit: true, level: "一级守护线 · 可下钻", access: "🎻 墨谷音乐厅 · 喷泉广场 · 田沼综合医院", desc: "宫园薰与有马公生合奏排练的音乐圣地，毗邻四宫家直属田沼综合医院。", banner: "墨谷音乐厅" },
-        { id: "tk_ginza", tier: "tokyo", drillTo: "shuchiin", schemaLoc: "商店街与便利店", name: "银座 · 港区商店街与伊旦通学圈", cat: "secret", x: 432, y: 258, lit: true, level: "一级通学商圈", access: "🌹 电影院 · 商店街书店 · 私立伊旦高校", desc: "周末电影院攻防、伴手礼采买与通学电车交汇的繁华街区。", banner: "夏日烟花" },
+        // Level 1 Tokyo Overworld (6 drillable regional hubs on 1600x900 canvas)
+        { id: "tk_minato", tier: "tokyo", drillTo: "shuchiin", schemaLoc: "秀知院·学园中庭", name: "港区 · 秀知院与姐妹校征岭", cat: "shuchiin", x: 560, y: 495, lit: true, level: "一级核心区 · 可下钻", access: "🏛️ 秀知院本馆 · 征岭姐妹校交流馆", desc: "东京港区核心贵族学区，红砖钟楼秀知院与银杏桥彼端的法式白墙征岭学园交相辉映。", banner: "樱花校园" },
+        { id: "tk_chiba", tier: "tokyo", drillTo: "chiba_music", schemaLoc: "总武高·侍奉部活动室", name: "千叶湾岸 · 总武高临海学区", cat: "alliance", x: 1320, y: 485, lit: true, level: "一级联谊区 · 可下钻", access: "🌊 跨东京湾单轨直连总武高侍奉部", desc: "总武高侍奉部、单轨换乘站与临海红砖咖啡馆所在的千叶湾岸。", banner: "侍奉部红茶" },
+        { id: "tk_nerima", tier: "tokyo", drillTo: "shimokitazawa_music", schemaLoc: "下北泽·Livehouse STARRY", name: "下北泽 STARRY 与墨谷音乐区", cat: "music", x: 295, y: 315, lit: true, level: "一级音乐线 · 可下钻", access: "🎸 下北泽 STARRY · 墨谷音乐厅 · 田沼医院", desc: "结束乐队挥洒热汗的地下室Livehouse与宫园薰合奏的墨谷音乐厅、田沼综合医院相连。", banner: "墨谷音乐厅" },
+        { id: "tk_ginza", tier: "tokyo", drillTo: "shibuya_craft", schemaLoc: "原宿·布料街与五条工坊", name: "涩谷原宿手作街与商店街", cat: "alliance", x: 540, y: 695, lit: true, level: "一级商圈 · 可下钻", access: "✂️ 五条工坊 · 涩谷甜品街 · 伊织西点铺 · 港区公寓", desc: "原宿布料手作街、涩谷影棚甜品与港区公寓雨夜秋千交织的烟火生活圈。", banner: "圣诞雪夜" },
+        { id: "tk_culture", tier: "tokyo", drillTo: "minato_culture", schemaLoc: "港区合作图书馆", name: "港区图书馆与丰之崎/石蕗文创带", cat: "shuchiin", x: 915, y: 290, lit: true, level: "一级文创带 · 可下钻", access: "📚 合作图书馆 · 丰之崎美术室 · 石蕗文艺部 · 伊旦", desc: "樱岛麻衣、霞之丘诗羽、英梨梨、加藤惠、古见硝子与石蕗文艺部的灵感走廊。", banner: "图书馆黄昏" },
+        { id: "tk_fantasy", tier: "tokyo", drillTo: "houshin_fantasy", schemaLoc: "奉心祭·奇幻桌游与戏剧舞台", name: "🏰 奉心祭 · 奇幻桌游与戏剧沙盘", cat: "secret", x: 825, y: 545, lit: true, level: "彩蛋会场 · 可下钻", access: "🎲 巨型棋盘 · 翡翠森林舞台 · 冰雪茶亭 · 摇滚篝火", desc: "藤原桌游部、海梦×五条服化组、英梨梨×诗羽舞美与结束乐队联手打造的实景奇幻跑团沙盘！", banner: "奉心奇幻舞台" },
 
-        { id: "council_room", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·学生会室", name: "秀知院·学生会室", cat: "shuchiin", x: 375, y: 176, lit: true, level: "Lv.3 核心中枢", access: "🔒 学生会成员与特邀协调员", desc: "秀知院本馆西翼二层的绯红绒帘议事厅，白银御行、四宫辉夜与藤原千花日常博弈的舞台。", banner: "夕阳学生会" },
-        { id: "classroom_corridor", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·教室走廊", name: "秀知院·教室走廊", cat: "shuchiin", x: 295, y: 198, lit: true, level: "Lv.2 教学主栋", access: "🔓 高等部日常课间通行", desc: "晨光斜照的红毯教学楼走廊，课间常能遇见抱着讲义的同班同学与早坂爱。", banner: "樱花校园" },
-        { id: "clock_court", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·学园中庭", name: "秀知院·学园中庭", cat: "shuchiin", x: 468, y: 202, lit: true, level: "Lv.2 贵族中庭", access: "🔓 全日制学生通行", desc: "哥特式钟楼与白石喷泉环绕的学园中庭，放学后常有樱瓣飘过。", banner: "樱花校园" },
-        { id: "kyudo_dojo", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·弓道场", name: "秀知院·弓道场", cat: "shuchiin", x: 696, y: 146, lit: true, level: "Lv.2 武道静域", access: "🏹 弓道部晨练与放学开放", desc: "竹林掩映的和式弓道场，四宫辉夜静心拉弓凝神之地。", banner: "侍奉部红茶" },
-        { id: "houshin_rooftop", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·屋顶", name: "秀知院·屋顶（钟楼看台）", cat: "secret", x: 590, y: 145, lit: true, level: "Lv.3 奉心秘境", access: "🎈 午休及奉心祭夜战开放", desc: "俯瞰整座学园的钟楼天台，奉心祭漫天心形气球升空的最佳观赏点。", banner: "奉心祭气球" },
-        { id: "seaside_cafe", tier: "shuchiin", tokyoRegion: "tk_ginza", schemaLoc: "跨校联谊咖啡馆", name: "跨校联谊咖啡馆", cat: "alliance", x: 394, y: 442, lit: true, level: "Lv.2 联谊热区", access: "☕ 两校学生会与侍奉部预约席", desc: "红砖露台咖啡馆，秀知院学生会与总武高侍奉部磋商联谊企划的现行据点。", banner: "侍奉部红茶" },
-        { id: "minato_library", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "港区合作图书馆", name: "港区合作图书馆", cat: "shuchiin", x: 452, y: 342, lit: true, level: "Lv.3 麻衣主场", access: "📚 秀知院与峰原高跨区借阅证", desc: "黄昏落地窗洒满金色书影的市立合作图书馆，樱岛麻衣常在靠窗第三排安静读剧本。", banner: "图书馆黄昏" },
-        { id: "minato_apt", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "港区公寓走廊", name: "港区公寓走廊", cat: "secret", x: 215, y: 330, lit: true, level: "Lv.2 真昼邻家", access: "🏠 公寓住户与受邀邻里", desc: "整洁安静的港区高级公寓走廊，飘着椎名真昼晚间炖菜的温暖香气。", banner: "雨夜秋千" },
-        { id: "shopping_street", tier: "shuchiin", tokyoRegion: "tk_ginza", schemaLoc: "商店街与便利店", name: "商店街与便利店", cat: "alliance", x: 265, y: 448, lit: true, level: "Lv.2 放学街区", access: "🛍️ 全天候开放生活商圈", desc: "书店、西点铺与便利店林立的放学必经之路，适合采买伴手礼与偶遇早坂爱。", banner: "圣诞雪夜" },
-        { id: "itan_corridor", tier: "shuchiin", tokyoRegion: "tk_ginza", schemaLoc: "私立伊旦高校走廊", name: "私立伊旦高校走廊", cat: "alliance", x: 645, y: 356, lit: true, level: "Lv.2 古见支线", access: "🏫 跨校图书交流通行", desc: "通学圈相邻的私立伊旦高校走廊，古见硝子常抱着笔记本在窗边驻足。", banner: "樱花校园" },
+        // Level 2A: shuchiin (6 schema locations)
+        { id: "classroom_corridor", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·教室走廊", name: "秀知院·教室走廊", cat: "shuchiin", x: 380, y: 245, lit: true, level: "Lv.2 教学主栋", access: "🔓 高等部日常课间通行", desc: "晨光斜照的红毯教学楼走廊，风纪委员伊井野弥子与早坂爱常经之处。", banner: "樱花校园" },
+        { id: "council_room", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·学生会室", name: "秀知院·学生会室", cat: "shuchiin", x: 740, y: 205, lit: true, level: "Lv.3 核心中枢", access: "🔒 学生会成员与特邀协调员", desc: "秀知院本馆绯红绒帘议事厅，白银御行、四宫辉夜与藤原千花日常博弈主战场。", banner: "夕阳学生会" },
+        { id: "houshin_rooftop", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·屋顶", name: "秀知院·屋顶（钟楼看台）", cat: "secret", x: 1120, y: 200, lit: true, level: "Lv.3 奉心秘境", access: "🎈 午休及奉心祭夜战开放", desc: "俯瞰整座学园的钟楼天台，十月漫天绯红心形气球升空的告白圣地。", banner: "奉心祭气球" },
+        { id: "clock_court", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·学园中庭", name: "秀知院·学园中庭", cat: "shuchiin", x: 780, y: 460, lit: true, level: "Lv.2 贵族中庭", access: "🔓 全日制学生通行", desc: "哥特钟楼与白石喷泉环绕的樱花中庭，四条真妃常躲在廊柱后偷望。", banner: "樱花校园" },
+        { id: "kyudo_dojo", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "秀知院·弓道场", name: "秀知院·弓道场", cat: "shuchiin", x: 1245, y: 490, lit: true, level: "Lv.2 武道静域", access: "🏹 弓道部晨练与放学开放", desc: "竹林掩映的和式弓道场，四宫辉夜静心拉弓平复心率之地。", banner: "侍奉部红茶" },
+        { id: "seirei_exchange", tier: "shuchiin", tokyoRegion: "tk_minato", schemaLoc: "征岭学园·姐妹校交流室", name: "征岭学园·姐妹校交流室", cat: "shuchiin", x: 390, y: 640, lit: true, level: "Lv.3 姐妹校主场", access: "❄️ 征岭与秀知院联合通行证", desc: "穿过银杏桥直达的法式白墙交流馆，艾莉莎、久世政近、周防有希与玛夏常驻于此。", banner: "夕阳学生会" },
 
-        { id: "sobu_service", tier: "chiba_music", tokyoRegion: "tk_chiba", schemaLoc: "总武高·侍奉部活动室", name: "总武高·侍奉部活动室", cat: "alliance", x: 220, y: 165, lit: true, level: "Lv.3 侍奉部主场", access: "🔓 特别栋二楼活动室", desc: "雪之下雪乃、比企谷八幡与由比滨结衣日常泡茶解决委托的侍奉部活动室。", banner: "侍奉部红茶" },
-        { id: "chiba_monorail", tier: "chiba_music", tokyoRegion: "tk_chiba", schemaLoc: "车站月台", name: "车站月台（单轨与港区换乘站）", cat: "alliance", x: 315, y: 355, lit: true, level: "Lv.2 通勤枢纽", access: "🚆 晨间登校与放学顺路归途", desc: "连接港区、伊旦与千叶湾岸的换乘月台，晚霞时分最容易偶遇同路放学的身影。", banner: "夏日烟花" },
-        { id: "sumiya_hall", tier: "chiba_music", tokyoRegion: "tk_nerima", schemaLoc: "墨谷音乐厅", name: "墨谷音乐厅", cat: "music", x: 695, y: 168, lit: true, level: "Lv.3 守护轨核心", access: "🎻 室内乐比赛与特邀合奏排练", desc: "宫园薰与有马公生并肩登台的古典音乐厅，聚光灯下琴弓与三角钢琴交相辉映。", banner: "墨谷音乐厅" },
-        { id: "fountain_plaza", tier: "chiba_music", tokyoRegion: "tk_nerima", schemaLoc: "公园喷泉广场", name: "公园喷泉广场", cat: "music", x: 560, y: 265, lit: true, level: "Lv.2 听琴广场", access: "⛲ 音乐厅外白石喷泉步道", desc: "墨谷音乐厅正门外的白石喷泉广场，宫园薰常在此吹口风琴与喂鸽子。", banner: "樱花校园" },
-        { id: "rainy_swing", tier: "chiba_music", tokyoRegion: "tk_nerima", schemaLoc: "邻近公园秋千", name: "邻近公园秋千", cat: "secret", x: 725, y: 315, lit: true, level: "Lv.2 雨夜递伞", access: "🌧️ 傍晚阵雨与夜谈静谧角", desc: "暖黄街灯映照的双人铁艺秋千，五月雨夜椎名真昼淋雨独坐与倾诉之地。", banner: "雨夜秋千" },
-        { id: "tanuma_hospital", tier: "chiba_music", tokyoRegion: "tk_nerima", schemaLoc: "田沼综合医院", name: "田沼综合医院", cat: "music", x: 835, y: 205, lit: true, level: "Lv.3 医疗救赎闭环", access: "✚ 四宫财阀直属名医田沼正造坐镇", desc: "拥有顶尖神经与外科团队的四宫家直属医院，改写宫园薰冬日命运的关键救赎据点。", banner: "圣诞雪夜" }
+        // Level 2B: chiba_music (3 schema locations)
+        { id: "sobu_service", tier: "chiba_music", tokyoRegion: "tk_chiba", schemaLoc: "总武高·侍奉部活动室", name: "总武高·侍奉部活动室", cat: "alliance", x: 390, y: 285, lit: true, level: "Lv.3 侍奉部主场", access: "🔓 特别栋二楼活动室", desc: "雪之下雪乃、比企谷八幡与由比滨结衣日常泡茶解决委托的侍奉部活动室。", banner: "侍奉部红茶" },
+        { id: "chiba_monorail", tier: "chiba_music", tokyoRegion: "tk_chiba", schemaLoc: "车站月台", name: "车站月台（首都圈换乘站）", cat: "alliance", x: 780, y: 620, lit: true, level: "Lv.2 通勤枢纽", access: "🚆 晨间登校与放学顺路归途", desc: "连接港区、下北泽、丰之崎与千叶湾岸的换乘月台，晚霞最易偶遇同路身影。", banner: "夏日烟花" },
+        { id: "seaside_cafe", tier: "chiba_music", tokyoRegion: "tk_chiba", schemaLoc: "跨校联谊咖啡馆", name: "跨校联谊咖啡馆", cat: "alliance", x: 1185, y: 435, lit: true, level: "Lv.3 三校联谊热区", access: "☕ 秀知院、总武高与征岭预约席", desc: "俯瞰东京湾的红砖露台咖啡馆，辉夜、雪乃、艾莉莎与阳乃交锋茶叙的核心据点。", banner: "侍奉部红茶" },
+
+        // Level 2C: shimokitazawa_music (5 schema locations)
+        { id: "starry_live", tier: "shimokitazawa_music", tokyoRegion: "tk_nerima", schemaLoc: "下北泽·Livehouse STARRY", name: "下北泽·Livehouse STARRY", cat: "music", x: 325, y: 275, lit: true, level: "Lv.3 结束乐队主场", access: "🎸 地下室演出与排练后台", desc: "下北泽红砖巷底的独立Livehouse，后藤一里、喜多郁代、伊地知虹夏与山田凉的青春摇滚圣地。", banner: "下北泽摇滚夜" },
+        { id: "shimokita_records", tier: "shimokitazawa_music", tokyoRegion: "tk_nerima", schemaLoc: "下北泽·复古唱片乐器街", name: "下北泽·复古唱片乐器街", cat: "music", x: 350, y: 615, lit: true, level: "Lv.2 独立乐器巷", access: "🎵 二手黑胶店与吉他效果器行", desc: "串灯垂落的复古石板巷，山田凉在此淘冷门黑胶，一里攒钱来挑效果器。", banner: "夏日烟花" },
+        { id: "sumiya_hall", tier: "shimokitazawa_music", tokyoRegion: "tk_nerima", schemaLoc: "墨谷音乐厅", name: "墨谷音乐厅", cat: "music", x: 840, y: 270, lit: true, level: "Lv.3 守护轨核心", access: "🎻 室内乐比赛与合奏排练", desc: "木质穹顶回响清越的演艺厅，宫园薰与有马公生并肩登台点亮四月琴音。", banner: "墨谷音乐厅" },
+        { id: "fountain_plaza", tier: "shimokitazawa_music", tokyoRegion: "tk_nerima", schemaLoc: "公园喷泉广场", name: "公园喷泉广场", cat: "music", x: 825, y: 605, lit: true, level: "Lv.2 听琴广场", access: "⛲ 音乐厅外白石喷泉与攀爬架", desc: "白鸽栖息的阳光喷泉广场，宫园薰赛前常在此吹口风琴放松。", banner: "樱花校园" },
+        { id: "tanuma_hospital", tier: "shimokitazawa_music", tokyoRegion: "tk_nerima", schemaLoc: "田沼综合医院", name: "田沼综合医院", cat: "music", x: 1300, y: 430, lit: true, level: "Lv.3 医疗救赎闭环", access: "✚ 四宫财阀直属名医田沼正造坐镇", desc: "世界级权威名医田沼正造坐镇的高端私立医院，改写宫园薰冬日命运的现实医学奇迹。", banner: "圣诞雪夜" },
+
+        // Level 2D: shibuya_craft (5 schema locations)
+        { id: "gojo_workshop_lm", tier: "shibuya_craft", tokyoRegion: "tk_ginza", schemaLoc: "原宿·布料街与五条工坊", name: "原宿·布料街与五条工坊", cat: "alliance", x: 335, y: 270, lit: true, level: "Lv.3 裁衣手作主场", access: "🪡 雏人偶町家工坊与原宿丝缎街", desc: "喜多川海梦与五条新菜挑选色丁蕾丝、量体缝制Cosplay与奉心祭奇幻精灵华服的温暖工坊。", banner: "樱花校园" },
+        { id: "shibuya_sweets", tier: "shibuya_craft", tokyoRegion: "tk_ginza", schemaLoc: "涩谷·潮玩影棚与甜品街", name: "涩谷·潮玩影棚与甜品街", cat: "alliance", x: 365, y: 620, lit: true, level: "Lv.2 潮玩美食热区", access: "🥐 Cos影棚 · 限量可丽饼甜品街", desc: "海梦试装拍照、八奈见杏菜扫荡牛角包与烧盐柠檬补充冰饮的活力街区。", banner: "夏日烟花" },
+        { id: "shopping_street", tier: "shibuya_craft", tokyoRegion: "tk_ginza", schemaLoc: "商店街与便利店", name: "商店街与便利店（伊织西点铺）", cat: "alliance", x: 810, y: 450, lit: true, level: "Lv.2 放学烟火圈", access: "🛍️ 伊织西点铺 · 超市 · 书店", desc: "宫村伊澄烤制低糖可丽露、堀京子与椎名真昼准点抢特价鸡蛋、加藤惠闲逛的社区商店街。", banner: "圣诞雪夜" },
+        { id: "minato_apt", tier: "shibuya_craft", tokyoRegion: "tk_ginza", schemaLoc: "港区公寓走廊", name: "港区公寓走廊", cat: "secret", x: 1270, y: 285, lit: true, level: "Lv.2 真昼邻家", access: "🏠 公寓住户与受邀邻里", desc: "整洁安静的港区中高层公寓外廊，飘着椎名真昼晚间奶油炖菜的温暖香气。", banner: "雨夜秋千" },
+        { id: "rainy_swing", tier: "shibuya_craft", tokyoRegion: "tk_ginza", schemaLoc: "邻近公园秋千", name: "邻近公园秋千", cat: "secret", x: 1255, y: 630, lit: true, level: "Lv.2 雨夜递伞", access: "🌧️ 傍晚阵雨与夜谈静谧角", desc: "暖黄街灯映照的双人铁艺秋千，五月雨夜椎名真昼淋雨独坐迎来递伞转折之地。", banner: "雨夜秋千" },
+
+        // Level 2E: minato_culture (4 schema locations)
+        { id: "minato_library", tier: "minato_culture", tokyoRegion: "tk_culture", schemaLoc: "港区合作图书馆", name: "港区合作图书馆", cat: "shuchiin", x: 385, y: 285, lit: true, level: "Lv.3 麻衣与诗羽主场", access: "📚 跨区借阅证与四排靠窗专席", desc: "黄昏落地窗洒满金色书影，樱岛麻衣读剧本、霞之丘诗羽构思轻小说、折木奉太郎静读的圣地。", banner: "图书馆黄昏" },
+        { id: "toyogasaki_art", tier: "minato_culture", tokyoRegion: "tk_culture", schemaLoc: "丰之崎·美术与文创部室", name: "丰之崎·美术与文创部室", cat: "shuchiin", x: 405, y: 630, lit: true, level: "Lv.3 丰之崎铁三角", access: "🎨 樱花坡道高地画室", desc: "泽村·斯宾塞·英梨梨狂肝同人原画与奉心祭舞美的画室，常爆发与霞之丘诗羽的嘴仗，由加藤惠淡定调停。", banner: "樱花校园" },
+        { id: "itan_corridor", tier: "minato_culture", tokyoRegion: "tk_culture", schemaLoc: "私立伊旦高校走廊", name: "私立伊旦高校走廊", cat: "alliance", x: 1210, y: 290, lit: true, level: "Lv.2 古见支线", access: "🏫 跨校图书交流通行", desc: "古见硝子怀抱笔谈本紧张练习交友的明快走廊，同桌只野仁人温和守望在侧。", banner: "樱花校园" },
+        { id: "tsuwabuki_lit", tier: "minato_culture", tokyoRegion: "tk_culture", schemaLoc: "石蕗·文艺部活动室", name: "石蕗·文艺部活动室", cat: "alliance", x: 1190, y: 625, lit: true, level: "Lv.3 败犬吐槽基地", access: "💧 柳岸水道旧校舍文艺部", desc: "温水和彦品鉴自来水、八奈见杏菜啃面包吐槽、小鞠知花赶社刊、烧盐柠檬串门的欢脱部室。", banner: "图书馆黄昏" },
+
+        // Level 2F: houshin_fantasy (Option A Fantasy Tabletop RPG Festival Diorama -> all map cleanly to closed-set '奉心祭·奇幻桌游与戏剧舞台')
+        { id: "fantasy_chess_plaza", tier: "houshin_fantasy", tokyoRegion: "tk_fantasy", schemaLoc: "奉心祭·奇幻桌游与戏剧舞台", name: "🎲 巨型鎏金跑团棋盘广场", cat: "secret", x: 800, y: 480, lit: true, level: "Lv.3 奉心奇幻主核", access: "♟️ 藤原千花桌游部实景棋盘", desc: "把整个秀知院广场化作巨型黑白鎏金跑团地形棋盘，藤原千花与跨校代表在此上演头脑战实景冒险！", banner: "奉心奇幻舞台" },
+        { id: "fantasy_clock_altar", tier: "houshin_fantasy", tokyoRegion: "tk_fantasy", schemaLoc: "奉心祭·奇幻桌游与戏剧舞台", name: "🎈 绯红心形气球·星辰钟楼祭坛", cat: "secret", x: 800, y: 210, lit: true, level: "Lv.3 告白决战高台", access: "♥ 奉心祭星光魔导彩绘广场", desc: "哥特钟楼脚下亮起绯金星辰灯阵，漫天心形气球由此升空，是全学年最具仪式感的告白高台。", banner: "奉心祭气球" },
+        { id: "fantasy_ice_pavilion", tier: "houshin_fantasy", tokyoRegion: "tk_fantasy", schemaLoc: "奉心祭·奇幻桌游与戏剧舞台", name: "❄️ 艾莉莎·俄式银雪冰晶茶亭", cat: "shuchiin", x: 335, y: 290, lit: true, level: "Lv.2 征岭奇幻展区", access: "🫖 冰蓝彩灯与俄式热果酱茶", desc: "征岭姐妹校打造的晶莹冰雕装饰凉亭，艾莉莎与玛夏在此奉上热气腾腾的俄式果酱红茶与俄语彩蛋。", banner: "圣诞雪夜" },
+        { id: "fantasy_emerald_stage", tier: "houshin_fantasy", tokyoRegion: "tk_fantasy", schemaLoc: "奉心祭·奇幻桌游与戏剧舞台", name: "🌿 海梦×英梨梨·翡翠森林魔导舞台", cat: "alliance", x: 355, y: 650, lit: true, level: "Lv.3 奇幻戏剧主台", access: "🎭 精灵华服 · 发光水镜布景", desc: "英梨梨手绘翡翠古树水镜布景、诗羽执笔剧本、海梦与五条新菜打造全套奇幻精灵华服的梦幻剧场。", banner: "奉心奇幻舞台" },
+        { id: "fantasy_starry_bonfire", tier: "houshin_fantasy", tokyoRegion: "tk_fantasy", schemaLoc: "奉心祭·奇幻桌游与戏剧舞台", name: "🔥 结束乐队·星光露天摇滚篝火台", cat: "music", x: 1265, y: 625, lit: true, level: "Lv.3 奉心夜场压轴", access: "🎸 篝火木台与露天摇滚Live", desc: "篝火摇曳的露天木质摇滚祭坛，后藤一里、喜多郁代、虹夏与山田凉在此引爆奉心祭终夜安可！", banner: "夏日烟花" }
       ];
 
       const CHARACTERS = {
@@ -6571,6 +6764,127 @@
           worldLink: "【接轨逻辑：墨谷音乐厅双星合奏×跨校茶会压轴演出】在藤原千花与主角的共同应援下走出失音阴霾，与你并肩守护宫园薰的康复之路。",
           bio: "温柔细腻的少年钢琴家，在你的应援与宫园薰的琴声引领下正重新找回属于自己的色彩。"
         },
+        // ==================== V1.2 新增四作半群像 (+15人 · 方案1) ====================
+        alya: {
+          id: "alya", name: "艾莉莎", work: "不时轻声地以俄语遮羞的邻座艾莉同学", originGroup: "crossover", track: "原配双轨", hasAiArt: true, featured: true, symbol: "❄️", gender: "female", faction: "秀知院", role: "征岭学园高一 · 学生会会计（姐妹校）",
+          affLabel: "好感度", aff: 14, bondLabel: "原配羁绊", bond: 54, bpm: 73,
+          route: "［原配推进］", location: "seirei_exchange", pinClass: "yukino",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_alya) || makeMonogramSvg("艾", "#162442", "#0B1222", "#93C5FD"), customImg: null,
+          worldLink: "【接轨逻辑：港区姐妹校征岭学园×秀知院学生会联席】银发俄日混血孤高优等生，代表姐妹校过银杏桥与辉夜、雪乃博弈联谊预算，一害羞就小声说俄语娇嗔。",
+          bio: "孤高严苛的银发混血优等生，一动摇便以为无人听懂而用俄语小声嘀咕藏不住的真心。"
+        },
+        kuze: {
+          id: "kuze", name: "久世政近", work: "不时轻声地以俄语遮羞的邻座艾莉同学", originGroup: "crossover", track: "挚友与原配", hasAiArt: true, featured: false, symbol: "♟", gender: "male", faction: "秀知院", role: "征岭学园高一 · 学生会总务",
+          affLabel: "信赖度", aff: 36, bondLabel: "原配羁绊", bond: 54, bpm: 71,
+          route: "［并肩博弈］", location: "seirei_exchange", pinClass: "yukino",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_kuze) || makeMonogramSvg("政", "#1A2033", "#0D101B", "#60A5FA"), customImg: null,
+          worldLink: "【接轨逻辑：昔日周防神童×跨校智囊同盟】拥有母语级俄语听力却温柔装傻，亲妹妹是周防有希，与白银、比企谷、折木一拍即合。",
+          bio: "表面懒散的宅男总务，实为能三分钟看破跨校舆论风向的顶尖谋士，默默托举艾莉莎。"
+        },
+        yuki_suou: {
+          id: "yuki_suou", name: "周防有希", work: "不时轻声地以俄语遮羞的邻座艾莉同学", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: false, symbol: "🎭", gender: "female", faction: "秀知院", role: "征岭学园高一 · 宣传委员（周防家千金）",
+          affLabel: "好感度", aff: 20, bondLabel: "默契度", bond: 40, bpm: 72,
+          route: "［日常相识］", location: "seirei_exchange", pinClass: "kaguya",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_yuki_suou) || makeMonogramSvg("希", "#281538", "#130A1E", "#C084FC"), customImg: null,
+          worldLink: "【接轨逻辑：华族周防千金×四宫/雪之下名门茶会】公开场合礼数滴水不漏，关上门秒切重度御宅乐子人；扮演久世政近时严守兄妹亲情锁。",
+          bio: "优雅端庄的华族深闺千金，无人处立刻切换高能宅妹画风并热衷制造修罗场乐子。"
+        },
+        masha: {
+          id: "masha", name: "玛夏", work: "不时轻声地以俄语遮羞的邻座艾莉同学", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: false, symbol: "🫖", gender: "female", faction: "秀知院", role: "征岭学园高二 · 学生会书记（艾莉姐姐）",
+          affLabel: "好感度", aff: 22, bondLabel: "默契度", bond: 42, bpm: 69,
+          route: "［日常相识］", location: "seirei_exchange", pinClass: "kaori",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_masha) || makeMonogramSvg("玛", "#3A2815", "#1C130A", "#FCD34D"), customImg: null,
+          worldLink: "【接轨逻辑：征岭茶歇治愈核心×藤原/子安燕后勤联盟】艾莉莎亲姐姐，一壶俄式果酱红茶能三秒融化三校茶会紧张气氛。",
+          bio: "温柔甜软如暖阳棉毯的俄日混血年上学姐，宠爱妹妹艾莉莎，总用红茶治愈众人疲惫。"
+        },
+        marin: {
+          id: "marin", name: "喜多川海梦", work: "更衣人偶坠入爱河", originGroup: "crossover", track: "原配双轨", hasAiArt: true, featured: true, symbol: "💄", gender: "female", faction: "港区通学", role: "涩谷原宿高一 · 阳光御宅辣妹与Cosplayer",
+          affLabel: "好感度", aff: 18, bondLabel: "原配羁绊", bond: 56, bpm: 79,
+          route: "［原配推进］", location: "gojo_workshop_lm", pinClass: "kaguya",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_marin) || makeMonogramSvg("梦", "#3D142B", "#1C0A15", "#F472B6"), customImg: null,
+          worldLink: "【接轨逻辑：原宿手作布料街×十月奉心祭奇幻舞台服化担当】毫无虚伪心机的炽热辣妹，携手五条新菜打造奇幻精灵华服，与早坂爱、喜多郁代秒成闺蜜。",
+          bio: "明艳直率的重度御宅辣妹，从不嘲笑他人的热爱，正拉着五条新菜筹备奉心祭奇幻礼服。"
+        },
+        gojo: {
+          id: "gojo", name: "五条新菜", work: "更衣人偶坠入爱河", originGroup: "crossover", track: "挚友与原配", hasAiArt: true, featured: false, symbol: "🪡", gender: "male", faction: "港区通学", role: "原宿五条工坊 · 雏人偶与裁缝匠人",
+          affLabel: "信赖度", aff: 34, bondLabel: "原配羁绊", bond: 56, bpm: 70,
+          route: "［并肩博弈］", location: "gojo_workshop_lm", pinClass: "kaori",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_gojo) || makeMonogramSvg("条", "#1E2530", "#0F131A", "#94A3B8"), customImg: null,
+          worldLink: "【接轨逻辑：五条人偶工坊×伊织西点铺匠人同盟】沉默专注的打版缝纫大师，与宫村伊澄惺惺相惜，替海梦与十月奉心祭奇幻戏剧彻夜缝制华服。",
+          bio: "高大温厚的雏人偶手艺人传人，一拿起软尺和剪刀便展露惊人匠人气场。"
+        },
+        yanami: {
+          id: "yanami", name: "八奈见杏菜", work: "败犬女主太多了！", originGroup: "crossover", track: "原配双轨", hasAiArt: true, featured: true, symbol: "🥐", gender: "female", faction: "港区通学", role: "石蕗高校高一 · 文艺部元气吃货美少女",
+          affLabel: "好感度", aff: 20, bondLabel: "原配羁绊", bond: 50, bpm: 76,
+          route: "［原配推进］", location: "tsuwabuki_lit", pinClass: "yukino",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_yanami) || makeMonogramSvg("杏", "#102A3E", "#091622", "#38BDF8"), customImg: null,
+          worldLink: "【接轨逻辑：石蕗文艺部×四条真妃跨校败犬茶话同盟】把失恋眼泪化成卡路里与金句吐槽的活力少女，与温水和彦、四条真妃联手点评港区恋爱修罗场。",
+          bio: "手握牛角包与奶茶的元气吃货少女，嘴上喊着绝不抢跑，心里却极盼成为某人的第一顺位。"
+        },
+        nukumizu: {
+          id: "nukumizu", name: "温水和彦", work: "败犬女主太多了！", originGroup: "crossover", track: "挚友与原配", hasAiArt: true, featured: false, symbol: "💧", gender: "male", faction: "港区通学", role: "石蕗高校高一 · 文艺部部长",
+          affLabel: "信赖度", aff: 34, bondLabel: "原配羁绊", bond: 50, bpm: 67,
+          route: "［旁观吐槽］", location: "tsuwabuki_lit", pinClass: "yukino",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_nukumizu) || makeMonogramSvg("温", "#18222F", "#0C1219", "#64748B"), customImg: null,
+          worldLink: "【接轨逻辑：石蕗文艺部×八幡/折木/石上四大吐槽同盟】酷爱品鉴各校直饮自来水的冷静背景板部长，关键时刻行动力极强。",
+          bio: "自诩恋爱喜剧最稳背景板，却总默默替八奈见、柠檬与小鞠善后兜底的可靠少年。"
+        },
+        lemon: {
+          id: "lemon", name: "烧盐柠檬", work: "败犬女主太多了！", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: false, symbol: "🍋", gender: "female", faction: "港区通学", role: "石蕗高校高一 · 田径部短跑王牌",
+          affLabel: "好感度", aff: 22, bondLabel: "默契度", bond: 38, bpm: 78,
+          route: "［日常相识］", location: "shibuya_sweets", pinClass: "kaori",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_lemon) || makeMonogramSvg("柠", "#3B2E0D", "#1C1606", "#FACC15"), customImg: null,
+          worldLink: "【接轨逻辑：石蕗田径部×海滨合宿与奉心祭体力外援】阳光直爽的小麦肤色短跑少女，与子安燕、由比滨结衣一见面即成运动搭子。",
+          bio: "充满盛夏朝气的短发运动少女，从不耽溺过去遗憾，永远用全速冲刺拥抱明天。"
+        },
+        komari: {
+          id: "komari", name: "小鞠知花", work: "败犬女主太多了！", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: false, symbol: "✍️", gender: "female", faction: "港区通学", role: "石蕗高校高一 · 文艺部轻小说写手",
+          affLabel: "好感度", aff: 18, bondLabel: "默契度", bond: 36, bpm: 84,
+          route: "［日常相识］", location: "tsuwabuki_lit", pinClass: "kaguya",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_komari) || makeMonogramSvg("鞠", "#361620", "#1A0B10", "#FB7185"), customImg: null,
+          worldLink: "【接轨逻辑：霞诗子小迷妹×古见/后藤一里跨校社恐共振】面对生人结巴却文采飞扬的娇小写手，视霞之丘诗羽与英梨梨为创作偶像。",
+          bio: "紧抱笔记本缩在桌角赶社刊的怕生少女，害羞时结巴嘴硬「笨蛋」，内心韧性十足。"
+        },
+        bocchi: {
+          id: "bocchi", name: "后藤一里", work: "孤独摇滚！", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: true, symbol: "🎸", gender: "female", faction: "音乐线", role: "秀华高一 · 下北泽STARRY主音吉他手",
+          affLabel: "好感度", aff: 18, bondLabel: "音乐羁绊", bond: 44, bpm: 88,
+          route: "［日常相识］", location: "starry_live", pinClass: "kaguya",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_bocchi) || makeMonogramSvg("波", "#3B182D", "#1D0C17", "#F9A8D4"), customImg: null,
+          worldLink: "【接轨逻辑：下北泽STARRY×奉心祭星光摇滚木台】日常极致社恐想钻芒果纸箱，一握电吉他即在台风夜与奉心祭以即兴Solo封神的吉他英雄。",
+          bio: "套着粉色运动衫背黑金电吉他的社恐天才，只要音乐响起便绽放震撼全场的摇滚光芒。"
+        },
+        kita: {
+          id: "kita", name: "喜多郁代", work: "孤独摇滚！", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: false, symbol: "🌟", gender: "female", faction: "音乐线", role: "秀华高一 · 结束乐队主唱兼节奏吉他",
+          affLabel: "好感度", aff: 24, bondLabel: "音乐羁绊", bond: 48, bpm: 77,
+          route: "［日常相识］", location: "starry_live", pinClass: "kaguya",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_kita) || makeMonogramSvg("喜", "#3D1418", "#1E090C", "#EF4444"), customImg: null,
+          worldLink: "【接轨逻辑：结束乐队社交太阳×海梦/结衣现充闺蜜团】用灿烂光芒照亮后藤一里的努力型主唱，串联下北泽演出与秀知院文化祭宣传。",
+          bio: "元气闪耀的绯红发色主唱兼吉他手，在台下细心照料害羞的波奇酱，私下刻苦练琴。"
+        },
+        nijika: {
+          id: "nijika", name: "伊地知虹夏", work: "孤独摇滚！", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: false, symbol: "🥁", gender: "female", faction: "音乐线", role: "下北泽高二 · 结束乐队鼓手兼队长",
+          affLabel: "好感度", aff: 22, bondLabel: "音乐羁绊", bond: 52, bpm: 74,
+          route: "［日常相识］", location: "starry_live", pinClass: "kaori",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_nijika) || makeMonogramSvg("虹", "#3B3010", "#1D1707", "#FDE047"), customImg: null,
+          worldLink: "【接轨逻辑：下北泽STARRY掌舵人×子安燕奉心祭舞台对接】头顶标志三角呆毛的大天使队长，以温柔凝聚力带领结束乐队冲向十月奉心祭大舞台。",
+          bio: "温暖靠谱的结束乐队鼓手兼灵魂队长，一手管排期一手拦住乱借钱的山田凉。"
+        },
+        ryo: {
+          id: "ryo", name: "山田凉", work: "孤独摇滚！", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: false, symbol: "🎵", gender: "female", faction: "音乐线", role: "下北泽高二 · 结束乐队贝斯手兼作曲",
+          affLabel: "好感度", aff: 18, bondLabel: "音乐羁绊", bond: 45, bpm: 66,
+          route: "［日常相识］", location: "shimokita_records", pinClass: "yukino",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_ryo) || makeMonogramSvg("凉", "#10203D", "#081020", "#3B82F6"), customImg: null,
+          worldLink: "【接轨逻辑：下北泽复古唱片街×折木/石上怪人审美共鸣】出身殷实却因狂买乐器吃土的冷面贝斯天才，拒绝平庸的独立作曲灵魂。",
+          bio: "清冷帅气的海蓝短发贝斯手，痴迷绝版黑胶与野草料理，一开口借钱理直气壮。"
+        },
+        eriri: {
+          id: "eriri", name: "泽村·斯宾塞·英梨梨", work: "路人女主的养成方法", originGroup: "crossover", track: "自由线", hasAiArt: true, featured: true, symbol: "🎨", gender: "female", faction: "港区通学", role: "丰之崎高二 · 美术部王牌 / 柏木英理",
+          affLabel: "好感度", aff: 18, bondLabel: "默契度", bond: 44, bpm: 76,
+          route: "［日常相识］", location: "toyogasaki_art", pinClass: "kaori",
+          defaultImg: () => (window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.standees_v12 && window.CLOUD_ASSETS_V12.standees_v12.standee_eriri) || makeMonogramSvg("英", "#3B2810", "#1C1308", "#FBBF24"), customImg: null,
+          worldLink: "【接轨逻辑：补全丰之崎铁三角×十月奉心祭翡翠森林主视觉原画师】校内完美外交官千金、画室里戴黑框眼镜穿运动服狂肝原画的傲娇双马尾，与诗羽针锋相对、由加藤惠调停。",
+          bio: "耀眼金发双马尾傲娇混血画师，私下是超人气同人作者柏木英理，正为奉心祭舞台死磕原画。"
+        },
         player: {
           id: "player", name: "自建男主角 (你)", work: "秀知院纯爱编年史", originGroup: "kaguya_canon", track: "主角", hasAiArt: true, featured: false, symbol: "★", gender: "male", faction: "秀知院", role: "自建男主角 · 跨校特邀协调官",
           affLabel: "影响力", aff: 50, bondLabel: "全局掌控", bond: 45, bpm: 75,
@@ -6581,7 +6895,7 @@
         }
       };
 
-      const V10_CHAR_DOSSIERS = {"四宫辉夜":{"id":"kaguya","isMiddleSchool":false,"appearance":"身高158cm，纤细匀称的名门千金身材，三围78/56/81；柔顺黑长直发以绯红发带半束，绯红眼眸清亮锐利，穿秀知院黑色长裙礼服配黑色及膝袜，脊背挺拔却暗藏弓道与柔道练出的柔韧腰背线条。","sensitivePoint":"左脸颊（动摇时习惯右手贴颊）、耳后颈侧发际线与被轻握住的右手手腕内侧；一旦右手被占住又被凑近耳畔低语，呼吸与心率立刻失守。","kinkOrPref":"重度黑眼圈与专注奋斗神情控（被沉稳且毫不畏惧四宫家势力的眼神注视便会小鹿乱撞）；表面死守主导权与头脑战尊严，私下却偏爱被看穿逞强后温柔而强势地拥入怀中、享受反差感满满的笨拙宠溺。","battleCondition":"手握秀知院副会长礼宾裁决权与四宫财阀人脉；受「先告白即输家」骄傲制约，公开场合须保住名门体面，私下若被先给足台阶便容易顺水推舟让步。"},"白银御行":{"id":"shirogane","isMiddleSchool":false,"appearance":"身高175cm，常年打工与早晚体能特训练出的精干修长体格，肩线挺括、小臂筋骨分明；浅金短发配熬夜黑眼圈与锐利三白眼，胸前佩纯金会长饰绪，穿黑色立领制服显得英挺可靠。","sensitivePoint":"熬夜后紧绷的后颈肩胛、被真诚夸赞「其实你已经很耀眼了」时的耳根，以及突然被正面直球凝视的瞬间。","kinkOrPref":"极度偏爱端庄黑长直与偶尔流露脆弱撒娇反差的认真女孩；嘴上讲究堂堂正正的恋爱攻防，内心却很吃对方主动靠在自己肩头依赖自己的温柔直球。","battleCondition":"握有秀知院第67期学生会长统筹权与学年五连霸公信力；靠浓黑咖啡硬撑专注度，遇弱项死要面子但极其重诺护短。"},"石上优":{"id":"ishigami","isMiddleSchool":false,"appearance":"身高170cm，偏清瘦高挑的少年体格，长期戴头戴式降噪耳机、深蓝短发单侧遮眼，手指修长灵活；看似懒散弯腰，实则爆发短跑耐力不俗，换下阴郁刘海后五官颇为清秀。","sensitivePoint":"被轻轻拨开遮眼刘海直视双眼、后颈发凉处，以及被毫无虚伪地肯定「你一直都是好人」时瞬间发烫的耳尖。","kinkOrPref":"嘴上吐槽现充，实则偏爱内心正直善良、不随波逐流跟风霸凌的女生；既容易被温柔成熟年上学姐的包容吸引，又会对嘴硬心软却偷偷护着自己的同龄少女毫无抵抗力。","battleCondition":"掌控学生会与跨校财务决算数据核验权；外冷内热，一旦察觉有人遭受不公或算计便会毫不犹豫掀桌反击。"},"伊井野弥子":{"id":"iino","isMiddleSchool":false,"appearance":"身高147cm，娇小玲珑却曲线柔和的少女身材，三围79/54/80；深棕中长发扎两侧蝴蝶结双发饰，杏眼圆润认真，扣至最顶扣的秀知院水手礼服配风纪委员袖章，身姿总是绷得笔直。","sensitivePoint":"头顶发旋（被温柔顺毛轻拍瞬间丧失威严）、耳垂与藏在领口后的纤细锁骨，听见低沉温柔的夸奖声线便会双腿发软脸红。","kinkOrPref":"重度声控与夸夸依赖症（私下戴耳机听正能量夸奖音频入睡）；白天铁面严抓校规，内心却藏着极度少女漫的骑士浪漫幻想，特别容易被「先认真守规矩再温柔溺爱哄她」的反差攻略。","battleCondition":"手持风纪委员会现场核查权与秀知院学年第一履历；吃软不吃硬，强硬对抗会激发加倍执法，真诚认可与顺毛夸奖能迅速软化其立场。"},"藤原千花":{"id":"chika","isMiddleSchool":false,"appearance":"身高162cm，丰满匀称且充满活力的健康少女身材，三围88/59/87；淡粉长发配额前黑色蝴蝶结，湛蓝大眼灵动明亮，走起路来裙摆轻扬，手指修长灵活带着常年练琴的柔韧质感。","sensitivePoint":"腰侧怕痒处、额前蝴蝶结发丝与被轻握试音的指尖，被突然认真道谢而非吐槽时反而会害羞捂脸。","kinkOrPref":"拉面与桌游美食浪漫主义者，偏爱能陪她一起疯闹、接住她所有天马行空脑洞又不敷衍她的直率对象；偶尔享受小恶魔般出题考人的主导感，但真被反客为主认真告白时会瞬间慌乱脸红。","battleCondition":"手握学生会书记议程安排权、桌游社王牌身份与跨校室内乐引荐人脉；行事全凭直觉，常在最关键时刻无意掀翻精密头脑战棋盘。"},"早坂爱":{"id":"hayasaka","isMiddleSchool":false,"appearance":"身高162cm，模特级修长窈窕身材，三围86/57/86；金发单侧马尾利落耀眼，水蓝眼眸自带从容锐气，既能驾驭时尚宽松针织衫辣妹装，换回贴身女仆装或日常私服时腰腿比例同样出众。","sensitivePoint":"侧颈耳垂、脱下工作耳麦后的耳廓与紧绷一整天后的肩背腰窝；在非工作时段被人轻唤本名「爱」时会明显心神一震。","kinkOrPref":"重度日常解放与「普通女高中生约会」向往者，偏爱不提四宫家公务、把她当作独立女孩而非全能女仆看待的对象；嘴上习惯用辣妹式游刃有余调侃反撩，实则纯情缺爱，极易被直球偏爱与下班后的专属陪伴攻陷。","battleCondition":"掌握四宫本家情报网、多套伪装身份与全校3C通讯节点；工作时段绝对专业忠诚，下班后极度渴望一场不受监视的普通约会。"},"子安燕":{"id":"tsubame","isMiddleSchool":false,"appearance":"身高164cm，新体操部副部长练就的柔韧曼妙身材，三围85/58/86；暖粉短发柔和明朗，琥珀眼眸笑意盈盈，穿高三制服礼裙优雅大方，举手投足间自带轻盈柔美的体态线条。","sensitivePoint":"锁骨窝、耳后短发末梢与掌心纹路；独处卸下高三完美学姐面具时，被轻握双手认真倾听烦恼最容易眼眶发热。","kinkOrPref":"温柔包容的大姐姐气质下藏着渴望被平等托底的少女心，偏爱不把她推上完美女神神坛、敢真诚直率表达喜怒的成熟伴侣；喜欢彼此牵手漫步黄昏与安心靠在对方胸口的温暖亲密感。","battleCondition":"统筹高三跨校主舞台与奉心祭全局排期，拥有全校最高人望；极度害怕伤害后辈心意，面对情感抉择需要成熟坦荡的对话氛围。"},"白银圭":{"id":"kei","isMiddleSchool":true,"appearance":"身高152cm，秀知院中等部清瘦灵巧的少女体态；浅银中短发配洁白发带，眉眼清秀神似兄长白银御行却更显娇俏灵动，穿中等部黑色水手校服干净利落。","sensitivePoint":"被点破「跟哥哥表情一模一样」时瞬间泛红的耳尖，以及被认真夸奖精打细算超能干时藏不住笑意的脸颊。","kinkOrPref":"（纯爱校园萌点）重度憧憬四宫辉夜般优雅大方的气质，私下爱追更霞诗子轻小说与平价街头穿搭；嘴上傲娇别扭嫌烦，却最吃对方尊重她独立主见、把她当可靠小大人看待的真诚态度。","battleCondition":"执掌秀知院中等部学生会会计账目，熟知世田谷生活日常与哥哥软肋；面对白银御行严守纯亲情兄妹边界。"},"四条真妃":{"id":"maki","isMiddleSchool":false,"appearance":"身高156cm，娇美匀称的名门千金身材，三围80/56/82；黑亮高双马尾系深色缎带，精致眉眼与四宫辉夜有几分神似却更添鲜活率真，穿秀知院黑色长裙礼服攥紧裙角时格外惹人怜爱。","sensitivePoint":"被温柔递上手帕轻拭眼角时的眼尾、耳后发丝，以及被认真夸赞「真妃其实比谁都温柔坦率」时立刻发红的脖颈。","kinkOrPref":"重度傲娇嘴硬但极度专一重情；极度讨厌当单恋旁观者的酸涩感，真正最渴望的是「只注视自己一个人、绝不让自己排在第二位」的笃定偏爱与毫不吝啬的直球宠溺。","battleCondition":"身负四条财阀千金身份与志愿者部核心席位；嘴硬傲娇但重情护短，只要避开狗粮暴击并给予尊重便会全力相助。"},"柏木渚":{"id":"nagisa","isMiddleSchool":false,"appearance":"身高157cm，温婉柔和的闺秀少女身材，三围82/57/83；深栗色微卷中长发佩戴小巧发夹，眼眸清澈笑意甜蜜，穿秀知院制服仪态端庄，自带名门千金的优雅气场。","sensitivePoint":"牵手时十指相扣的掌心与耳侧碎发，一聊起恋爱细节或收到田沼翼笨拙准备的小礼物便会笑得眉眼弯弯。","kinkOrPref":"纯爱热恋忠实信徒（官配已稳定锁定田沼翼），热衷帮朋友撮合良缘、策划高甜约会攻略与双人手工便当，极度偏爱坦诚直接、不藏着掖着的双向奔赴。","battleCondition":"担任志愿者部部长并对接跨校慈善义卖资源，与田沼翼感情稳固，是全场高糖助攻与医疗人脉的绝佳桥梁。"},"田沼翼":{"id":"tsubasa","isMiddleSchool":false,"appearance":"身高174cm，阳光舒展的清爽男高中生体格，肩背挺直、笑容爽朗；褐色短发微翘，常穿整洁的秀知院黑色立领制服，随身带着祖父田沼医院的联络名片。","sensitivePoint":"被白银会长一本正经传授恋爱战术时挠头的后脑勺，以及被柏木渚突然牵起袖口时瞬间变红的耳尖。","kinkOrPref":"纯情直球热恋派（官配已锁定柏木渚），偏爱坦率温柔又带点小傲娇的女友互动，极度重视家人承诺与朋友义气。","battleCondition":"田沼综合医院院长田沼正造亲孙子，是打通墨谷音乐厅冬日早期专家会诊通道的最关键直通桥梁。"},"大佛小钵":{"id":"kobachi","isMiddleSchool":false,"appearance":"身高155cm，平时藏在宽大校服与圆框眼镜下的惊艳前童星身材，三围84/56/84；棕黑长直发安静垂肩，摘下眼镜时双眸清丽动人，举止沉静内敛宛若古典剧团幕后编剧。","sensitivePoint":"摘下圆框眼镜时被近距离直视的双眸、耳侧垂落的鬓发，以及被人认真发问「小钵自己又想要什么呢」时微颤的指尖。","kinkOrPref":"冷静旁观者外壳下的深情守护派，偏爱看得见她默默付出、愿意把聚光灯从别人身上分一点照到她身上的细腻伴侣；享受安静并肩散步与低声交心的私密默契。","battleCondition":"风纪委员兼演剧协力幕后情报枢纽，掌握伊井野弥子与石上优多年暗线真相，只向真心善待弥子的人敞开心扉。"},"藤原萌叶":{"id":"moeha","isMiddleSchool":true,"appearance":"身高153cm，秀知院中等部乖巧甜美的少女体态；淡粉中长直发、圆润亮眼，常系精致发饰穿中等部水手校服，笑起来酒窝甜软无害。","sensitivePoint":"被识破小恶魔恶作剧却没生气、反而笑着递来限定草莓甜点时略显窘迫的脸颊。","kinkOrPref":"（纯爱校园萌点）喜欢在闺蜜白银圭与姐姐藤原千花身边制造热闹话题，偏爱反应有趣、能镇定接住她突发奇想玩笑的机智伙伴。","battleCondition":"秀知院中等部副会长、藤原千花三妹，掌握藤原家与中等部一手动向，古灵精怪但本心友善。"},"田沼正造":{"id":"tanuma","isMiddleSchool":false,"appearance":"身高172cm，年逾古稀却精神矍铄、身姿沉稳的长者医者体格；银发梳理得一丝不苟，戴细框眼镜，身着挺括洁白的院长白大褂，双手稳如磐石被医学界誉为黄金之手。","sensitivePoint":"对医学伦理与早期救治窗口期极其敏锐，一听见孙子田沼翼的恋爱趣事便会眉梢微扬露出慈爱笑意。","kinkOrPref":"长者风雅偏好：热爱古典室内乐、上好煎茶与看破少年少女相思病时的幽默打趣，极重医者仁心与跨代托付。","battleCondition":"坐镇四宫直属田沼综合医院，掌握冬日医疗救赎核心执刀权威；只要救赎线索与四宫/阿翼背书到位即刻启动联合会诊。"},"雪之下雪乃":{"id":"yukino","isMiddleSchool":false,"appearance":"身高165cm，修长纤细如白瓷兰花般的清冷身材，三围79/55/82；及腰黑长直发两侧系细红丝带，冰蓝眼眸澄澈通透，穿总武高黑色镶边西装制服配过膝黑袜，站姿冷冽端雅。","sensitivePoint":"耳后纤细脖颈、掌心冰凉指尖与腰后被轻扶稳住重心处；在无人看见的角落被递上猫咪周边或真诚肯定她的独立判断时，清冷防线会瞬间柔和。","kinkOrPref":"重度猫咪与潘先生控、极度厌恶虚伪客套的「真物」执念派；偏爱不盲从世俗、敢直面她毒舌却依然温柔托住她疲惫的诚实伴侣，私下卸防后会有反差极强的静谧粘人与轻声撒娇。","battleCondition":"手握总武高侍奉部方案审核权与精确折旧账本；绝不妥协于华而不实的排场，唯有务实且兼顾双校尊严的折中案能让她点头。"},"由比滨结衣":{"id":"yui","isMiddleSchool":false,"appearance":"身高158cm，明媚健康且极具少女柔美曲线的身材，三围87/58/86；蜜桃粉短发侧扎俏皮团子，暖棕大眼满载温柔笑意，穿总武高敞怀针织开衫与格纹短裙，整个人散发暖阳般亲和力。","sensitivePoint":"腰侧怕痒处、耳垂红晕与被轻抚头顶发团时的温热触感，一旦听见对方用温柔认真语气直呼「结衣」便会心跳飙升。","kinkOrPref":"极度看重「牵手并肩逛街、分享手作烘焙甜点与细腻体温拥抱」的暖甜纯爱派；习惯照顾全场气氛却也会在真正心动的人面前鼓起勇气展露略带占有欲的撒娇与直球告白。","battleCondition":"侍奉部气氛调和核心与跨校茶点筹备担当，拥有顶级读空气共情力，能在双校冰山对峙时递出最自然的破冰台阶。"},"比企谷八幡":{"id":"hachiman","isMiddleSchool":false,"appearance":"身高170cm，习惯微弓着背却筋骨结实的修长男高中生体格；黑发微乱、带着标志性死鱼眼与头顶一撮呆毛，穿略显随性的总武高深色制服，手里常握一罐超甜MAX咖啡。","sensitivePoint":"被人直接戳破「你明明是在替大家背锅」时移开视线的耳尖，以及妹妹小町或挚友毫不客气夸他可靠时的别扭神色。","kinkOrPref":"表面自称孤狼实则极重真物羁绊，偏爱表里如一、不戴社交假面、能一起安静喝咖啡互怼且彼此托底的真诚女孩，极吃安静陪伴胜过华丽情话。","battleCondition":"总武高侍奉部幕后破局王牌，擅长洞察全场人际潜规则与替体面企划兜底，但绝不接受敷衍虚伪的妥协方案。"},"一色彩羽":{"id":"iroha","isMiddleSchool":false,"appearance":"身高156cm，俏丽娇小却比例绝佳的小恶魔少女身材，三围83/56/84；蜜亚麻色微卷中短发蓬松灵动，琥珀眼眸总带着狡黠笑意，擅长时尚日常穿搭与制服俏皮混搭，走近时带着淡淡柑橘香水味。","sensitivePoint":"微歪小脑袋时露出的耳后颈侧、被轻轻弹额头或顺手拎走沉重文件袋时突然失语的瞬间，最怕对方不按套路出牌反客为主。","kinkOrPref":"典型的口嫌体正直小恶魔攻防派：爱用「前辈不会是对我心动了吧」主动试探撩拨与光速发卡，实则格外仰慕遇事稳重可靠、能一眼看穿她逞强又帮她分担重担的强势直球对象。","battleCondition":"总武高现任学生会会长，手握总武高官方签章与联谊代表权；擅长卖萌讨价还价，唯有真正帮她扛下棘手实务才能赢得实权配合。"},"雪之下阳乃":{"id":"haruno","isMiddleSchool":false,"appearance":"身高167cm，20岁名门女大学生成熟高挑的御姐身材，三围88/58/88；微卷黑棕色短发利落妩媚，眼尾带笑却深不可测，穿修身都市风衣与高跟短靴，驾驶红色跑车出场时压迫感十足。","sensitivePoint":"锁骨下方颈窝、被真正平等地握住手腕阻止继续演戏时的停顿，以及在无人审视的夜风里被温柔轻唤一声「阳乃」而非「雪之下大小姐」。","kinkOrPref":"看透名门虚伪社交的年上掌控欲御姐，偏爱敢在她步步紧逼试探下毫不退缩、直接拆穿她孤独假面的直率胆识者；享受先主导挑逗再被反将一军按住的危险拉锯感。","battleCondition":"雪之下本家继承人与港区上流社交圈常客，随时可能降临跨校茶会检验众人成色，唯有彻底坦诚不演戏才能破开她的试探局。"},"樱岛麻衣":{"id":"mai","isMiddleSchool":false,"appearance":"身高165cm，18岁国民级女演员清丽曼妙的明星级身材，三围85/57/85；黑长直发夹着小巧兔耳发卡，蓝紫双眸清澈深邃，穿峰原高校米褐西装制服配修长黑裤袜，气质从容优雅令人挪不开眼。","sensitivePoint":"被轻踩脚背调侃反撩的微红耳垂、后颈发丝，以及独处时被毫不犹豫紧握住不肯松开的掌心；听见直白不拐弯的爱意宣言会表面微嗔实则心软得一塌糊涂。","kinkOrPref":"年上护短毒舌姐姐属性拉满，偏爱在万人忽视的世界里唯独永远紧紧注视她一人的坚定专一者；表面掌控对话节奏爱轻踩脚背惩戒，私下却极度受用被温柔拥入怀中亲吻发顶的踏实安全感。","battleCondition":"国民女演员身份与港区合作图书馆常客，休业期正处于被周围人忽视的微妙低潮，一次不被周围空气影响的真诚注视即能撬动心防。"},"梓川咲太":{"id":"sakuta","isMiddleSchool":false,"appearance":"身高172cm，清爽匀称的打工少年体格，肩线自然舒展，胸口留着三道已愈合的淡疤；棕黑短发微乱，眼眸平静淡然，穿峰原高校校服或港区家庭餐厅打工围裙皆显得沉着可靠。","sensitivePoint":"被人真诚感谢时习惯性用冷笑话掩饰的后颈微热，以及牵挂妹妹花枫与麻衣学姐安危时骤然收紧的眉峰。","kinkOrPref":"重度黑丝腿控与年上毒舌直球爱好者，面对冷嘲热讽不仅毫不动摇反而越逗越开心，恋爱中奉行绝不逃避、拼尽全力奔赴心上人的硬核纯粹浪漫。","battleCondition":"港区家庭餐厅打工战友与白银御行盟友，无视盲从空气，关键时刻能提供冷静局外人视角与餐厅包场协调。"},"椎名真昼":{"id":"mahiru","isMiddleSchool":false,"appearance":"身高156cm，精致如洋娃娃般柔美匀称的天使身材，三围83/55/84；柔顺如丝的亚麻金色长发垂至腰际，焦糖棕眼眸清澈温婉，穿浅米色修身制服或居家长袖围裙时更显纤腰楚楚。","sensitivePoint":"怕打雷时微微发颤的肩头、被轻抚顺滑金发时的头顶，以及在沙发靠坐时被轻吻额头或耳垂瞬间红透的脸颊。","kinkOrPref":"极致居家照顾欲与反差依赖共存：校内维持无懈可击的完美天使距离，回到只属于两人的空间后极度偏爱「为你做饭看你吃光、靠在你肩头撒娇求抱、被轻声哄睡」的暖甜独占亲密感。","battleCondition":"港区学园高岭之花与公寓邻座家政王者；对外客套完美零破绽，唯有不把她当展览品、真正关心她疲惫与冷暖的人能走进她的公寓客厅。"},"藤宫周":{"id":"amane","isMiddleSchool":false,"appearance":"身高174cm，开始自律锻炼并整理刘海后愈发清俊挺拔的高中生体格；深棕短发清爽利落，眉眼温和端正，穿校服或休闲针织衫显得干净踏实。","sensitivePoint":"被直白夸赞「其实你长得很帅气哦」时下意识遮脸的窘迫，以及被人真心依赖时瞬间绷紧的保护欲。","kinkOrPref":"慢热守诺的暖男纯爱派，偏爱温柔贤惠又会在独处时对他露出微嗔撒娇反差的女孩，极其珍惜一起逛超市、同撑一把透明长伞的烟火日常。","battleCondition":"港区公寓独居邻座，靠自律苦读稳步进入学年上位圈，是真昼公寓日常与商店街生活线的温和守望者。"},"古见硝子":{"id":"komi","isMiddleSchool":false,"appearance":"身高169cm，高挑纤细如画报模特般的绝美身材，三围84/56/85；瀑布般浓密黑长直发、修长美腿配黑色连裤袜，穿伊旦高校深蓝西装制服，平时清冷绝尘，紧张时头顶却像冒出紧张小猫耳。","sensitivePoint":"紧握水笔发抖的纤细指尖、被耐心轻声呼唤名字时瞬间泛红的耳尖与锁骨，以及笔谈纸角被对方温柔回应写下暖心字句的瞬间。","kinkOrPref":"极度渴望被温柔读懂却又害羞到颤抖的纯情少女，偏爱永远不催促她开口、愿意静静陪她一笔一画用笔记本交流，并在独处时轻轻牵住她手掌给予安心体温的细腻伴侣。","battleCondition":"私立伊旦高校全校瞩目的交友志向少女；面对面紧张时会失语并依赖笔谈笔记本，唯有安静不压迫的耐心氛围能让她敞开心扉。"},"只野仁人":{"id":"tadano","isMiddleSchool":false,"appearance":"身高170cm，普通却整洁耐看的高中生匀称体格；黑发正中带着标志性小白花般呆毛，神情温和友善，穿伊旦高校深蓝制服显得十分可靠亲切。","sensitivePoint":"被古见同学在笔记本上认真写下「谢谢你一直在我身边」时当场脸红卡壳的瞬间。","kinkOrPref":"拥有读心级察言观色天赋的温柔守护派，最迷恋女孩在克服胆怯后展露的微小进步与只对他一人呈现的真挚笑容。","battleCondition":"私立伊旦高校班长与古见硝子的第一号朋友，是跨校交友聚会里最稳妥的空气读取大师与协调搭档。"},"加藤惠":{"id":"katou","isMiddleSchool":false,"appearance":"身高160cm，线条清秀柔和的日常系自然少女身材，三围84/57/83；栗黑色清爽波波头常配标志性白色贝雷帽，眉眼清恬耐看，无论穿丰之崎制服还是周末简约连衣裙都透着不张扬的高级品味。","sensitivePoint":"被轻轻摘下或扶正白色贝雷帽时的耳侧、散步时突然被自然牵起的手指，以及明明以为会被忽略却被对方第一时间在人群里认出的悸动。","kinkOrPref":"散步级稳态温柔下的隐性微嗔独占欲：不爱轰轰烈烈的浮夸台词，极度偏爱「永远第一时间注意到我、记住我每一句轻声随口的话」的细水长流偏爱，吃醋时会用最平淡的语调发出让人无处逃遁的温柔质问。","battleCondition":"丰之崎外联代表与全场最稳常识人，毫无官配包袱，常在最焦灼的修罗场用一句平淡吐槽瞬间终结傲娇们的借口。"},"霞之丘诗羽":{"id":"utaha","isMiddleSchool":false,"appearance":"身高168cm，18岁丰满修长的成熟年上美少女身材，三围89/59/88；柔亮乌黑长发戴白色发箍，酒红眼眸慵懒深邃，标志性黑丝连裤袜包裹笔直修长双腿，坐在图书馆靠窗专席时自带致命文艺吸引力。","sensitivePoint":"黑丝膝弯与小腿敏感处、伏案赶稿时被从背后轻轻按揉的肩颈耳后，以及口头调戏反被直球握住手腕近距离表白时瞬间宕机的红脸防线。","kinkOrPref":"表面毒舌年上撩人文学御姐（偏爱用「后辈君」贴耳低语逗弄、享受文字与肢体距离的微妙主导权），内核却是纯情恋爱小说家，面对真正读懂她作品灵魂且敢反客为主直球宠爱的伴侣会彻底溃不成军。","battleCondition":"畅销作家霞诗子与丰之崎榜首学霸，常驻港区合作图书馆靠窗第四排取材，石上优与白银圭均是其书迷。"},"千反田爱瑠":{"id":"chitanda","isMiddleSchool":false,"appearance":"身高160cm，清丽端雅的大小姐匀称身材，三围82/56/83；及腰柔亮黑长直发、清澈闪亮的紫罗兰大眼，穿神山高校古典水手服体态娴静，一陷入好奇便会不自觉倾身逼近散发淡雅茶香。","sensitivePoint":"因太好奇凑得太近而被对方突然轻点鼻尖或直视双眸时的脸颊绯红、手腕脉搏与温热掌心。","kinkOrPref":"纯粹求知与真挚守望派：偏爱脑子聪明、能用温柔耐心的推理为她解开世间微小谜团，并愿意倾听她肩负家族责任烦恼的稳重伴侣，动情后会用极其郑重清澈的紫瞳全心凝视对方。","battleCondition":"神山高校古典部部长兼富农世交千金，赴秀知院参加古籍联展，对任何校园传说与未解细节均具极强追查执念。"},"折木奉太郎":{"id":"oreki","isMiddleSchool":false,"appearance":"身高176cm，高挑松弛却比例修长的少年体格；蓬松黑棕短发与标志性翠绿倦怠眼眸，穿神山高校制服时总单手插兜，静静思考时习惯用指节轻捻前额发丝。","sensitivePoint":"正准备偷懒放空却被那双紫罗兰眼睛凑到十厘米前轻声追问时瞬间破功的心跳，以及被挚友看穿「其实你早就悄悄帮忙兜底了」时的无奈叹气。","kinkOrPref":"嘴上奉行节能主义，实则极度吃「能把原本灰暗日常点亮成玫瑰色、带着纯粹热情向他伸出手」的明亮少女，恋爱中属于默默把一切麻烦悄然扫清的深沉守护型。","battleCondition":"古典部安乐椅推理王牌，与八幡、石上结成跨校幕后推理同盟，只要帮他挡掉繁琐社交即能换来一击破局的关键推理。"},"堀京子":{"id":"hori","isMiddleSchool":false,"appearance":"身高163cm，18岁爽朗利落的修长纤细身材，三围81/56/83；浅栗色顺滑长发，校内精致干练、居家扎高丸子头素颜围裙反差感拉满，穿片桐高校毛衣百褶裙显得充满朝气。","sensitivePoint":"卸下完美模范外壳后在玄关被顺手接过购物袋时的掌心、后颈发际，以及被略带强势地按住肩膀认真哄劝时瞬间软化的傲娇防线。","kinkOrPref":"校内大姐大、私下却藏着反差强烈的被强势宠爱小癖好（嘴上雷厉风行，恋爱独处时反而格外受用伴侣偶尔带点霸道占有欲的直球叮嘱与紧紧拥抱，极度护短吃醋）。","battleCondition":"片桐高校高三跨校义卖对接代表，校内极有人望，放学后时间紧扣商店街特价时段与家务照料。"},"宫村伊澄":{"id":"miyamura","isMiddleSchool":false,"appearance":"身高169cm，18岁清秀纤长却藏着温柔力量的少年体格；剪短后的柔顺黑发露出俊秀眉眼，耳骨留有低调耳洞、白衬衫下藏着精致纹身与常年烘焙留下的温热双手。","sensitivePoint":"耳骨耳洞、被轻触衣领锁骨处，以及心上人露出委屈或小脾气时毫无抵抗力的温柔眼神。","kinkOrPref":"极度宠溺且极具反差包容力的温柔系伴侣，偏爱在心上人面前毫无保留展露私下真实模样，享受一起在厨房烤甜点、回应对方所有小任性与醋意的甜蜜日常。","battleCondition":"自家经营商店街伊织西点铺，提供低糖焦糖可丽露与跨校义卖甜点赞助，是墨谷音乐厅与商店街生活线最温暖的粘合剂。"},"宫园薰":{"id":"kaori","isMiddleSchool":true,"appearance":"身高157cm，墨谷中学初三14岁明媚轻盈的少女体态；金黄色微卷长发随琴音飞扬，湛蓝眼眸清澈炽热，穿浅灰西装校服配斜纹领带，背着贴满贴纸的白色小提琴盒。","sensitivePoint":"排练后悄悄发酸的右手腕，以及被温柔递上低糖焦糖可丽露、郑重约定「明年春樱还要听你拉琴」时眼眶发亮的感动瞬间。","kinkOrPref":"（初三14岁永久限定纯爱SFW守护向）热爱自由奔放的古典乐合奏、焦糖可丽露与春樱微风，把主角与秀知院伙伴视作并肩守护舞台梦想的兄姐辈音乐知音。","battleCondition":"墨谷中学特邀室内乐小提琴手，前期极力隐瞒体力隐患；唯有集齐医疗救赎线索并联动田沼翼与四宫辉夜，方能在寒冬前开启田沼院长早期干预闭环。"},"有马公生":{"id":"kousei","isMiddleSchool":true,"appearance":"身高165cm，墨谷中学初三14岁清瘦文静的少年钢琴家体态；黑发齐整、戴细框黑边眼镜，双手修长带着常年练琴的薄茧，坐在钢琴前脊背挺拔专注。","sensitivePoint":"因过度追求精准乐谱而紧绷的指节，以及听见同伴说「放开去弹属于你的声音吧」时重燃光芒的眼神。","kinkOrPref":"（初三14岁纯真成长向）偏爱鸡蛋三明治、干净温暖的合奏共鸣与能陪自己走出失音阴影的信赖伙伴，全心守护宫园薰的合奏舞台与康复希望。","battleCondition":"墨谷中学天才少年钢琴手，与宫园薰互为音乐支柱；只要给予足够鼓励与陪伴即能在跨校室内乐舞台绽放震撼全场的合奏。"},"player_male":{"id":"player","gender":"male","name":"自建男主角 (你)","role":"自建男主角 · 秀知院跨校特邀协调官","appearance":"身高177cm，身姿挺拔匀称的清俊少年体格，肩宽腰窄，穿秀知院黑色立领金扣制服利落从容，目光沉静锐利却带着恰到好处的温润笑意，气场足以在学生会与侍奉部之间游刃有余。","sensitivePoint":"被一向高傲嘴硬的少女突然凑近耳畔小声道谢、或无意识攥住自己制服袖口时的心头一颤。","kinkOrPref":"可由玩家在右侧编辑栏自由改写：默认偏爱反差傲娇、表里不一的心声博弈与细水长流的纯爱双向奔赴（上传自定义立绘后可随时编辑专属外貌、体格与偏好）。","battleCondition":"作为不受单校立场束缚的跨校特邀协调官，同时握有学生会通行证与五校人际桥梁，可自由选择顺其自然、主动撮合或介入改写心动轨迹。"},"player_female":{"id":"player","gender":"female","name":"自建女主角 (你)","role":"自建女主角 · 秀知院跨校特邀协调官","appearance":"身高163cm，比例优雅窈窕的名门学园少女身材，三围84/57/85；着秀知院黑色长裙制服礼服配精致丝带，举止清雅灵动、眉眼间透着不输学生会天才们的机敏与从容气质。","sensitivePoint":"耳垂微热处、被细心记住小习惯时微微发烫的指尖，以及在对峙交锋中突然撞见对方认真温柔眼神的心跳加速。","kinkOrPref":"可由玩家在右侧编辑栏自由改写：默认偏爱棋逢对手的恋爱头脑战、彼此尊重的温柔直球与旗鼓相当的纯爱拉锯（上传自定义立绘后可随时编辑专属外貌、三围与偏好）。","battleCondition":"作为备受五校瞩目的跨校特邀协调官，兼具细腻洞察力与优雅话术，既可游刃有余周旋于全员之间，也能随时切换沙盒导演任意心动路线。"}};
+      const V10_CHAR_DOSSIERS = {"四宫辉夜":{"id":"kaguya","isMiddleSchool":false,"appearance":"身高158cm，纤细匀称的名门千金身材，三围78/56/81；柔顺黑长直发以绯红发带半束，绯红眼眸清亮锐利，穿秀知院黑色长裙礼服配黑色及膝袜，脊背挺拔却暗藏弓道与柔道练出的柔韧腰背线条。","sensitivePoint":"左脸颊（动摇时习惯右手贴颊）、耳后颈侧发际线与被轻握住的右手手腕内侧；一旦右手被占住又被凑近耳畔低语，呼吸与心率立刻失守。","kinkOrPref":"重度黑眼圈与专注奋斗神情控（被沉稳且毫不畏惧四宫家势力的眼神注视便会小鹿乱撞）；表面死守主导权与头脑战尊严，私下却偏爱被看穿逞强后温柔而强势地拥入怀中、享受反差感满满的笨拙宠溺。","battleCondition":"手握秀知院副会长礼宾裁决权与四宫财阀人脉；受「先告白即输家」骄傲制约，公开场合须保住名门体面，私下若被先给足台阶便容易顺水推舟让步。"},"白银御行":{"id":"shirogane","isMiddleSchool":false,"appearance":"身高175cm，常年打工与早晚体能特训练出的精干修长体格，肩线挺括、小臂筋骨分明；浅金短发配熬夜黑眼圈与锐利三白眼，胸前佩纯金会长饰绪，穿黑色立领制服显得英挺可靠。","sensitivePoint":"熬夜后紧绷的后颈肩胛、被真诚夸赞「其实你已经很耀眼了」时的耳根，以及突然被正面直球凝视的瞬间。","kinkOrPref":"极度偏爱端庄黑长直与偶尔流露脆弱撒娇反差的认真女孩；嘴上讲究堂堂正正的恋爱攻防，内心却很吃对方主动靠在自己肩头依赖自己的温柔直球。","battleCondition":"握有秀知院第67期学生会长统筹权与学年五连霸公信力；靠浓黑咖啡硬撑专注度，遇弱项死要面子但极其重诺护短。"},"石上优":{"id":"ishigami","isMiddleSchool":false,"appearance":"身高170cm，偏清瘦高挑的少年体格，长期戴头戴式降噪耳机、深蓝短发单侧遮眼，手指修长灵活；看似懒散弯腰，实则爆发短跑耐力不俗，换下阴郁刘海后五官颇为清秀。","sensitivePoint":"被轻轻拨开遮眼刘海直视双眼、后颈发凉处，以及被毫无虚伪地肯定「你一直都是好人」时瞬间发烫的耳尖。","kinkOrPref":"嘴上吐槽现充，实则偏爱内心正直善良、不随波逐流跟风霸凌的女生；既容易被温柔成熟年上学姐的包容吸引，又会对嘴硬心软却偷偷护着自己的同龄少女毫无抵抗力。","battleCondition":"掌控学生会与跨校财务决算数据核验权；外冷内热，一旦察觉有人遭受不公或算计便会毫不犹豫掀桌反击。"},"伊井野弥子":{"id":"iino","isMiddleSchool":false,"appearance":"身高147cm，娇小玲珑却曲线柔和的少女身材，三围79/54/80；深棕中长发扎两侧蝴蝶结双发饰，杏眼圆润认真，扣至最顶扣的秀知院水手礼服配风纪委员袖章，身姿总是绷得笔直。","sensitivePoint":"头顶发旋（被温柔顺毛轻拍瞬间丧失威严）、耳垂与藏在领口后的纤细锁骨，听见低沉温柔的夸奖声线便会双腿发软脸红。","kinkOrPref":"重度声控与夸夸依赖症（私下戴耳机听正能量夸奖音频入睡）；白天铁面严抓校规，内心却藏着极度少女漫的骑士浪漫幻想，特别容易被「先认真守规矩再温柔溺爱哄她」的反差攻略。","battleCondition":"手持风纪委员会现场核查权与秀知院学年第一履历；吃软不吃硬，强硬对抗会激发加倍执法，真诚认可与顺毛夸奖能迅速软化其立场。"},"藤原千花":{"id":"chika","isMiddleSchool":false,"appearance":"身高162cm，丰满匀称且充满活力的健康少女身材，三围88/59/87；淡粉长发配额前黑色蝴蝶结，湛蓝大眼灵动明亮，走起路来裙摆轻扬，手指修长灵活带着常年练琴的柔韧质感。","sensitivePoint":"腰侧怕痒处、额前蝴蝶结发丝与被轻握试音的指尖，被突然认真道谢而非吐槽时反而会害羞捂脸。","kinkOrPref":"拉面与桌游美食浪漫主义者，偏爱能陪她一起疯闹、接住她所有天马行空脑洞又不敷衍她的直率对象；偶尔享受小恶魔般出题考人的主导感，但真被反客为主认真告白时会瞬间慌乱脸红。","battleCondition":"手握学生会书记议程安排权、桌游社王牌身份与跨校室内乐引荐人脉；行事全凭直觉，常在最关键时刻无意掀翻精密头脑战棋盘。"},"早坂爱":{"id":"hayasaka","isMiddleSchool":false,"appearance":"身高162cm，模特级修长窈窕身材，三围86/57/86；金发单侧马尾利落耀眼，水蓝眼眸自带从容锐气，既能驾驭时尚宽松针织衫辣妹装，换回贴身女仆装或日常私服时腰腿比例同样出众。","sensitivePoint":"侧颈耳垂、脱下工作耳麦后的耳廓与紧绷一整天后的肩背腰窝；在非工作时段被人轻唤本名「爱」时会明显心神一震。","kinkOrPref":"重度日常解放与「普通女高中生约会」向往者，偏爱不提四宫家公务、把她当作独立女孩而非全能女仆看待的对象；嘴上习惯用辣妹式游刃有余调侃反撩，实则纯情缺爱，极易被直球偏爱与下班后的专属陪伴攻陷。","battleCondition":"掌握四宫本家情报网、多套伪装身份与全校3C通讯节点；工作时段绝对专业忠诚，下班后极度渴望一场不受监视的普通约会。"},"子安燕":{"id":"tsubame","isMiddleSchool":false,"appearance":"身高164cm，新体操部副部长练就的柔韧曼妙身材，三围85/58/86；暖粉短发柔和明朗，琥珀眼眸笑意盈盈，穿高三制服礼裙优雅大方，举手投足间自带轻盈柔美的体态线条。","sensitivePoint":"锁骨窝、耳后短发末梢与掌心纹路；独处卸下高三完美学姐面具时，被轻握双手认真倾听烦恼最容易眼眶发热。","kinkOrPref":"温柔包容的大姐姐气质下藏着渴望被平等托底的少女心，偏爱不把她推上完美女神神坛、敢真诚直率表达喜怒的成熟伴侣；喜欢彼此牵手漫步黄昏与安心靠在对方胸口的温暖亲密感。","battleCondition":"统筹高三跨校主舞台与奉心祭全局排期，拥有全校最高人望；极度害怕伤害后辈心意，面对情感抉择需要成熟坦荡的对话氛围。"},"白银圭":{"id":"kei","isMiddleSchool":true,"appearance":"身高152cm，秀知院中等部清瘦灵巧的少女体态；浅银中短发配洁白发带，眉眼清秀神似兄长白银御行却更显娇俏灵动，穿中等部黑色水手校服干净利落。","sensitivePoint":"被点破「跟哥哥表情一模一样」时瞬间泛红的耳尖，以及被认真夸奖精打细算超能干时藏不住笑意的脸颊。","kinkOrPref":"（纯爱校园萌点）重度憧憬四宫辉夜般优雅大方的气质，私下爱追更霞诗子轻小说与平价街头穿搭；嘴上傲娇别扭嫌烦，却最吃对方尊重她独立主见、把她当可靠小大人看待的真诚态度。","battleCondition":"执掌秀知院中等部学生会会计账目，熟知世田谷生活日常与哥哥软肋；面对白银御行严守纯亲情兄妹边界。"},"四条真妃":{"id":"maki","isMiddleSchool":false,"appearance":"身高156cm，娇美匀称的名门千金身材，三围80/56/82；黑亮高双马尾系深色缎带，精致眉眼与四宫辉夜有几分神似却更添鲜活率真，穿秀知院黑色长裙礼服攥紧裙角时格外惹人怜爱。","sensitivePoint":"被温柔递上手帕轻拭眼角时的眼尾、耳后发丝，以及被认真夸赞「真妃其实比谁都温柔坦率」时立刻发红的脖颈。","kinkOrPref":"重度傲娇嘴硬但极度专一重情；极度讨厌当单恋旁观者的酸涩感，真正最渴望的是「只注视自己一个人、绝不让自己排在第二位」的笃定偏爱与毫不吝啬的直球宠溺。","battleCondition":"身负四条财阀千金身份与志愿者部核心席位；嘴硬傲娇但重情护短，只要避开狗粮暴击并给予尊重便会全力相助。"},"柏木渚":{"id":"nagisa","isMiddleSchool":false,"appearance":"身高157cm，温婉柔和的闺秀少女身材，三围82/57/83；深栗色微卷中长发佩戴小巧发夹，眼眸清澈笑意甜蜜，穿秀知院制服仪态端庄，自带名门千金的优雅气场。","sensitivePoint":"牵手时十指相扣的掌心与耳侧碎发，一聊起恋爱细节或收到田沼翼笨拙准备的小礼物便会笑得眉眼弯弯。","kinkOrPref":"纯爱热恋忠实信徒（官配已稳定锁定田沼翼），热衷帮朋友撮合良缘、策划高甜约会攻略与双人手工便当，极度偏爱坦诚直接、不藏着掖着的双向奔赴。","battleCondition":"担任志愿者部部长并对接跨校慈善义卖资源，与田沼翼感情稳固，是全场高糖助攻与医疗人脉的绝佳桥梁。"},"田沼翼":{"id":"tsubasa","isMiddleSchool":false,"appearance":"身高174cm，阳光舒展的清爽男高中生体格，肩背挺直、笑容爽朗；褐色短发微翘，常穿整洁的秀知院黑色立领制服，随身带着祖父田沼医院的联络名片。","sensitivePoint":"被白银会长一本正经传授恋爱战术时挠头的后脑勺，以及被柏木渚突然牵起袖口时瞬间变红的耳尖。","kinkOrPref":"纯情直球热恋派（官配已锁定柏木渚），偏爱坦率温柔又带点小傲娇的女友互动，极度重视家人承诺与朋友义气。","battleCondition":"田沼综合医院院长田沼正造亲孙子，是打通墨谷音乐厅冬日早期专家会诊通道的最关键直通桥梁。"},"大佛小钵":{"id":"kobachi","isMiddleSchool":false,"appearance":"身高155cm，平时藏在宽大校服与圆框眼镜下的惊艳前童星身材，三围84/56/84；棕黑长直发安静垂肩，摘下眼镜时双眸清丽动人，举止沉静内敛宛若古典剧团幕后编剧。","sensitivePoint":"摘下圆框眼镜时被近距离直视的双眸、耳侧垂落的鬓发，以及被人认真发问「小钵自己又想要什么呢」时微颤的指尖。","kinkOrPref":"冷静旁观者外壳下的深情守护派，偏爱看得见她默默付出、愿意把聚光灯从别人身上分一点照到她身上的细腻伴侣；享受安静并肩散步与低声交心的私密默契。","battleCondition":"风纪委员兼演剧协力幕后情报枢纽，掌握伊井野弥子与石上优多年暗线真相，只向真心善待弥子的人敞开心扉。"},"藤原萌叶":{"id":"moeha","isMiddleSchool":true,"appearance":"身高153cm，秀知院中等部乖巧甜美的少女体态；淡粉中长直发、圆润亮眼，常系精致发饰穿中等部水手校服，笑起来酒窝甜软无害。","sensitivePoint":"被识破小恶魔恶作剧却没生气、反而笑着递来限定草莓甜点时略显窘迫的脸颊。","kinkOrPref":"（纯爱校园萌点）喜欢在闺蜜白银圭与姐姐藤原千花身边制造热闹话题，偏爱反应有趣、能镇定接住她突发奇想玩笑的机智伙伴。","battleCondition":"秀知院中等部副会长、藤原千花三妹，掌握藤原家与中等部一手动向，古灵精怪但本心友善。"},"田沼正造":{"id":"tanuma","isMiddleSchool":false,"appearance":"身高172cm，年逾古稀却精神矍铄、身姿沉稳的长者医者体格；银发梳理得一丝不苟，戴细框眼镜，身着挺括洁白的院长白大褂，双手稳如磐石被医学界誉为黄金之手。","sensitivePoint":"对医学伦理与早期救治窗口期极其敏锐，一听见孙子田沼翼的恋爱趣事便会眉梢微扬露出慈爱笑意。","kinkOrPref":"长者风雅偏好：热爱古典室内乐、上好煎茶与看破少年少女相思病时的幽默打趣，极重医者仁心与跨代托付。","battleCondition":"坐镇四宫直属田沼综合医院，掌握冬日医疗救赎核心执刀权威；只要救赎线索与四宫/阿翼背书到位即刻启动联合会诊。"},"雪之下雪乃":{"id":"yukino","isMiddleSchool":false,"appearance":"身高165cm，修长纤细如白瓷兰花般的清冷身材，三围79/55/82；及腰黑长直发两侧系细红丝带，冰蓝眼眸澄澈通透，穿总武高黑色镶边西装制服配过膝黑袜，站姿冷冽端雅。","sensitivePoint":"耳后纤细脖颈、掌心冰凉指尖与腰后被轻扶稳住重心处；在无人看见的角落被递上猫咪周边或真诚肯定她的独立判断时，清冷防线会瞬间柔和。","kinkOrPref":"重度猫咪与潘先生控、极度厌恶虚伪客套的「真物」执念派；偏爱不盲从世俗、敢直面她毒舌却依然温柔托住她疲惫的诚实伴侣，私下卸防后会有反差极强的静谧粘人与轻声撒娇。","battleCondition":"手握总武高侍奉部方案审核权与精确折旧账本；绝不妥协于华而不实的排场，唯有务实且兼顾双校尊严的折中案能让她点头。"},"由比滨结衣":{"id":"yui","isMiddleSchool":false,"appearance":"身高158cm，明媚健康且极具少女柔美曲线的身材，三围87/58/86；蜜桃粉短发侧扎俏皮团子，暖棕大眼满载温柔笑意，穿总武高敞怀针织开衫与格纹短裙，整个人散发暖阳般亲和力。","sensitivePoint":"腰侧怕痒处、耳垂红晕与被轻抚头顶发团时的温热触感，一旦听见对方用温柔认真语气直呼「结衣」便会心跳飙升。","kinkOrPref":"极度看重「牵手并肩逛街、分享手作烘焙甜点与细腻体温拥抱」的暖甜纯爱派；习惯照顾全场气氛却也会在真正心动的人面前鼓起勇气展露略带占有欲的撒娇与直球告白。","battleCondition":"侍奉部气氛调和核心与跨校茶点筹备担当，拥有顶级读空气共情力，能在双校冰山对峙时递出最自然的破冰台阶。"},"比企谷八幡":{"id":"hachiman","isMiddleSchool":false,"appearance":"身高170cm，习惯微弓着背却筋骨结实的修长男高中生体格；黑发微乱、带着标志性死鱼眼与头顶一撮呆毛，穿略显随性的总武高深色制服，手里常握一罐超甜MAX咖啡。","sensitivePoint":"被人直接戳破「你明明是在替大家背锅」时移开视线的耳尖，以及妹妹小町或挚友毫不客气夸他可靠时的别扭神色。","kinkOrPref":"表面自称孤狼实则极重真物羁绊，偏爱表里如一、不戴社交假面、能一起安静喝咖啡互怼且彼此托底的真诚女孩，极吃安静陪伴胜过华丽情话。","battleCondition":"总武高侍奉部幕后破局王牌，擅长洞察全场人际潜规则与替体面企划兜底，但绝不接受敷衍虚伪的妥协方案。"},"一色彩羽":{"id":"iroha","isMiddleSchool":false,"appearance":"身高156cm，俏丽娇小却比例绝佳的小恶魔少女身材，三围83/56/84；蜜亚麻色微卷中短发蓬松灵动，琥珀眼眸总带着狡黠笑意，擅长时尚日常穿搭与制服俏皮混搭，走近时带着淡淡柑橘香水味。","sensitivePoint":"微歪小脑袋时露出的耳后颈侧、被轻轻弹额头或顺手拎走沉重文件袋时突然失语的瞬间，最怕对方不按套路出牌反客为主。","kinkOrPref":"典型的口嫌体正直小恶魔攻防派：爱用「前辈不会是对我心动了吧」主动试探撩拨与光速发卡，实则格外仰慕遇事稳重可靠、能一眼看穿她逞强又帮她分担重担的强势直球对象。","battleCondition":"总武高现任学生会会长，手握总武高官方签章与联谊代表权；擅长卖萌讨价还价，唯有真正帮她扛下棘手实务才能赢得实权配合。"},"雪之下阳乃":{"id":"haruno","isMiddleSchool":false,"appearance":"身高167cm，20岁名门女大学生成熟高挑的御姐身材，三围88/58/88；微卷黑棕色短发利落妩媚，眼尾带笑却深不可测，穿修身都市风衣与高跟短靴，驾驶红色跑车出场时压迫感十足。","sensitivePoint":"锁骨下方颈窝、被真正平等地握住手腕阻止继续演戏时的停顿，以及在无人审视的夜风里被温柔轻唤一声「阳乃」而非「雪之下大小姐」。","kinkOrPref":"看透名门虚伪社交的年上掌控欲御姐，偏爱敢在她步步紧逼试探下毫不退缩、直接拆穿她孤独假面的直率胆识者；享受先主导挑逗再被反将一军按住的危险拉锯感。","battleCondition":"雪之下本家继承人与港区上流社交圈常客，随时可能降临跨校茶会检验众人成色，唯有彻底坦诚不演戏才能破开她的试探局。"},"樱岛麻衣":{"id":"mai","isMiddleSchool":false,"appearance":"身高165cm，18岁国民级女演员清丽曼妙的明星级身材，三围85/57/85；黑长直发夹着小巧兔耳发卡，蓝紫双眸清澈深邃，穿峰原高校米褐西装制服配修长黑裤袜，气质从容优雅令人挪不开眼。","sensitivePoint":"被轻踩脚背调侃反撩的微红耳垂、后颈发丝，以及独处时被毫不犹豫紧握住不肯松开的掌心；听见直白不拐弯的爱意宣言会表面微嗔实则心软得一塌糊涂。","kinkOrPref":"年上护短毒舌姐姐属性拉满，偏爱在万人忽视的世界里唯独永远紧紧注视她一人的坚定专一者；表面掌控对话节奏爱轻踩脚背惩戒，私下却极度受用被温柔拥入怀中亲吻发顶的踏实安全感。","battleCondition":"国民女演员身份与港区合作图书馆常客，休业期正处于被周围人忽视的微妙低潮，一次不被周围空气影响的真诚注视即能撬动心防。"},"梓川咲太":{"id":"sakuta","isMiddleSchool":false,"appearance":"身高172cm，清爽匀称的打工少年体格，肩线自然舒展，胸口留着三道已愈合的淡疤；棕黑短发微乱，眼眸平静淡然，穿峰原高校校服或港区家庭餐厅打工围裙皆显得沉着可靠。","sensitivePoint":"被人真诚感谢时习惯性用冷笑话掩饰的后颈微热，以及牵挂妹妹花枫与麻衣学姐安危时骤然收紧的眉峰。","kinkOrPref":"重度黑丝腿控与年上毒舌直球爱好者，面对冷嘲热讽不仅毫不动摇反而越逗越开心，恋爱中奉行绝不逃避、拼尽全力奔赴心上人的硬核纯粹浪漫。","battleCondition":"港区家庭餐厅打工战友与白银御行盟友，无视盲从空气，关键时刻能提供冷静局外人视角与餐厅包场协调。"},"椎名真昼":{"id":"mahiru","isMiddleSchool":false,"appearance":"身高156cm，精致如洋娃娃般柔美匀称的天使身材，三围83/55/84；柔顺如丝的亚麻金色长发垂至腰际，焦糖棕眼眸清澈温婉，穿浅米色修身制服或居家长袖围裙时更显纤腰楚楚。","sensitivePoint":"怕打雷时微微发颤的肩头、被轻抚顺滑金发时的头顶，以及在沙发靠坐时被轻吻额头或耳垂瞬间红透的脸颊。","kinkOrPref":"极致居家照顾欲与反差依赖共存：校内维持无懈可击的完美天使距离，回到只属于两人的空间后极度偏爱「为你做饭看你吃光、靠在你肩头撒娇求抱、被轻声哄睡」的暖甜独占亲密感。","battleCondition":"港区学园高岭之花与公寓邻座家政王者；对外客套完美零破绽，唯有不把她当展览品、真正关心她疲惫与冷暖的人能走进她的公寓客厅。"},"藤宫周":{"id":"amane","isMiddleSchool":false,"appearance":"身高174cm，开始自律锻炼并整理刘海后愈发清俊挺拔的高中生体格；深棕短发清爽利落，眉眼温和端正，穿校服或休闲针织衫显得干净踏实。","sensitivePoint":"被直白夸赞「其实你长得很帅气哦」时下意识遮脸的窘迫，以及被人真心依赖时瞬间绷紧的保护欲。","kinkOrPref":"慢热守诺的暖男纯爱派，偏爱温柔贤惠又会在独处时对他露出微嗔撒娇反差的女孩，极其珍惜一起逛超市、同撑一把透明长伞的烟火日常。","battleCondition":"港区公寓独居邻座，靠自律苦读稳步进入学年上位圈，是真昼公寓日常与商店街生活线的温和守望者。"},"古见硝子":{"id":"komi","isMiddleSchool":false,"appearance":"身高169cm，高挑纤细如画报模特般的绝美身材，三围84/56/85；瀑布般浓密黑长直发、修长美腿配黑色连裤袜，穿伊旦高校深蓝西装制服，平时清冷绝尘，紧张时头顶却像冒出紧张小猫耳。","sensitivePoint":"紧握水笔发抖的纤细指尖、被耐心轻声呼唤名字时瞬间泛红的耳尖与锁骨，以及笔谈纸角被对方温柔回应写下暖心字句的瞬间。","kinkOrPref":"极度渴望被温柔读懂却又害羞到颤抖的纯情少女，偏爱永远不催促她开口、愿意静静陪她一笔一画用笔记本交流，并在独处时轻轻牵住她手掌给予安心体温的细腻伴侣。","battleCondition":"私立伊旦高校全校瞩目的交友志向少女；面对面紧张时会失语并依赖笔谈笔记本，唯有安静不压迫的耐心氛围能让她敞开心扉。"},"只野仁人":{"id":"tadano","isMiddleSchool":false,"appearance":"身高170cm，普通却整洁耐看的高中生匀称体格；黑发正中带着标志性小白花般呆毛，神情温和友善，穿伊旦高校深蓝制服显得十分可靠亲切。","sensitivePoint":"被古见同学在笔记本上认真写下「谢谢你一直在我身边」时当场脸红卡壳的瞬间。","kinkOrPref":"拥有读心级察言观色天赋的温柔守护派，最迷恋女孩在克服胆怯后展露的微小进步与只对他一人呈现的真挚笑容。","battleCondition":"私立伊旦高校班长与古见硝子的第一号朋友，是跨校交友聚会里最稳妥的空气读取大师与协调搭档。"},"加藤惠":{"id":"katou","isMiddleSchool":false,"appearance":"身高160cm，线条清秀柔和的日常系自然少女身材，三围84/57/83；栗黑色清爽波波头常配标志性白色贝雷帽，眉眼清恬耐看，无论穿丰之崎制服还是周末简约连衣裙都透着不张扬的高级品味。","sensitivePoint":"被轻轻摘下或扶正白色贝雷帽时的耳侧、散步时突然被自然牵起的手指，以及明明以为会被忽略却被对方第一时间在人群里认出的悸动。","kinkOrPref":"散步级稳态温柔下的隐性微嗔独占欲：不爱轰轰烈烈的浮夸台词，极度偏爱「永远第一时间注意到我、记住我每一句轻声随口的话」的细水长流偏爱，吃醋时会用最平淡的语调发出让人无处逃遁的温柔质问。","battleCondition":"丰之崎外联代表与全场最稳常识人，毫无官配包袱，常在最焦灼的修罗场用一句平淡吐槽瞬间终结傲娇们的借口。"},"霞之丘诗羽":{"id":"utaha","isMiddleSchool":false,"appearance":"身高168cm，18岁丰满修长的成熟年上美少女身材，三围89/59/88；柔亮乌黑长发戴白色发箍，酒红眼眸慵懒深邃，标志性黑丝连裤袜包裹笔直修长双腿，坐在图书馆靠窗专席时自带致命文艺吸引力。","sensitivePoint":"黑丝膝弯与小腿敏感处、伏案赶稿时被从背后轻轻按揉的肩颈耳后，以及口头调戏反被直球握住手腕近距离表白时瞬间宕机的红脸防线。","kinkOrPref":"表面毒舌年上撩人文学御姐（偏爱用「后辈君」贴耳低语逗弄、享受文字与肢体距离的微妙主导权），内核却是纯情恋爱小说家，面对真正读懂她作品灵魂且敢反客为主直球宠爱的伴侣会彻底溃不成军。","battleCondition":"畅销作家霞诗子与丰之崎榜首学霸，常驻港区合作图书馆靠窗第四排取材，石上优与白银圭均是其书迷。"},"千反田爱瑠":{"id":"chitanda","isMiddleSchool":false,"appearance":"身高160cm，清丽端雅的大小姐匀称身材，三围82/56/83；及腰柔亮黑长直发、清澈闪亮的紫罗兰大眼，穿神山高校古典水手服体态娴静，一陷入好奇便会不自觉倾身逼近散发淡雅茶香。","sensitivePoint":"因太好奇凑得太近而被对方突然轻点鼻尖或直视双眸时的脸颊绯红、手腕脉搏与温热掌心。","kinkOrPref":"纯粹求知与真挚守望派：偏爱脑子聪明、能用温柔耐心的推理为她解开世间微小谜团，并愿意倾听她肩负家族责任烦恼的稳重伴侣，动情后会用极其郑重清澈的紫瞳全心凝视对方。","battleCondition":"神山高校古典部部长兼富农世交千金，赴秀知院参加古籍联展，对任何校园传说与未解细节均具极强追查执念。"},"折木奉太郎":{"id":"oreki","isMiddleSchool":false,"appearance":"身高176cm，高挑松弛却比例修长的少年体格；蓬松黑棕短发与标志性翠绿倦怠眼眸，穿神山高校制服时总单手插兜，静静思考时习惯用指节轻捻前额发丝。","sensitivePoint":"正准备偷懒放空却被那双紫罗兰眼睛凑到十厘米前轻声追问时瞬间破功的心跳，以及被挚友看穿「其实你早就悄悄帮忙兜底了」时的无奈叹气。","kinkOrPref":"嘴上奉行节能主义，实则极度吃「能把原本灰暗日常点亮成玫瑰色、带着纯粹热情向他伸出手」的明亮少女，恋爱中属于默默把一切麻烦悄然扫清的深沉守护型。","battleCondition":"古典部安乐椅推理王牌，与八幡、石上结成跨校幕后推理同盟，只要帮他挡掉繁琐社交即能换来一击破局的关键推理。"},"堀京子":{"id":"hori","isMiddleSchool":false,"appearance":"身高163cm，18岁爽朗利落的修长纤细身材，三围81/56/83；浅栗色顺滑长发，校内精致干练、居家扎高丸子头素颜围裙反差感拉满，穿片桐高校毛衣百褶裙显得充满朝气。","sensitivePoint":"卸下完美模范外壳后在玄关被顺手接过购物袋时的掌心、后颈发际，以及被略带强势地按住肩膀认真哄劝时瞬间软化的傲娇防线。","kinkOrPref":"校内大姐大、私下却藏着反差强烈的被强势宠爱小癖好（嘴上雷厉风行，恋爱独处时反而格外受用伴侣偶尔带点霸道占有欲的直球叮嘱与紧紧拥抱，极度护短吃醋）。","battleCondition":"片桐高校高三跨校义卖对接代表，校内极有人望，放学后时间紧扣商店街特价时段与家务照料。"},"宫村伊澄":{"id":"miyamura","isMiddleSchool":false,"appearance":"身高169cm，18岁清秀纤长却藏着温柔力量的少年体格；剪短后的柔顺黑发露出俊秀眉眼，耳骨留有低调耳洞、白衬衫下藏着精致纹身与常年烘焙留下的温热双手。","sensitivePoint":"耳骨耳洞、被轻触衣领锁骨处，以及心上人露出委屈或小脾气时毫无抵抗力的温柔眼神。","kinkOrPref":"极度宠溺且极具反差包容力的温柔系伴侣，偏爱在心上人面前毫无保留展露私下真实模样，享受一起在厨房烤甜点、回应对方所有小任性与醋意的甜蜜日常。","battleCondition":"自家经营商店街伊织西点铺，提供低糖焦糖可丽露与跨校义卖甜点赞助，是墨谷音乐厅与商店街生活线最温暖的粘合剂。"},"宫园薰":{"id":"kaori","isMiddleSchool":true,"appearance":"身高157cm，墨谷中学初三14岁明媚轻盈的少女体态；金黄色微卷长发随琴音飞扬，湛蓝眼眸清澈炽热，穿浅灰西装校服配斜纹领带，背着贴满贴纸的白色小提琴盒。","sensitivePoint":"排练后悄悄发酸的右手腕，以及被温柔递上低糖焦糖可丽露、郑重约定「明年春樱还要听你拉琴」时眼眶发亮的感动瞬间。","kinkOrPref":"（初三14岁永久限定纯爱SFW守护向）热爱自由奔放的古典乐合奏、焦糖可丽露与春樱微风，把主角与秀知院伙伴视作并肩守护舞台梦想的兄姐辈音乐知音。","battleCondition":"墨谷中学特邀室内乐小提琴手，前期极力隐瞒体力隐患；唯有集齐医疗救赎线索并联动田沼翼与四宫辉夜，方能在寒冬前开启田沼院长早期干预闭环。"},"有马公生":{"id":"kousei","isMiddleSchool":true,"appearance":"身高165cm，墨谷中学初三14岁清瘦文静的少年钢琴家体态；黑发齐整、戴细框黑边眼镜，双手修长带着常年练琴的薄茧，坐在钢琴前脊背挺拔专注。","sensitivePoint":"因过度追求精准乐谱而紧绷的指节，以及听见同伴说「放开去弹属于你的声音吧」时重燃光芒的眼神。","kinkOrPref":"（初三14岁纯真成长向）偏爱鸡蛋三明治、干净温暖的合奏共鸣与能陪自己走出失音阴影的信赖伙伴，全心守护宫园薰的合奏舞台与康复希望。","battleCondition":"墨谷中学天才少年钢琴手，与宫园薰互为音乐支柱；只要给予足够鼓励与陪伴即能在跨校室内乐舞台绽放震撼全场的合奏。"},"player_male":{"id":"player","gender":"male","name":"自建男主角 (你)","role":"自建男主角 · 秀知院跨校特邀协调官","appearance":"身高177cm，身姿挺拔匀称的清俊少年体格，肩宽腰窄，穿秀知院黑色立领金扣制服利落从容，目光沉静锐利却带着恰到好处的温润笑意，气场足以在学生会与侍奉部之间游刃有余。","sensitivePoint":"被一向高傲嘴硬的少女突然凑近耳畔小声道谢、或无意识攥住自己制服袖口时的心头一颤。","kinkOrPref":"可由玩家在右侧编辑栏自由改写：默认偏爱反差傲娇、表里不一的心声博弈与细水长流的纯爱双向奔赴（上传自定义立绘后可随时编辑专属外貌、体格与偏好）。","battleCondition":"作为不受单校立场束缚的跨校特邀协调官，同时握有学生会通行证与五校人际桥梁，可自由选择顺其自然、主动撮合或介入改写心动轨迹。"},"player_female":{"id":"player","gender":"female","name":"自建女主角 (你)","role":"自建女主角 · 秀知院跨校特邀协调官","appearance":"身高163cm，比例优雅窈窕的名门学园少女身材，三围84/57/85；着秀知院黑色长裙制服礼服配精致丝带，举止清雅灵动、眉眼间透着不输学生会天才们的机敏与从容气质。","sensitivePoint":"耳垂微热处、被细心记住小习惯时微微发烫的指尖，以及在对峙交锋中突然撞见对方认真温柔眼神的心跳加速。","kinkOrPref":"可由玩家在右侧编辑栏自由改写：默认偏爱棋逢对手的恋爱头脑战、彼此尊重的温柔直球与旗鼓相当的纯爱拉锯（上传自定义立绘后可随时编辑专属外貌、三围与偏好）。","battleCondition":"作为备受五校瞩目的跨校特邀协调官，兼具细腻洞察力与优雅话术，既可游刃有余周旋于全员之间，也能随时切换沙盒导演任意心动路线。"},"艾莉莎":{"id":"alya","isMiddleSchool":false,"appearance":"身高170cm，高挑纤细且比例出众的北欧混血少女身材，三围87/57/86；柔顺银白长发在左侧编出细辫，冰蓝眼眸清亮冷冽，着征岭米白蓝边西装与黑色过膝袜。","sensitivePoint":"被突然用流利俄语轻声拆穿娇嗔时瞬间僵住的耳廓、左颊发梢轻拂处与被温柔牵住的手指尖。","kinkOrPref":"偏爱平日散漫却在关键时刻沉稳托底的可靠伴侣；表面死守高岭之花自尊，私下极吃温柔顺毛、背后环抱与俄语耳语宠溺。","battleCondition":"手握姐妹校征岭学园联谊预算复核权与十月奉心祭冰雪茶亭主持权；嘴上严苛却极重靠谱搭档的实质协力。"},"久世政近":{"id":"kuze","isMiddleSchool":false,"appearance":"身高176cm，肩背舒展匀称的修长少年体格；微乱深棕短发配锐利深灰眼眸，穿征岭深蓝校服常松开一截领带，认真时气度凌厉。","sensitivePoint":"被戳穿「其实比谁都细心温柔」时略显不自在的侧脸，以及亲近之人发自内心的轻声依赖。","kinkOrPref":"嘴上自称普通二次元宅男，实则格外被嘴硬逞强却拼命奔跑的女孩打动，享受装傻配合与关键时刻稳稳托底的默契。","battleCondition":"征岭学生会隐形大脑与俄语十级监听者，对亲妹周防有希严守真实兄妹亲情边界。"},"周防有希":{"id":"yuki_suou","isMiddleSchool":false,"appearance":"身高150cm，娇小玲珑却端庄可人的华族大小姐体态，三围80/55/82；漆黑柔顺长直发配灵动琥珀眼眸，礼服仪态完美。","sensitivePoint":"戏弄别人反被精准将一军时发烫的耳垂、轻抚后颈发丝，以及卸下继承人重担后被当成普通女孩轻拍肩头。","kinkOrPref":"极欣赏反应快、懂冷门宅梗又不被大小姐气场唬住的对手；爱主动撩拨看反应，真恋爱后反被温柔困在怀里表白便彻底脸红破功。","battleCondition":"周防家继承人兼征岭宣传主脑，面对亲兄久世政近严守兄妹亲情铁律。"},"玛夏":{"id":"masha","isMiddleSchool":false,"appearance":"身高166cm，温婉丰润而线条柔美的年上少女身材，三围91/59/88；蜂蜜金波浪长发半束缎带，琥珀双眸温柔含笑。","sensitivePoint":"被温柔拥入怀中时贴耳的呼吸、手背被轻轻握住的温度，以及反过来听见「今天换我来照顾玛夏学姐」。","kinkOrPref":"天生擅长包容照料他人，心底同样渴望一位看穿她总是退让成全别人、坚定偏爱并宠溺她的温柔依靠。","battleCondition":"掌管征岭姐妹校茶歇与心理安抚后勤，是化解辉夜、雪乃、艾莉莎三方僵局的温柔王牌。"},"喜多川海梦":{"id":"marin","isMiddleSchool":false,"appearance":"身高164cm，健康明艳的杂志读者模特级苗条身材，三围88/58/87；金长发配渐变珊瑚粉发尾与明亮洋红眼眸，穿搭时尚灵动。","sensitivePoint":"专注听她安利本命作品时拉近的距离、整理礼服丝带时泛红的脖颈耳垂，以及听见发自内心夸赞「真漂亮」。","kinkOrPref":"极度倾心于对梦想和手艺全神贯注的诚恳之人；平时大大咧咧，真动了心反而瞬间脸红结巴、纯情专一又炽热黏人。","battleCondition":"原宿Cosplay审美核心与奉心祭奇幻舞台服化人气王，与五条新菜拥有深厚搭档羁绊。"},"五条新菜":{"id":"gojo","isMiddleSchool":false,"appearance":"身高180cm，高大挺拔却温润内敛的少年体格；利落黑短发配沉静茶眸，颈间常搭白色软尺，指腹留着针线薄茧。","sensitivePoint":"倾注心血缝制的礼服被真心赞叹「漂亮」时发红的眼眶与耳根。","kinkOrPref":"偏爱真诚炽热、尊重手艺梦想的明朗女孩；极度守礼克制却愿为心爱之人熬夜改版到天亮。","battleCondition":"掌控原宿五条工坊顶尖制版缝纫与妆造功底，是十月奉心祭奇幻戏剧舞台服装的核心支柱。"},"八奈见杏菜":{"id":"yanami","isMiddleSchool":false,"appearance":"身高156cm，健康饱满充满活力的美少女身材，三围86/58/86；清爽天蓝中长发别单侧发卡，蓝瞳灵动，吃面包时腮帮鼓鼓超可爱。","sensitivePoint":"被帮擦掉唇角面包屑时停顿的呼吸、耳尖泛红，以及听见认真承诺「我一定会坚定选中你」。","kinkOrPref":"最吃「不论怎么胡闹碎念都不会嫌弃、愿意陪她吃遍商店街并始终把她排在第一顺位」的稳重偏爱。","battleCondition":"石蕗文艺部气氛王与商店街甜品活地图，与温水和彦保持嘴硬互怼的微妙羁绊。"},"温水和彦":{"id":"nukumizu","isMiddleSchool":false,"appearance":"身高168cm，清瘦斯文的普通高中少年体格；整齐深黑中分短发、淡然灰蓝眼眸，常拎装满直饮水的透明水壶。","sensitivePoint":"被认真肯定「文艺部离了你根本转不动」时微红的耳根。","kinkOrPref":"嘴上觉得恋爱麻烦，却总被努力跨过遗憾继续向前的率真女孩牵动目光，偏爱能安心沉默也能随时互怼的默契。","battleCondition":"石蕗文艺部部长与跨校档案排查奇兵，能冷静挖出联谊协办方条款漏洞。"},"烧盐柠檬":{"id":"lemon","isMiddleSchool":false,"appearance":"身高160cm，修长紧致充满阳光线条的健康运动少女身材，三围83/56/85；蓬松栗棕短发、小麦肤色与琥珀大眼，笑露虎牙。","sensitivePoint":"跑完步被递上冰毛巾轻贴脸颊、被揉乱短发，以及黄昏操场被认真夸赞奔跑的模样很迷人。","kinkOrPref":"偏爱坦率直球、能陪她流汗欢笑也接得住她偶尔小脆弱的稳重伴侣；恋爱后极易因牵手贴耳低语害羞蹲下。","battleCondition":"石蕗田径部短跑王牌，海滨合宿与奉心祭舞台器材搬运最强战力。"},"小鞠知花":{"id":"komari","isMiddleSchool":false,"appearance":"身高148cm，娇小纤弱得让人顿生保护欲的文静体态，三围76/53/78；蓬松深红褐短发配怯生生青灰眼眸，常穿宽大米白针织开衫。","sensitivePoint":"小说草稿被逐字读完并精准夸出亮点、被轻拍头顶安抚紧张情绪，以及在喧闹人群中被稳稳护住。","kinkOrPref":"极度依赖耐心、语速平稳、愿安静陪她改稿并记住她爱喝热可可的温柔伴侣，熟稔后会悄悄勾住对方袖口。","battleCondition":"石蕗文艺部主力写手，与温水和彦共同支撑跨校社刊与文化祭文创摊。"},"后藤一里":{"id":"bocchi","isMiddleSchool":false,"appearance":"身高156cm，平日含胸显得不起眼实则比例匀称的隐藏美少女身材，三围86/57/85；草莓粉长直发配蓝黄方块发饰与水蓝双眸。","sensitivePoint":"被听懂琴声里藏着的孤单与渴望、轻握带着琴弦薄茧的左手手指，以及被肯定「今天独奏超帅」。","kinkOrPref":"极怕强行社交，唯独对愿蹲在纸箱外耐心等她深呼吸、真心爱听她弹吉他的温柔伴侣毫无抵抗力，会偷偷写专属情歌。","battleCondition":"结束乐队主音吉他手兼词曲核心、匿名视频站「吉他英雄」，十月奉心祭夜场压轴救场传奇。"},"喜多郁代":{"id":"kita","isMiddleSchool":false,"appearance":"身高158cm，纤巧明媚且极上镜的青春现充美少女身材，三围81/56/83；绯红微卷中长发侧扎小辫，翠绿眼眸如星。","sensitivePoint":"被戳破其实很在意全名读音时羞红的脸颊、后台独自练指法到指尖泛红时被温柔递上护手霜。","kinkOrPref":"平日总在照顾全场气氛，格外被看穿她努力逞强后默默陪她练琴散步的沉稳温柔打动，恋爱后甜美黏人。","battleCondition":"结束乐队主唱兼社交宣传核心，关键时刻能用即兴和弦化解舞台事故。"},"伊地知虹夏":{"id":"nijika","isMiddleSchool":false,"appearance":"身高154cm，娇俏轻盈极有精气神的元气学姐体态，三围80/55/82；金发翘着俏皮三角呆毛并编单侧长辫，琥珀红眼眸清澈。","sensitivePoint":"头顶三角呆毛被轻触时的微怔、卸下队长重担被温柔肯定「你撑起了整个乐队」时的眼眶微热。","kinkOrPref":"平日习惯照顾姐姐与三位问题队友，心底向往偶尔能当一回被宠爱妹妹的可靠依靠，恋爱后体贴又爱俏皮逗人。","battleCondition":"STARRY店长妹妹兼结束乐队队长，掌握下北泽排练与跨校摇滚演出的全盘统筹权。"},"山田凉":{"id":"ryo","isMiddleSchool":false,"appearance":"身高163cm，纤瘦修长具中性帅气模特质感的清冷身材，三围82/56/84；不对称深海蓝齐肩短发别两枚黄发夹，琥珀金眸冷冽。","sensitivePoint":"作曲小样被精准听出低音贝斯走向妙处时睁大的金眸，以及手腕被牵住塞进热咖喱饭时的失语。","kinkOrPref":"极厌虚伪社交，偏爱尊重她独立品味、愿安静戴同一副耳机听冷门黑胶并在她吃土时无奈笑纳的包容恋人。","battleCondition":"结束乐队作曲大脑与下北泽二手乐器街活字典，总在同伴迷茫时一语点破本质。"},"泽村·斯宾塞·英梨梨":{"id":"eriri","isMiddleSchool":false,"appearance":"身高158cm，娇俏纤细的英日混血大小姐身材，三围79/56/86；蓬松金发长双马尾束深红缎带、清澈蓝瞳，害羞炸毛时小虎牙微露。","sensitivePoint":"被撞见私下戴黑框眼镜穿绿色运动服赶稿的秘密、听见诗羽调侃身材炸毛，以及画作瓶颈期被轻握僵硬手腕肯定灵魂。","kinkOrPref":"嘴上百般傲娇嫌弃，骨子里极度渴求陪她熬过截稿深夜且绝不敷衍她的专属搭档，敞开心扉后炽热又爱吃醋。","battleCondition":"丰之崎美术部王牌兼隐藏画神柏木英理，主掌十月奉心祭翡翠森林舞台全部美术原画，被石上优与小鞠知花暗中奉为偶像。"}};
       const V10_CUSTOM_PROFILE_STORAGE_KEY = "kaguya_custom_char_profiles_v10";
       const V10_DEFAULT_CHAR_SNAPSHOTS = {};
       Object.entries(CHARACTERS).forEach(([cid, ch]) => {
@@ -6674,7 +6988,33 @@
         { id: "r_pl_kat", from: "player", to: "katou", type: "friend", dir: "bi", strength: 33, dynamicChar: "katou", label: "坡道日常同行 · 33%", color: "#60A5FA" },
         { id: "r_pl_iro", from: "player", to: "iroha", type: "friend", dir: "bi", strength: 34, dynamicChar: "iroha", label: "跨校后辈试探 · 34%", color: "#F472B6" },
         { id: "r_pl_uta", from: "player", to: "utaha", type: "friend", dir: "bi", strength: 31, dynamicChar: "utaha", label: "图书馆取材对象 · 31%", color: "#F472B6" },
-        { id: "r_pl_chi2", from: "player", to: "chitanda", type: "friend", dir: "bi", strength: 30, dynamicChar: "chitanda", label: "古典谜题协力 · 30%", color: "#60A5FA" }
+        { id: "r_pl_chi2", from: "player", to: "chitanda", type: "friend", dir: "bi", strength: 30, dynamicChar: "chitanda", label: "古典谜题协力 · 30%", color: "#60A5FA" },
+        // 4. V1.2 新增四作半跨校情感与合作连线
+        { id: "r_aly_kuz", from: "alya", to: "kuze", type: "love", dir: "bi", strength: 80, label: "俄语娇嗔 · 装傻守护搭档", color: "#FF2E3D" },
+        { id: "r_kuz_yuk", from: "kuze", to: "yuki_suou", type: "family", dir: "bi", strength: 88, label: "真实兄妹 · 隐藏血脉与宅友", color: "#10B981" },
+        { id: "r_aly_mas", from: "alya", to: "masha", type: "family", dir: "bi", strength: 90, label: "九条姐妹 · 俄式红茶守护", color: "#10B981" },
+        { id: "r_aly_kag", from: "alya", to: "kaguya", type: "rival", dir: "bi", strength: 72, label: "秀知院×征岭姐妹校预算交锋", color: "#D4AF37" },
+        { id: "r_yuk_har", from: "yuki_suou", to: "haruno", type: "rival", dir: "bi", strength: 68, label: "名门茶席 · 演技派千金过招", color: "#D4AF37" },
+        { id: "r_mar_goj", from: "marin", to: "gojo", type: "love", dir: "bi", strength: 85, label: "炽热辣妹 × 雏人偶裁缝匠人", color: "#FF2E3D" },
+        { id: "r_goj_miy", from: "gojo", to: "miyamura", type: "friend", dir: "bi", strength: 74, label: "原宿工坊×西点铺匠人知己", color: "#60A5FA" },
+        { id: "r_mar_kit", from: "marin", to: "kita", type: "friend", dir: "bi", strength: 78, label: "涩谷打卡 · 阳光辣妹与主唱闺蜜", color: "#60A5FA" },
+        { id: "r_mar_eri", from: "marin", to: "eriri", type: "friend", dir: "bi", strength: 76, label: "奉心祭奇幻舞台 · 精灵服化与原画组", color: "#60A5FA" },
+        { id: "r_yan_nuk", from: "yanami", to: "nukumizu", type: "love", dir: "bi", strength: 74, label: "绝不抢跑同盟 · 败犬与文艺部长", color: "#FF2E3D" },
+        { id: "r_yan_mak", from: "yanami", to: "maki", type: "friend", dir: "bi", strength: 82, label: "跨校败犬互助茶话会", color: "#60A5FA" },
+        { id: "r_nuk_hac", from: "nukumizu", to: "hachiman", type: "friend", dir: "bi", strength: 75, label: "冷静吐槽背景板同盟", color: "#60A5FA" },
+        { id: "r_lem_tsu", from: "lemon", to: "tsubame", type: "friend", dir: "bi", strength: 70, label: "田径与新体操阳光运动搭档", color: "#60A5FA" },
+        { id: "r_kom_kom", from: "komari", to: "komi", type: "friend", dir: "bi", strength: 76, label: "图书馆社恐静音共振", color: "#60A5FA" },
+        { id: "r_kom_uta", from: "komari", to: "utaha", type: "crush", dir: "uni", strength: 72, label: "轻小说后辈憧憬霞诗子老师", color: "#F472B6" },
+        { id: "r_boc_kit", from: "bocchi", to: "kita", type: "friend", dir: "bi", strength: 86, label: "结束乐队 · 波喜多互补搭档", color: "#60A5FA" },
+        { id: "r_boc_nij", from: "bocchi", to: "nijika", type: "friend", dir: "bi", strength: 84, label: "STARRY伯乐 · 摇滚梦想引路人", color: "#60A5FA" },
+        { id: "r_nij_ryo", from: "nijika", to: "ryo", type: "friend", dir: "bi", strength: 85, label: "乐队元老 · 催债与绝对信赖", color: "#60A5FA" },
+        { id: "r_boc_kom", from: "bocchi", to: "komi", type: "friend", dir: "bi", strength: 78, label: "角落社恐无声知音", color: "#60A5FA" },
+        { id: "r_eri_uta", from: "eriri", to: "utaha", type: "rival", dir: "bi", strength: 84, label: "丰之崎宿命冤家 · 柏木英理×霞诗子", color: "#D4AF37" },
+        { id: "r_eri_kat", from: "eriri", to: "katou", type: "friend", dir: "bi", strength: 80, label: "丰之崎铁三角 · 傲娇与冷静调停", color: "#60A5FA" },
+        { id: "r_pl_aly", from: "player", to: "alya", type: "friend", dir: "bi", strength: 28, dynamicChar: "alya", label: "姐妹校俄语试探 · 28%", color: "#93C5FD" },
+        { id: "r_pl_mar", from: "player", to: "marin", type: "friend", dir: "bi", strength: 30, dynamicChar: "marin", label: "原宿舞台协力 · 30%", color: "#F472B6" },
+        { id: "r_pl_boc", from: "player", to: "bocchi", type: "friend", dir: "bi", strength: 28, dynamicChar: "bocchi", label: "下北泽演出听众 · 28%", color: "#F9A8D4" },
+        { id: "r_pl_eri", from: "player", to: "eriri", type: "friend", dir: "bi", strength: 28, dynamicChar: "eriri", label: "丰之崎画室秘密 · 28%", color: "#FBBF24" }
       ];
 
       const globalState = {
@@ -8251,12 +8591,12 @@
       function fitMapToViewport() {
         const vp = document.getElementById("mapViewport");
         if (!vp) return;
-        const vw = vp.clientWidth || 900;
-        const vh = vp.clientHeight || 460;
-        const scale = Math.max(vw / 1000, vh / 562);
-        globalState.zoom = Number(scale.toFixed(3));
-        globalState.panX = (vw - 1000 * globalState.zoom) / 2;
-        globalState.panY = (vh - 562 * globalState.zoom) / 2;
+        const vw = vp.clientWidth || 960;
+        const vh = vp.clientHeight || 620;
+        const scale = Math.min(vw / 1600, vh / 900);
+        globalState.zoom = Number(Math.max(0.52, scale).toFixed(3));
+        globalState.panX = (vw - 1600 * globalState.zoom) / 2;
+        globalState.panY = (vh - 900 * globalState.zoom) / 2;
         applyMapTransform();
       }
 
@@ -8303,7 +8643,19 @@
         const tier = globalState.activeMapTier || "tokyo";
         const tierMeta = MAP_TIERS[tier] || MAP_TIERS.tokyo;
         const baseImg = document.querySelector(".map-base-img");
-        if (baseImg && ASSETS[tierMeta.asset]) baseImg.src = ASSETS[tierMeta.asset];
+        if (baseImg) {
+          const v12Cloud = tierMeta.v12Slot && window.CLOUD_ASSETS_V12 && window.CLOUD_ASSETS_V12.regions_25d && window.CLOUD_ASSETS_V12.regions_25d[tierMeta.v12Slot];
+          if (v12Cloud) {
+            baseImg.dataset.kgyFallbackStep = "0";
+            baseImg.src = v12Cloud;
+          } else if (tierMeta.asset && ASSETS[tierMeta.asset]) {
+            baseImg.dataset.kgyFallbackStep = "0";
+            baseImg.src = ASSETS[tierMeta.asset];
+          } else {
+            baseImg.dataset.kgyFallbackStep = "2";
+            baseImg.src = buildIsometricDioramaSvg(tier);
+          }
+        }
         const bc = document.getElementById("mapBreadcrumb");
         if (bc) bc.textContent = tierMeta.breadcrumb;
         document.querySelectorAll("[data-map-tier]").forEach((b) => {
@@ -8316,8 +8668,10 @@
         }
         const visibleLms = tierLms.filter((l) => globalState.mapCat === "all" || l.cat === globalState.mapCat);
         const litCount = LANDMARKS.filter((l) => l.lit && globalState.mapLightsOn).length;
-        document.getElementById("hudLitCount").textContent = String(litCount);
-        document.getElementById("hudCharCount").textContent = String(Object.keys(CHARACTERS).length);
+        const hudBox = document.getElementById("mapHudStats");
+        if (hudBox) {
+          hudBox.innerHTML = `${escHtml(tierMeta.name)} ｜ 本区地标 <strong>${visibleLms.length}</strong> · 全图亮灯 <strong id="hudLitCount">${litCount}</strong> · 全员 <strong id="hudCharCount">${Object.keys(CHARACTERS).length}</strong>`;
+        }
 
         lmLayer.innerHTML = visibleLms.map((l) => {
           const isLit = l.lit && globalState.mapLightsOn;
@@ -8372,8 +8726,8 @@
           const lm = getLandmark(locId);
           grouped[locId].forEach((c, idx) => {
             const off = offsets[idx % offsets.length];
-            const px = Math.max(70, Math.min(910, lm.x + off.dx));
-            const py = Math.max(46, Math.min(516, lm.y + off.dy));
+            const px = Math.max(85, Math.min(1515, lm.x + off.dx));
+            const py = Math.max(60, Math.min(840, lm.y + off.dy));
             const strokeColor = c.pinClass === "yukino" ? "#60A5FA" : c.pinClass === "kaori" ? "#D4AF37" : c.pinClass === "player" ? "#10B981" : "#FF2E3D";
 
             if (globalState.mapLinesOn) {
@@ -9128,13 +9482,24 @@
       });
 
       document.getElementById("btnMapZoomIn").addEventListener("click", () => {
-        globalState.zoom = Math.min(2.2, Number((globalState.zoom + 0.22).toFixed(2)));
+        globalState.zoom = Math.min(2.8, Number((globalState.zoom + 0.24).toFixed(2)));
         applyMapTransform();
       });
       document.getElementById("btnMapZoomOut").addEventListener("click", () => {
-        globalState.zoom = Math.max(0.75, Number((globalState.zoom - 0.22).toFixed(2)));
+        globalState.zoom = Math.max(0.52, Number((globalState.zoom - 0.24).toFixed(2)));
         applyMapTransform();
       });
+      const btnMapExpand = document.getElementById("btnMapExpand");
+      if (btnMapExpand) {
+        btnMapExpand.addEventListener("click", () => {
+          const vpEl = document.getElementById("mapViewport");
+          if (!vpEl) return;
+          const isExp = vpEl.classList.toggle("expanded");
+          btnMapExpand.textContent = isExp ? "🗗" : "⛶";
+          btnMapExpand.title = isExp ? "恢复标准地图视野" : "放大地图视野";
+          setTimeout(fitMapToViewport, 280);
+        });
+      }
       document.getElementById("btnMapReset").addEventListener("click", fitMapToViewport);
       document.getElementById("btnMapCenterPlayer").addEventListener("click", () => {
         const lm = getLandmark(CHARACTERS.player.location);
@@ -9199,10 +9564,40 @@
       });
       vp.addEventListener("wheel", (e) => {
         e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.14 : -0.14;
-        globalState.zoom = Math.max(0.75, Math.min(2.2, Number((globalState.zoom + delta).toFixed(2))));
+        const rect = vp.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const prevZ = globalState.zoom || 1;
+        const factor = e.deltaY < 0 ? 1.15 : 0.87;
+        const nextZ = Math.max(0.52, Math.min(2.8, Number((prevZ * factor).toFixed(3))));
+        globalState.panX = mx - ((mx - globalState.panX) / prevZ) * nextZ;
+        globalState.panY = my - ((my - globalState.panY) / prevZ) * nextZ;
+        globalState.zoom = nextZ;
         applyMapTransform();
       }, { passive: false });
+
+      // Mobile two-finger pinch-to-zoom on map viewport
+      let pinchStartDist = 0, pinchStartZoom = 1;
+      vp.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length === 2) {
+          isDragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchStartDist = Math.hypot(dx, dy) || 1;
+          pinchStartZoom = globalState.zoom || 1;
+        }
+      }, { passive: true });
+      vp.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          globalState.zoom = Math.max(0.52, Math.min(2.8, Number((pinchStartZoom * (dist / pinchStartDist)).toFixed(3))));
+          applyMapTransform();
+        }
+      }, { passive: false });
+      vp.addEventListener("touchend", () => { pinchStartDist = 0; }, { passive: true });
 
             // =====================================================================
       // F. SHUCHIIN MYSTIC EYE (改造自 daoyuan-mystic-eye: FLIP + L1/L2 + 4器物 + 悬浮球 + 6动作灯箱)
@@ -9258,6 +9653,21 @@
         oreki: "【挚友特质：尊重节能主义的默契】帮他挡掉繁琐的应酬寒暄、只把最核心的谜题交给他，他会用神级推理替你扫清盲区。",
         hori: "【心防弱点：卸下优等生外壳后的居家反差】不把她当成无所不能的完美模范，而是在跨校义卖忙完后顺手帮她拎采购袋，她会展露最率真可爱的笑容。",
         miyamura: "【甜点挚友：温柔细腻的倾听者】常去伊织西点铺捧场并聊聊烘焙与日常，他会特意为你和墨谷音乐厅留出最新鲜的限定可丽露。",
+        alya: "【心防弱点：以为无人听懂的俄语真心话】先务实帮她分担沉重的姐妹校核对表，再用一句柔和俄语轻声回应她的逞强，冰山防线瞬间融化。",
+        kuze: "【挚友特质：深藏不露的跨校神童智囊】直爽聊动漫或请他分析三校茶会舆情，立刻收获顶级幕后军师。",
+        yuki_suou: "【心防弱点：高能演技下的普通少女心】别被她的名门敬语吓住，直接顺着宅梗反将一军，她会眼睛发亮把你列为头号秘密共犯。",
+        masha: "【心防弱点：总是先照顾别人的温柔年上】在她为众人泡好红茶后，专门留一份点心递给她并关心她累不累，学姐会露出最动人的害羞笑意。",
+        marin: "【心防弱点：对真心热爱的毫无保留共鸣】认真倾听她安利冷门作品并细心记住角色细节，就能让这位闪耀辣妹瞬间心跳加速。",
+        gojo: "【匠人挚友：沉默靠谱的手艺大师】认真赞美他的走线工艺并帮他一起挑布料，便能收获最稳重的朋友。",
+        yanami: "【心防弱点：藏在食欲与吐槽下的渴望被选中】请她吃限量焦糖可丽露再认真把她放在首位，嘴硬防线秒破。",
+        nukumizu: "【吐槽战友：冷静可靠的背景板部长】聊冷门轻小说或分享秀知院饮水机口感，瞬间成为铁杆盟友。",
+        lemon: "【心防弱点：爽朗大笑背后的纯情少女心】陪她跑完一圈递上冰镇柠檬汽水再直球夸她可爱，立刻脸红破防。",
+        komari: "【心防弱点：渴望被读懂的笔尖骄傲】放低音量认真点评她的社刊草稿并递上一罐热可可，好感飞速升温。",
+        bocchi: "【心防弱点：藏在纸箱下的渴望被听见】别给她社交压力，安静坐在一旁认真夸赞她的吉他Solo和效果器音色，她会感动到冒烟。",
+        kita: "【心防弱点：现充微笑背后的默默苦练】看见她在后台独自练和弦时送上温水并真诚肯定她的歌声，心跳瞬间加速。",
+        nijika: "【心防弱点：大天使队长藏起来的疲惫】演出后帮她一起收拾器材并递上热饮，让她卸下队长防线做回普通少女。",
+        ryo: "【心防弱点：孤高贝斯手对知音的隐秘偏爱】先请她吃一顿咖喱，再精准夸出她编曲里的低音律动，她会主动分你一边耳机。",
+        eriri: "【心防弱点：双马尾傲娇下的纯粹画魂】替她守住画室运动服秘密并陪她熬过一次原画瓶颈，她的傲娇外壳会立刻融化。",
         player: "【主角特质：跨校协调变量】当前处于自由介入状态，可在 2D 沙盘与秀知院 LIME 终端中任意调度。"
       };
 
@@ -11680,6 +12090,8 @@
   // ==========================================================================
   // V1.1 云端资产槽位注册表（生成后把图床/音频 URL 填入 assets-manifest.json 即可自动生效）
   // ==========================================================================
+  const CLOUD_ASSETS_V12 = window.CLOUD_ASSETS_V12 || (window.CLOUD_ASSETS_V12 = { regions_25d: {}, interiors_v12: {}, standees_v12: {}, banners_v12: {}, audio_v12: {} });
+
   const CLOUD_ASSETS_V11 = window.CLOUD_ASSETS_V11 = {
     "backup_image_base": "https://pancho-p.github.io/tavern-cards-state/media/images",
     "backup_repo_base": "https://pancho-p.github.io/tavern-cards-state",
@@ -11741,8 +12153,19 @@
             if (s.interiors) Object.assign(CLOUD_ASSETS_V11.interiors, s.interiors);
             if (s.audio && s.audio.bgm) Object.assign(CLOUD_ASSETS_V11.audio.bgm, s.audio.bgm);
             if (s.audio && s.audio.ambient) Object.assign(CLOUD_ASSETS_V11.audio.ambient, s.audio.ambient);
-            applySeasonalMapDiff();
           }
+          if (mf.v12_cloud_slots) {
+            const v12 = mf.v12_cloud_slots;
+            if (v12.regions_25d) Object.assign(CLOUD_ASSETS_V12.regions_25d, v12.regions_25d);
+            if (v12.interiors_v12) {
+              Object.assign(CLOUD_ASSETS_V12.interiors_v12, v12.interiors_v12);
+              Object.assign(CLOUD_ASSETS_V11.interiors, v12.interiors_v12);
+            }
+            if (v12.standees_v12) Object.assign(CLOUD_ASSETS_V12.standees_v12, v12.standees_v12);
+            if (v12.banners_v12) Object.assign(CLOUD_ASSETS_V12.banners_v12, v12.banners_v12);
+            if (v12.audio_v12) Object.assign(CLOUD_ASSETS_V12.audio_v12, v12.audio_v12);
+          }
+          applySeasonalMapDiff();
         })
         .catch(function () {});
     } catch (_) {}
@@ -11763,6 +12186,14 @@
       return;
     }
     img.dataset.kgyFallbackStep = '2';
+    if (img.classList && img.classList.contains('map-base-img') && typeof window.__KAGUYA_BUILD_ISO_SVG__ === 'function') {
+      const ab = document.querySelector('[data-map-tier].active');
+      const tk = ab ? ab.getAttribute('data-map-tier') : 'shuchiin';
+      if (tk && tk !== 'tokyo') {
+        img.src = window.__KAGUYA_BUILD_ISO_SVG__(tk);
+        return;
+      }
+    }
     img.src = FALLBACK_SVG_URI;
   }, true);
 
@@ -12147,13 +12578,43 @@
         { id: 'r_backstage', name: '后台候场乐谱室', x: 16, y: 58, w: 44, h: 24, desc: '放着宫村送来的低糖可丽露盒与宫园薰的小提琴盒。' },
       ],
     },
+    starry_livehouse: {
+      title: '下北泽 · Livehouse STARRY 地下室（正俯视拆层）',
+      schemaLoc: '下北泽·Livehouse STARRY',
+      stairPos: { x: 86, y: 18, label: '地下室入口水泥梯' },
+      rooms: [
+        { id: 'r_starry_stage', name: '地下室木质摇滚主舞台', x: 18, y: 14, w: 52, h: 28, desc: '架子鼓、双音箱与暖紫追光灯，后藤一里在此弹响炸裂即兴Solo。' },
+        { id: 'r_starry_floor', name: '站席观众区与调音台', x: 18, y: 46, w: 52, h: 22, desc: '紧凑热烈的独立乐队站席，台风夜也曾在此响起震耳安可。' },
+        { id: 'r_starry_bar', name: '饮品吧台与完熟芒果箱后台', x: 14, y: 72, w: 66, h: 18, desc: '伊地知虹夏打理的吧台与小孤独紧张时常钻进去练琴的神秘纸箱角。' },
+      ],
+    },
+    gojo_workshop: {
+      title: '原宿 · 五条人偶与 Cosplay 缝纫工坊（正俯视拆层）',
+      schemaLoc: '原宿·布料街与五条工坊',
+      stairPos: { x: 84, y: 78, label: '町家木拉门玄关' },
+      rooms: [
+        { id: 'r_gojo_hina', name: '雏人偶陈列与匠人工作台', x: 10, y: 16, w: 38, h: 32, desc: '沐浴午后阳光的榻榻米工坊，摆着精致雏人偶与面相画笔。' },
+        { id: 'r_gojo_sew', name: '缝纫机打版桌与试衣人台区', x: 10, y: 54, w: 46, h: 30, desc: '五条新菜为喜多川海梦与十月奉心祭奇幻舞台赶制精灵礼服的核心区域。' },
+        { id: 'r_gojo_tea', name: '枯山水檐廊榻榻米茶席', x: 54, y: 18, w: 34, h: 36, desc: '量体试装间隙喝麦茶、聊本命番剧的安静暖木角。' },
+      ],
+    },
+    seirei_council: {
+      title: '港区姐妹校 · 征岭学园学生会交流厅（正俯视拆层）',
+      schemaLoc: '征岭学园·姐妹校交流室',
+      stairPos: { x: 84, y: 20, label: '阶梯对齐轴' },
+      rooms: [
+        { id: 'r_seirei_table', name: '俄式茶炊议事椭圆长桌', x: 24, y: 34, w: 46, h: 30, desc: '艾莉莎与久世政近在此核对秀知院跨校联谊公文，玛夏奉上果酱红茶。' },
+        { id: 'r_seirei_balcony', name: '法式白纱露台与蓝绒茶座', x: 10, y: 68, w: 44, h: 22, desc: '周防有希关上门秒切宅妹频道与朋友密谈的私密角落。' },
+        { id: 'r_seirei_shelf', name: '象牙白书架与公文档案柜', x: 10, y: 14, w: 36, h: 18, desc: '整洁码放征岭与秀知院历届姐妹校互访纪念卷宗。' },
+      ],
+    },
   };
 
   function renderInteriorFloorplan() {
     const canvas = document.getElementById('kgyV11InteriorCanvas');
     const info = INTERIORS[activeInteriorId] || INTERIORS.shuchiin_3f;
     if (!canvas || !info) return;
-    const cloudImg = CLOUD_ASSETS_V11.interiors[activeInteriorId];
+    const cloudImg = CLOUD_ASSETS_V11.interiors[activeInteriorId] || (CLOUD_ASSETS_V12.interiors_v12 && CLOUD_ASSETS_V12.interiors_v12[activeInteriorId]) || '';
     const esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
     const st = info.stairPos;
     const activeRoomId = (previewRoomInfo && previewRoomInfo.schemaLoc === info.schemaLoc && previewRoomInfo.roomId) || info.rooms[0].id;
@@ -12277,6 +12738,8 @@
       const snap = window.__KAGUYA_PANEL_BRIDGE__ ? window.__KAGUYA_PANEL_BRIDGE__.getSnapshot() : { currentLoc: '', period: '', month: 4 };
       const loc = String(snap.currentLoc || '');
       const night = /夜/.test(String(snap.period || ''));
+      if (/STARRY|下北泽|唱片/.test(loc)) return { bgm: (CLOUD_ASSETS_V12.audio_v12.starry_rock ? 'v12:starry_rock' : 'festival_night'), amb: 'summer_cicada', label: '下北泽独立吉他摇滚 + 砖巷夜风' };
+      if (/奇幻桌游|戏剧舞台/.test(loc)) return { bgm: (CLOUD_ASSETS_V12.audio_v12.houshin_fantasy ? 'v12:houshin_fantasy' : 'festival_night'), amb: 'summer_cicada', label: '奉心祭奇幻桌游圆舞曲 + 祭典微风' };
       if (/墨谷音乐厅/.test(loc)) return { bgm: 'sumiya_violin', amb: 'library_pages', label: '墨谷室内乐小提琴 + 音乐厅回响' };
       if (/总武高|侍奉部/.test(loc)) return { bgm: 'sobu_tea', amb: 'tea_room', label: '侍奉部午后红茶 + 湾岸微风' };
       if (/图书馆/.test(loc)) return { bgm: 'library_dusk', amb: 'library_pages', label: '黄昏图书馆钢琴 + 翻页沙沙声' };
@@ -12309,12 +12772,12 @@
     function playCurrent() {
       if (!enabled) return;
       const track = resolveSceneTrack();
-      const bgmUrl = CLOUD_ASSETS_V11.audio.bgm[track.bgm] || '';
+      const bgmUrl = track.bgm.startsWith('v12:') ? (CLOUD_ASSETS_V12.audio_v12[track.bgm.slice(4)] || CLOUD_ASSETS_V11.audio.bgm.festival_night || '') : (CLOUD_ASSETS_V11.audio.bgm[track.bgm] || '');
       const ambUrl = CLOUD_ASSETS_V11.audio.ambient[track.amb] || '';
       const stEl = document.getElementById('kgyV11AudioStatus');
 
       if (!bgmUrl && !ambUrl) {
-        if (stEl) stEl.textContent = '声景槽位待填（当前场景：' + track.label + '；填入云端音频 URL 后自动发声）';
+        if (stEl) stEl.textContent = '声景待就绪：' + track.label;
         return;
       }
       if (stEl) stEl.textContent = '正在播放：' + track.label;

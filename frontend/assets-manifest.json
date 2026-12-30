@@ -102,5 +102,46 @@
   "guide_banner": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/guide_banner.jpg",
   "mode_pure_art": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/mode_pure_art.jpg",
   "mode_2d_art": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/mode_2d_art.jpg",
-  "standee_player_f": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_player_f.jpg"
+  "standee_player_f": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v1/media/images/standee_player_f.jpg",
+  "v12_cloud_slots": {
+    "_readme": "V1.2 方案1+选项A 云端资产（28/28 已补齐并挂载至 GitHub @media-v3 CDN，自动以 GitHub Pages 作为备用源，离线/异常时自动降级至等距 2.5D 矢量沙盘/室内蓝图/静音保护）。",
+    "regions_25d": {
+      "region_shuchiin_seirei": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_shuchiin_seirei.webp",
+      "region_chiba_sobu": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_chiba_sobu.webp",
+      "region_shimokitazawa_music": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_shimokitazawa_music.webp",
+      "region_shibuya_craft": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_shibuya_craft.webp",
+      "region_minato_culture": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_minato_culture.webp",
+      "region_houshin_fantasy": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/maps_v12/region_houshin_fantasy.webp"
+    },
+    "interiors_v12": {
+      "starry_livehouse": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/interiors_v12/starry_livehouse.webp",
+      "gojo_workshop": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/interiors_v12/gojo_workshop.webp",
+      "seirei_council": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/interiors_v12/seirei_council.webp"
+    },
+    "standees_v12": {
+      "standee_alya": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_alya.jpg",
+      "standee_kuze": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_kuze.jpg",
+      "standee_yuki_suou": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_yuki_suou.jpg",
+      "standee_masha": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_masha.jpg",
+      "standee_marin": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_marin.jpg",
+      "standee_gojo": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_gojo.jpg",
+      "standee_yanami": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_yanami.jpg",
+      "standee_nukumizu": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_nukumizu.jpg",
+      "standee_lemon": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_lemon.jpg",
+      "standee_komari": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_komari.jpg",
+      "standee_bocchi": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_bocchi.jpg",
+      "standee_kita": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_kita.jpg",
+      "standee_nijika": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_nijika.jpg",
+      "standee_ryo": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_ryo.jpg",
+      "standee_eriri": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/standee_eriri.jpg"
+    },
+    "banners_v12": {
+      "banner_10_starry": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/banner_10_starry.jpg",
+      "banner_11_fantasy_fest": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/media/images_v12/banner_11_fantasy_fest.jpg"
+    },
+    "audio_v12": {
+      "starry_rock": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/audio_v12/starry_rock.mp3",
+      "houshin_fantasy": "https://testingcf.jsdelivr.net/gh/Pancho-P/tavern-cards-state@media-v3/audio_v12/houshin_fantasy.mp3"
+    }
+  }
 }
